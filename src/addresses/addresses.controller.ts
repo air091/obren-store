@@ -1,7 +1,10 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
+  HttpCode,
+  HttpStatus,
   Param,
   Patch,
   Post,
@@ -41,5 +44,11 @@ export class AddressesController {
     @CurrentUser() user: AuthenticatedUser,
   ) {
     return this.addressesService.update(id, updateAddressDto, user.id);
+  }
+
+  @Delete(':id')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  remove(@Param('id') id: string, @CurrentUser() user: AuthenticatedUser) {
+    return this.addressesService.remove(id, user.id);
   }
 }

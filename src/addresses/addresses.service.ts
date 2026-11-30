@@ -2,6 +2,7 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { CreateAddressDto } from './dtos/create-address.dto.js';
 import { UpdateAddressDto } from './dtos/update-address.dto.js';
+import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
 
 @Injectable()
 export class AddressesService {
@@ -85,5 +86,15 @@ export class AddressesService {
       message: 'Address updated successfully',
       address: updatedAddress,
     };
+  }
+
+  async remove(id: string, userId: string) {
+    await this.findOne(id, userId);
+    await this.prismaService.address.delete({
+      where: {
+        id,
+        userId,
+      },
+    });
   }
 }
