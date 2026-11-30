@@ -51,4 +51,12 @@ export class AddressesController {
   remove(@Param('id') id: string, @CurrentUser() user: AuthenticatedUser) {
     return this.addressesService.remove(id, user.id);
   }
+
+  @Patch(':id/set-default')
+  setDefaultAddress(
+    @Param('id') id: string,
+    @CurrentUser() user: AuthenticatedUser,
+  ) {
+    return this.addressesService.setDefaultAddress(id, user.id);
+  }
 }
