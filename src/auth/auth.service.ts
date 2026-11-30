@@ -7,10 +7,14 @@ import { PrismaService } from '../prisma/prisma.service.js';
 import { RequestLoginDto } from './dtos/request-login.dto.js';
 import bcrypt from 'bcrypt';
 import { RequestRegisterDto } from './dtos/request-register.dto.js';
+import { JwtService } from '@nestjs/jwt';
 
 @Injectable()
 export class AuthService {
-  constructor(private readonly prismaService: PrismaService) {}
+  constructor(
+    private readonly prismaService: PrismaService,
+    private readonly jwtService: JwtService,
+  ) {}
 
   async register(requestRegisterDto: RequestRegisterDto) {
     const { name, email, password } = requestRegisterDto;
@@ -36,7 +40,16 @@ export class AuthService {
       },
     });
 
-    return { message: 'Register successfully', user };
+    const payload = {
+      sub: user.id,
+      name: user.name,
+      email: user.email,
+      role: user.role,
+    };
+
+    const accessToken = await this.jwtService.signAsync(payload);
+
+    return { message: 'Register successfully', accessToken };
   }
 
   async login(requestLoginDto: RequestLoginDto) {
@@ -52,8 +65,15 @@ export class AuthService {
     if (!isMatch)
       throw new UnauthorizedException('Email or password is incorrect');
 
-    const { hashedPassword, ...safeUser } = { ...user };
+    const payload = {
+      sub: user.id,
+      name: user.name,
+      email: user.email,
+      role: user.role,
+    };
 
-    return { message: 'User log in successfully', user: safeUser };
+    const accessToken = await this.jwtService.signAsync(payload);
+
+    return { message: 'User log in successfully', accessToken };
   }
 }
