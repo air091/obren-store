@@ -40,7 +40,7 @@ export class AddressesService {
   }
 
   async findAll(userId: string) {
-    return await this.prismaService.address.findFirst({ where: { userId } });
+    return await this.prismaService.address.findMany({ where: { userId } });
   }
 
   async findOne(id: string, userId: string) {
