@@ -49,7 +49,7 @@ export class AuthService {
 
     const accessToken = await this.jwtService.signAsync(payload);
 
-    return { message: 'Register successfully', accessToken };
+    return { accessToken };
   }
 
   async login(requestLoginDto: RequestLoginDto) {
@@ -74,6 +74,6 @@ export class AuthService {
 
     const accessToken = await this.jwtService.signAsync(payload);
 
-    return { message: 'User log in successfully', accessToken };
+    return { accessToken };
   }
 }

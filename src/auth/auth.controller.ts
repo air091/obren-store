@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Post, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Post, Res, UseGuards } from '@nestjs/common';
 import { AuthService } from './auth.service.js';
 import { RequestLoginDto } from './dtos/request-login.dto.js';
 import { RequestRegisterDto } from './dtos/request-register.dto.js';
@@ -7,19 +7,45 @@ import {
   type AuthenticatedUser,
   CurrentUser,
 } from './decorators/current-user.decorator.js';
+import type { Response } from 'express';
 
 @Controller('auth')
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
-  @Post('login')
-  login(@Body() body: RequestLoginDto) {
-    return this.authService.login(body);
+  @Post('register')
+  async register(
+    @Body() body: RequestRegisterDto,
+    @Res({ passthrough: true }) response: Response,
+  ) {
+    const { accessToken } = await this.authService.register(body);
+    response.cookie('accessToken', accessToken, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      maxAge: 1000 * 60 * 20,
+      path: '/',
+    });
+
+    return { message: 'Register successful' };
   }
 
-  @Post('register')
-  register(@Body() body: RequestRegisterDto) {
-    return this.authService.register(body);
+  @Post('login')
+  async login(
+    @Body() body: RequestLoginDto,
+    @Res({ passthrough: true }) response: Response,
+  ) {
+    const { accessToken } = await this.authService.login(body);
+
+    response.cookie('accessToken', accessToken, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      maxAge: 1000 * 60 * 20,
+      path: '/',
+    });
+
+    return { message: 'Login successful' };
   }
 
   @UseGuards(JwtAuthGuard)
