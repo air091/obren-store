@@ -375,6 +375,11 @@ export type UserScalarRelationFilter = {
   isNot?: Prisma.UserWhereInput
 }
 
+export type UserNullableScalarRelationFilter = {
+  is?: Prisma.UserWhereInput | null
+  isNot?: Prisma.UserWhereInput | null
+}
+
 export type StringFieldUpdateOperationsInput = {
   set?: string
 }
@@ -413,18 +418,22 @@ export type UserCreateNestedOneWithoutProductUpdatedInput = {
   connect?: Prisma.UserWhereUniqueInput
 }
 
-export type UserUpdateOneRequiredWithoutProductCreatedNestedInput = {
+export type UserUpdateOneWithoutProductCreatedNestedInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutProductCreatedInput, Prisma.UserUncheckedCreateWithoutProductCreatedInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutProductCreatedInput
   upsert?: Prisma.UserUpsertWithoutProductCreatedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutProductCreatedInput, Prisma.UserUpdateWithoutProductCreatedInput>, Prisma.UserUncheckedUpdateWithoutProductCreatedInput>
 }
 
-export type UserUpdateOneRequiredWithoutProductUpdatedNestedInput = {
+export type UserUpdateOneWithoutProductUpdatedNestedInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutProductUpdatedInput, Prisma.UserUncheckedCreateWithoutProductUpdatedInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutProductUpdatedInput
   upsert?: Prisma.UserUpsertWithoutProductUpdatedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutProductUpdatedInput, Prisma.UserUpdateWithoutProductUpdatedInput>, Prisma.UserUncheckedUpdateWithoutProductUpdatedInput>
 }
