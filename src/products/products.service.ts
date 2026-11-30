@@ -1,6 +1,7 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { CreateProductDto } from './dtos/create-product.dto.js';
+import { UpdateProductDto } from './dtos/update-product.dto.js';
 
 @Injectable()
 export class ProductsService {
@@ -52,6 +53,47 @@ export class ProductsService {
         images: true,
         variants: true,
       },
+    });
+  }
+
+  async findOne(id: string) {
+    const product = await this.prismaService.product.findUnique({
+      where: { id },
+      include: {
+        images: true,
+        variants: true,
+      },
+    });
+    if (!product) throw new NotFoundException('Product not found');
+    return product;
+  }
+
+  async updateProduct(
+    id: string,
+    updateProductDto: UpdateProductDto,
+    userId: string,
+  ) {
+    const { name, description, status } = updateProductDto;
+    return await this.prismaService.$transaction(async (tx) => {
+      const product = await this.findOne(id);
+
+      const slug = name?.trim().replace(' ', '-');
+      return await tx.product.update({
+        where: {
+          id: product.id,
+        },
+        data: {
+          name,
+          slug,
+          description,
+          status,
+          updatedById: userId,
+        },
+        include: {
+          images: true,
+          variants: true,
+        },
+      });
     });
   }
 }
