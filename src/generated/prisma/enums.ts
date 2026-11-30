@@ -22,3 +22,11 @@ export const CountryCode = {
 } as const
 
 export type CountryCode = (typeof CountryCode)[keyof typeof CountryCode]
+
+
+export const ProductStatus = {
+  ACTIVE: 'ACTIVE',
+  ARCHIVED: 'ARCHIVED'
+} as const
+
+export type ProductStatus = (typeof ProductStatus)[keyof typeof ProductStatus]

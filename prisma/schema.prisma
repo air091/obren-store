@@ -27,6 +27,8 @@ model User {
   updatedAt       DateTime @updatedAt
 
   addresses       Address[]
+  productCreated  Product[] @relation("ProductCreator")
+  productUpdated  Product[] @relation("ProductUpdator")
 }
 
 enum CountryCode {
@@ -47,6 +49,25 @@ model Address {
   postalCode      String?
   countryCode     CountryCode @default(PH)
   isDefault       Boolean @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+enum ProductStatus {
+  ACTIVE
+  ARCHIVED
+}
+
+model Product {
+  id              String @id @default(uuid())
+  name            String
+  slug            String
+  description     String
+  status          ProductStatus @default(ACTIVE)
+  createdById     String
+  creator         User @relation("ProductCreator", fields: [createdById], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  updatedById     String
+  updator         User @relation("ProductUpdator", fields: [updatedById], references: [id], onDelete: Cascade, onUpdate: Cascade)
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
 }

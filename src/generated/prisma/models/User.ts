@@ -199,6 +199,8 @@ export type UserWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   addresses?: Prisma.AddressListRelationFilter
+  productCreated?: Prisma.ProductListRelationFilter
+  productUpdated?: Prisma.ProductListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -210,6 +212,8 @@ export type UserOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   addresses?: Prisma.AddressOrderByRelationAggregateInput
+  productCreated?: Prisma.ProductOrderByRelationAggregateInput
+  productUpdated?: Prisma.ProductOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -224,6 +228,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   addresses?: Prisma.AddressListRelationFilter
+  productCreated?: Prisma.ProductListRelationFilter
+  productUpdated?: Prisma.ProductListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -261,6 +267,8 @@ export type UserCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   addresses?: Prisma.AddressCreateNestedManyWithoutUserInput
+  productCreated?: Prisma.ProductCreateNestedManyWithoutCreatorInput
+  productUpdated?: Prisma.ProductCreateNestedManyWithoutUpdatorInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -272,6 +280,8 @@ export type UserUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   addresses?: Prisma.AddressUncheckedCreateNestedManyWithoutUserInput
+  productCreated?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatorInput
+  productUpdated?: Prisma.ProductUncheckedCreateNestedManyWithoutUpdatorInput
 }
 
 export type UserUpdateInput = {
@@ -283,6 +293,8 @@ export type UserUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   addresses?: Prisma.AddressUpdateManyWithoutUserNestedInput
+  productCreated?: Prisma.ProductUpdateManyWithoutCreatorNestedInput
+  productUpdated?: Prisma.ProductUpdateManyWithoutUpdatorNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -294,6 +306,8 @@ export type UserUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   addresses?: Prisma.AddressUncheckedUpdateManyWithoutUserNestedInput
+  productCreated?: Prisma.ProductUncheckedUpdateManyWithoutCreatorNestedInput
+  productUpdated?: Prisma.ProductUncheckedUpdateManyWithoutUpdatorNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -387,6 +401,34 @@ export type UserUpdateOneRequiredWithoutAddressesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAddressesInput, Prisma.UserUpdateWithoutAddressesInput>, Prisma.UserUncheckedUpdateWithoutAddressesInput>
 }
 
+export type UserCreateNestedOneWithoutProductCreatedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutProductCreatedInput, Prisma.UserUncheckedCreateWithoutProductCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutProductCreatedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutProductUpdatedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutProductUpdatedInput, Prisma.UserUncheckedCreateWithoutProductUpdatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutProductUpdatedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutProductCreatedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutProductCreatedInput, Prisma.UserUncheckedCreateWithoutProductCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutProductCreatedInput
+  upsert?: Prisma.UserUpsertWithoutProductCreatedInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutProductCreatedInput, Prisma.UserUpdateWithoutProductCreatedInput>, Prisma.UserUncheckedUpdateWithoutProductCreatedInput>
+}
+
+export type UserUpdateOneRequiredWithoutProductUpdatedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutProductUpdatedInput, Prisma.UserUncheckedCreateWithoutProductUpdatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutProductUpdatedInput
+  upsert?: Prisma.UserUpsertWithoutProductUpdatedInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutProductUpdatedInput, Prisma.UserUpdateWithoutProductUpdatedInput>, Prisma.UserUncheckedUpdateWithoutProductUpdatedInput>
+}
+
 export type UserCreateWithoutAddressesInput = {
   id?: string
   name: string
@@ -395,6 +437,8 @@ export type UserCreateWithoutAddressesInput = {
   role?: $Enums.UserRole
   createdAt?: Date | string
   updatedAt?: Date | string
+  productCreated?: Prisma.ProductCreateNestedManyWithoutCreatorInput
+  productUpdated?: Prisma.ProductCreateNestedManyWithoutUpdatorInput
 }
 
 export type UserUncheckedCreateWithoutAddressesInput = {
@@ -405,6 +449,8 @@ export type UserUncheckedCreateWithoutAddressesInput = {
   role?: $Enums.UserRole
   createdAt?: Date | string
   updatedAt?: Date | string
+  productCreated?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatorInput
+  productUpdated?: Prisma.ProductUncheckedCreateNestedManyWithoutUpdatorInput
 }
 
 export type UserCreateOrConnectWithoutAddressesInput = {
@@ -431,6 +477,8 @@ export type UserUpdateWithoutAddressesInput = {
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  productCreated?: Prisma.ProductUpdateManyWithoutCreatorNestedInput
+  productUpdated?: Prisma.ProductUpdateManyWithoutUpdatorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAddressesInput = {
@@ -441,6 +489,136 @@ export type UserUncheckedUpdateWithoutAddressesInput = {
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  productCreated?: Prisma.ProductUncheckedUpdateManyWithoutCreatorNestedInput
+  productUpdated?: Prisma.ProductUncheckedUpdateManyWithoutUpdatorNestedInput
+}
+
+export type UserCreateWithoutProductCreatedInput = {
+  id?: string
+  name: string
+  email: string
+  hashedPassword: string
+  role?: $Enums.UserRole
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  addresses?: Prisma.AddressCreateNestedManyWithoutUserInput
+  productUpdated?: Prisma.ProductCreateNestedManyWithoutUpdatorInput
+}
+
+export type UserUncheckedCreateWithoutProductCreatedInput = {
+  id?: string
+  name: string
+  email: string
+  hashedPassword: string
+  role?: $Enums.UserRole
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  addresses?: Prisma.AddressUncheckedCreateNestedManyWithoutUserInput
+  productUpdated?: Prisma.ProductUncheckedCreateNestedManyWithoutUpdatorInput
+}
+
+export type UserCreateOrConnectWithoutProductCreatedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutProductCreatedInput, Prisma.UserUncheckedCreateWithoutProductCreatedInput>
+}
+
+export type UserCreateWithoutProductUpdatedInput = {
+  id?: string
+  name: string
+  email: string
+  hashedPassword: string
+  role?: $Enums.UserRole
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  addresses?: Prisma.AddressCreateNestedManyWithoutUserInput
+  productCreated?: Prisma.ProductCreateNestedManyWithoutCreatorInput
+}
+
+export type UserUncheckedCreateWithoutProductUpdatedInput = {
+  id?: string
+  name: string
+  email: string
+  hashedPassword: string
+  role?: $Enums.UserRole
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  addresses?: Prisma.AddressUncheckedCreateNestedManyWithoutUserInput
+  productCreated?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatorInput
+}
+
+export type UserCreateOrConnectWithoutProductUpdatedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutProductUpdatedInput, Prisma.UserUncheckedCreateWithoutProductUpdatedInput>
+}
+
+export type UserUpsertWithoutProductCreatedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutProductCreatedInput, Prisma.UserUncheckedUpdateWithoutProductCreatedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutProductCreatedInput, Prisma.UserUncheckedCreateWithoutProductCreatedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutProductCreatedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutProductCreatedInput, Prisma.UserUncheckedUpdateWithoutProductCreatedInput>
+}
+
+export type UserUpdateWithoutProductCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  hashedPassword?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  addresses?: Prisma.AddressUpdateManyWithoutUserNestedInput
+  productUpdated?: Prisma.ProductUpdateManyWithoutUpdatorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutProductCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  hashedPassword?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  addresses?: Prisma.AddressUncheckedUpdateManyWithoutUserNestedInput
+  productUpdated?: Prisma.ProductUncheckedUpdateManyWithoutUpdatorNestedInput
+}
+
+export type UserUpsertWithoutProductUpdatedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutProductUpdatedInput, Prisma.UserUncheckedUpdateWithoutProductUpdatedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutProductUpdatedInput, Prisma.UserUncheckedCreateWithoutProductUpdatedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutProductUpdatedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutProductUpdatedInput, Prisma.UserUncheckedUpdateWithoutProductUpdatedInput>
+}
+
+export type UserUpdateWithoutProductUpdatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  hashedPassword?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  addresses?: Prisma.AddressUpdateManyWithoutUserNestedInput
+  productCreated?: Prisma.ProductUpdateManyWithoutCreatorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutProductUpdatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  hashedPassword?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  addresses?: Prisma.AddressUncheckedUpdateManyWithoutUserNestedInput
+  productCreated?: Prisma.ProductUncheckedUpdateManyWithoutCreatorNestedInput
 }
 
 
@@ -450,10 +628,14 @@ export type UserUncheckedUpdateWithoutAddressesInput = {
 
 export type UserCountOutputType = {
   addresses: number
+  productCreated: number
+  productUpdated: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   addresses?: boolean | UserCountOutputTypeCountAddressesArgs
+  productCreated?: boolean | UserCountOutputTypeCountProductCreatedArgs
+  productUpdated?: boolean | UserCountOutputTypeCountProductUpdatedArgs
 }
 
 /**
@@ -473,6 +655,20 @@ export type UserCountOutputTypeCountAddressesArgs<ExtArgs extends runtime.Types.
   where?: Prisma.AddressWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountProductCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProductWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountProductUpdatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProductWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -483,6 +679,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   createdAt?: boolean
   updatedAt?: boolean
   addresses?: boolean | Prisma.User$addressesArgs<ExtArgs>
+  productCreated?: boolean | Prisma.User$productCreatedArgs<ExtArgs>
+  productUpdated?: boolean | Prisma.User$productUpdatedArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -519,6 +717,8 @@ export type UserSelectScalar = {
 export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "hashedPassword" | "role" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   addresses?: boolean | Prisma.User$addressesArgs<ExtArgs>
+  productCreated?: boolean | Prisma.User$productCreatedArgs<ExtArgs>
+  productUpdated?: boolean | Prisma.User$productUpdatedArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -528,6 +728,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   name: "User"
   objects: {
     addresses: Prisma.$AddressPayload<ExtArgs>[]
+    productCreated: Prisma.$ProductPayload<ExtArgs>[]
+    productUpdated: Prisma.$ProductPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -932,6 +1134,8 @@ readonly fields: UserFieldRefs;
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   addresses<T extends Prisma.User$addressesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$addressesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AddressPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  productCreated<T extends Prisma.User$productCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$productCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  productUpdated<T extends Prisma.User$productUpdatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$productUpdatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1382,6 +1586,54 @@ export type User$addressesArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   distinct?: Prisma.AddressScalarFieldEnum | Prisma.AddressScalarFieldEnum[]
+}
+
+/**
+ * User.productCreated
+ */
+export type User$productCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Product
+   */
+  select?: Prisma.ProductSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Product
+   */
+  omit?: Prisma.ProductOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProductInclude<ExtArgs> | null
+  where?: Prisma.ProductWhereInput
+  orderBy?: Prisma.ProductOrderByWithRelationInput | Prisma.ProductOrderByWithRelationInput[]
+  cursor?: Prisma.ProductWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProductScalarFieldEnum | Prisma.ProductScalarFieldEnum[]
+}
+
+/**
+ * User.productUpdated
+ */
+export type User$productUpdatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Product
+   */
+  select?: Prisma.ProductSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Product
+   */
+  omit?: Prisma.ProductOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProductInclude<ExtArgs> | null
+  where?: Prisma.ProductWhereInput
+  orderBy?: Prisma.ProductOrderByWithRelationInput | Prisma.ProductOrderByWithRelationInput[]
+  cursor?: Prisma.ProductWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProductScalarFieldEnum | Prisma.ProductScalarFieldEnum[]
 }
 
 /**
