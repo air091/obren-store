@@ -16,7 +16,7 @@ export class CreateProductDto {
 
   @IsString()
   @IsOptional()
-  description: string;
+  description?: string;
 
   @IsEnum(ProductStatus)
   @IsOptional()
@@ -34,10 +34,20 @@ export class CreateProductDto {
 
   @IsNumber()
   @IsNotEmpty()
+  @Transform(({ value }) =>
+    value !== undefined && value !== null && value !== ''
+      ? Number(value)
+      : value,
+  )
   price: number;
 
   @IsNumber()
   @IsOptional()
+  @Transform(({ value }) =>
+    value !== undefined && value !== null && value !== ''
+      ? Number(value)
+      : value,
+  )
   comparedAtPrice?: number;
 
   @IsNumber()

@@ -45,4 +45,13 @@ export class ProductsService {
       });
     });
   }
+
+  async findAll() {
+    return await this.prismaService.product.findMany({
+      include: {
+        images: true,
+        variants: true,
+      },
+    });
+  }
 }

@@ -62,7 +62,7 @@ model Product {
   id              String @id @default(uuid())
   name            String
   slug            String
-  description     String
+  description     String?
   status          ProductStatus @default(ACTIVE)
   createdById     String?
   creator         User? @relation("ProductCreator", fields: [createdById], references: [id], onDelete: SetNull, onUpdate: Cascade)

@@ -1,4 +1,4 @@
-import { Body, Controller, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Post, UseGuards } from '@nestjs/common';
 import { ProductsService } from './products.service.js';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
 import { RolesGuard } from '../auth/guards/roles.guard.js';
@@ -14,10 +14,17 @@ import {
 export class ProductsController {
   constructor(private readonly productsService: ProductsService) {}
 
+  @Post()
+  @Roles('ADMIN')
   create(
     @Body() createProductDto: CreateProductDto,
     @CurrentUser() user: AuthenticatedUser,
   ) {
     return this.productsService.create(createProductDto, user.id);
+  }
+
+  @Get()
+  findAll() {
+    return this.productsService.findAll();
   }
 }
