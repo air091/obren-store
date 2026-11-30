@@ -17,6 +17,7 @@ import {
   CurrentUser,
 } from '../auth/decorators/current-user.decorator.js';
 import { UpdateProductDto } from './dtos/update-product.dto.js';
+import { UpdateVariantDto } from './dtos/update-variant.dto.js';
 
 @Controller('products')
 @UseGuards(JwtAuthGuard, RolesGuard)
@@ -43,11 +44,26 @@ export class ProductsController {
   }
 
   @Patch(':id')
-  update(
+  @Roles('ADMIN')
+  updateProduct(
     @Param('id') id: string,
-    updateProductDto: UpdateProductDto,
+    @Body() updateProductDto: UpdateProductDto,
     @CurrentUser() user: AuthenticatedUser,
   ) {
     return this.productsService.updateProduct(id, updateProductDto, user.id);
+  }
+
+  @Patch(':productId/variants/:variantId')
+  @Roles('ADMIN')
+  updateProductVariant(
+    @Param('productId') productId: string,
+    @Param('variantId') variantId: string,
+    @Body() updateVariantDto: UpdateVariantDto,
+  ) {
+    return this.productsService.updateProductVariant(
+      productId,
+      variantId,
+      updateVariantDto,
+    );
   }
 }
