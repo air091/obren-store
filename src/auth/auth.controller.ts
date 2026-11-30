@@ -53,4 +53,16 @@ export class AuthController {
   getMe(@CurrentUser() user: AuthenticatedUser) {
     return user;
   }
+
+  @Post('logout')
+  logout(@Res({ passthrough: true }) response: Response) {
+    response.clearCookie('accessToken', {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      path: '/',
+    });
+
+    return { message: 'Logout successful' };
+  }
 }
