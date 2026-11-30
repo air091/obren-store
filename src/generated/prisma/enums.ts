@@ -15,3 +15,10 @@ export const UserRole = {
 } as const
 
 export type UserRole = (typeof UserRole)[keyof typeof UserRole]
+
+
+export const CountryCode = {
+  PH: 'PH'
+} as const
+
+export type CountryCode = (typeof CountryCode)[keyof typeof CountryCode]
