@@ -55,6 +55,16 @@ export class ProductsService {
     });
   }
 
+  async findAllAvailable() {
+    return await this.prismaService.product.findMany({
+      where: { deletedAt: null },
+      include: {
+        images: true,
+        variants: true,
+      },
+    });
+  }
+
   async findOne(id: string) {
     const product = await this.prismaService.product.findUnique({
       where: { id },
@@ -74,7 +84,12 @@ export class ProductsService {
   ) {
     const { name, description } = updateProductDto;
     return await this.prismaService.$transaction(async (tx) => {
-      const product = await this.findOne(id);
+      const product = await tx.product.findUnique({
+        where: { id },
+        select: { id: true },
+      });
+
+      if (!product) throw new NotFoundException('Product not found');
 
       const slug =
         name !== undefined ? name?.trim().replace(/\s+/g, '-') : undefined;
@@ -106,7 +121,8 @@ export class ProductsService {
     return await this.prismaService.$transaction(async (tx) => {
       // validate product variant
       const productVariant = await tx.productVariant.findFirst({
-        where: { id: variantId, productId },
+        where: { id: variantId, productId, deletedAt: null },
+        select: { id: true },
       });
       if (!productVariant)
         throw new NotFoundException('Product variant not found');
@@ -123,6 +139,46 @@ export class ProductsService {
         },
         include: {
           product: { include: { images: true } },
+        },
+      });
+    });
+  }
+
+  async softDeleteProduct(productId: string, userId: string) {
+    return await this.prismaService.$transaction(async (tx) => {
+      const product = await tx.product.findUnique({
+        where: { id: productId, deletedAt: null },
+        select: { id: true },
+      });
+
+      if (!product) throw new NotFoundException('Product not found');
+
+      return await tx.product.update({
+        where: { id: product.id },
+        data: {
+          updatedById: userId,
+          deletedAt: new Date(),
+        },
+      });
+    });
+  }
+
+  async softDeleteProductVariant(productId: string, variantId: string) {
+    return await this.prismaService.$transaction(async (tx) => {
+      // validate product variant
+      const productVariant = await tx.productVariant.findFirst({
+        where: { id: variantId, productId, deletedAt: null },
+        select: { id: true },
+      });
+
+      if (!productVariant)
+        throw new NotFoundException('Product variant not found');
+
+      // update variant
+      return await tx.productVariant.update({
+        where: { id: productVariant.id },
+        data: {
+          deletedAt: new Date(),
         },
       });
     });

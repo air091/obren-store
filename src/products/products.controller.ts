@@ -20,12 +20,12 @@ import { UpdateProductDto } from './dtos/update-product.dto.js';
 import { UpdateVariantDto } from './dtos/update-variant.dto.js';
 
 @Controller('products')
-@UseGuards(JwtAuthGuard, RolesGuard)
 export class ProductsController {
   constructor(private readonly productsService: ProductsService) {}
 
   @Post()
   @Roles('ADMIN')
+  @UseGuards(JwtAuthGuard, RolesGuard)
   create(
     @Body() createProductDto: CreateProductDto,
     @CurrentUser() user: AuthenticatedUser,
@@ -33,9 +33,16 @@ export class ProductsController {
     return this.productsService.create(createProductDto, user.id);
   }
 
-  @Get()
+  @Get('all')
+  @Roles('ADMIN')
+  @UseGuards(JwtAuthGuard, RolesGuard)
   findAll() {
     return this.productsService.findAll();
+  }
+
+  @Get()
+  findAllAvailable() {
+    return this.productsService.findAllAvailable();
   }
 
   @Get(':id')
@@ -45,6 +52,7 @@ export class ProductsController {
 
   @Patch(':id')
   @Roles('ADMIN')
+  @UseGuards(JwtAuthGuard, RolesGuard)
   updateProduct(
     @Param('id') id: string,
     @Body() updateProductDto: UpdateProductDto,
@@ -55,6 +63,7 @@ export class ProductsController {
 
   @Patch(':productId/variants/:variantId')
   @Roles('ADMIN')
+  @UseGuards(JwtAuthGuard, RolesGuard)
   updateProductVariant(
     @Param('productId') productId: string,
     @Param('variantId') variantId: string,
@@ -65,5 +74,15 @@ export class ProductsController {
       variantId,
       updateVariantDto,
     );
+  }
+
+  @Patch(':productId/soft-delete')
+  @Roles('ADMIN')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  softDeleteProduct(
+    @Param('productId') productId: string,
+    @CurrentUser() user: AuthenticatedUser,
+  ) {
+    return this.productsService.softDeleteProduct(productId, user.id);
   }
 }
