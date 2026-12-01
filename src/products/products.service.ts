@@ -43,6 +43,10 @@ export class ProductsService {
           comparedAtPrice,
           stockQuantity,
         },
+        include: {
+          product: true,
+          images: true,
+        },
       });
     });
   }
@@ -66,14 +70,21 @@ export class ProductsService {
         comparedAtPrice,
         stockQuantity,
       },
+      include: {
+        product: true,
+        images: true,
+      },
     });
   }
 
   async findAll() {
     return await this.prismaService.product.findMany({
       include: {
-        images: true,
-        variants: true,
+        variants: {
+          include: {
+            images: true,
+          },
+        },
       },
     });
   }
@@ -82,8 +93,7 @@ export class ProductsService {
     return await this.prismaService.product.findMany({
       where: { deletedAt: null },
       include: {
-        images: true,
-        variants: true,
+        variants: { include: { images: true } },
       },
     });
   }
@@ -92,8 +102,7 @@ export class ProductsService {
     const product = await this.prismaService.product.findUnique({
       where: { id },
       include: {
-        images: true,
-        variants: true,
+        variants: { include: { images: true } },
       },
     });
     if (!product) throw new NotFoundException('Product not found');
@@ -127,8 +136,7 @@ export class ProductsService {
           updatedById: userId,
         },
         include: {
-          images: true,
-          variants: true,
+          variants: { include: { images: true } },
         },
       });
     });
@@ -161,7 +169,8 @@ export class ProductsService {
           stockQuantity,
         },
         include: {
-          product: { include: { images: true } },
+          product: true,
+          images: true,
         },
       });
     });

@@ -18,6 +18,7 @@ import {
 } from '../auth/decorators/current-user.decorator.js';
 import { UpdateProductDto } from './dtos/update-product.dto.js';
 import { UpdateVariantDto } from './dtos/update-variant.dto.js';
+import { CreateProductVariantDto } from './dtos/create-product-variant.dto.js';
 
 @Controller('products')
 export class ProductsController {
@@ -31,6 +32,19 @@ export class ProductsController {
     @CurrentUser() user: AuthenticatedUser,
   ) {
     return this.productsService.create(createProductDto, user.id);
+  }
+
+  @Post(':productId/variant')
+  @Roles('ADMIN')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  createVariant(
+    @Param('productId') productId: string,
+    @Body() createProductVariantDto: CreateProductVariantDto,
+  ) {
+    return this.productsService.createVariant(
+      productId,
+      createProductVariantDto,
+    );
   }
 
   @Get('all')
