@@ -85,4 +85,14 @@ export class ProductsController {
   ) {
     return this.productsService.softDeleteProduct(productId, user.id);
   }
+
+  @Patch(':productId/variant/:variantId/soft-delete')
+  @Roles('ADMIN')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  softDeleteProductVariant(
+    @Param('productId') productId: string,
+    @Param('variantId') variantId: string,
+  ) {
+    return this.productsService.softDeleteProductVariant(productId, variantId);
+  }
 }

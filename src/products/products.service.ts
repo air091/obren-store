@@ -3,6 +3,7 @@ import { PrismaService } from '../prisma/prisma.service.js';
 import { CreateProductDto } from './dtos/create-product.dto.js';
 import { UpdateProductDto } from './dtos/update-product.dto.js';
 import { UpdateVariantDto } from './dtos/update-variant.dto.js';
+import { CreateProductVariantDto } from './dtos/create-product-variant.dto.js';
 
 @Injectable()
 export class ProductsService {
@@ -43,6 +44,28 @@ export class ProductsService {
           stockQuantity,
         },
       });
+    });
+  }
+
+  async createVariant(
+    productId: string,
+    createProductVariantDto: CreateProductVariantDto,
+  ) {
+    const { title, size, price, comparedAtPrice, stockQuantity } =
+      createProductVariantDto;
+    const product = await this.findOne(productId);
+
+    const generatedSku = 'PR-' + Date.now();
+    return await this.prismaService.productVariant.create({
+      data: {
+        productId: product.id,
+        sku: generatedSku,
+        title,
+        size,
+        price,
+        comparedAtPrice,
+        stockQuantity,
+      },
     });
   }
 

@@ -66,24 +66,9 @@ model Product {
   updatedAt       DateTime @updatedAt
   deletedAt       DateTime?
 
-  images          ProductImage[]
   variants        ProductVariant[]
 
   @@index([slug])
-}
-
-model ProductImage {
-  id              String @id @default(uuid())
-  productId       String
-  product         Product @relation(fields: [productId], references: [id], onUpdate: Cascade)
-  link            String
-  allText         String?
-  sortOrder       Int @default(0)
-  isPrimary       Boolean @default(false)
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
-
-  @@index([productId])
 }
 
 model ProductVariant {
@@ -100,4 +85,22 @@ model ProductVariant {
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
   deletedAt       DateTime?
+
+  images          ProductImage[]
+
+  @@index([productId])
+}
+
+model ProductImage {
+  id              String @id @default(uuid())
+  variantId       String
+  variant         ProductVariant @relation(fields: [variantId], references: [id], onUpdate: Cascade)
+  link            String
+  allText         String?
+  sortOrder       Int @default(0)
+  isPrimary       Boolean @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([variantId])
 }
