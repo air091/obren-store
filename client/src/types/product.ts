@@ -2,9 +2,9 @@ export interface Product {
   id: string;
   name: string;
   slug: string;
-  description: string;
+  description?: string;
   createdById: string;
-  updatedById: string;
+  updatedById?: string;
   variants: ProductVariant[];
   createdAt: Date;
   updatedAt: Date;
