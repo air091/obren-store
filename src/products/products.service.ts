@@ -12,7 +12,6 @@ export class ProductsService {
     let {
       name,
       description,
-      status,
       title,
       size,
       price,
@@ -27,7 +26,6 @@ export class ProductsService {
           name,
           slug,
           description,
-          status,
           createdById: userId,
         },
       });
@@ -74,7 +72,7 @@ export class ProductsService {
     updateProductDto: UpdateProductDto,
     userId: string,
   ) {
-    const { name, description, status } = updateProductDto;
+    const { name, description } = updateProductDto;
     return await this.prismaService.$transaction(async (tx) => {
       const product = await this.findOne(id);
 
@@ -88,7 +86,6 @@ export class ProductsService {
           name,
           slug,
           description,
-          status,
           updatedById: userId,
         },
         include: {

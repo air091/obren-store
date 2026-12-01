@@ -1,7 +1,4 @@
-import { PartialType } from '@nestjs/mapped-types';
-import { CreateProductDto } from './create-product.dto.js';
-import { ProductStatus } from '../../generated/prisma/enums.js';
-import { IsEnum, IsOptional, IsString } from 'class-validator';
+import { IsOptional, IsString } from 'class-validator';
 import { Transform } from 'class-transformer';
 
 export class UpdateProductDto {
@@ -13,8 +10,4 @@ export class UpdateProductDto {
   @IsString()
   @IsOptional()
   description?: string;
-
-  @IsEnum(ProductStatus)
-  @IsOptional()
-  status?: ProductStatus;
 }
