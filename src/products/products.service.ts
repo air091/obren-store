@@ -1,10 +1,15 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { CreateProductDto } from './dtos/create-product.dto.js';
 import { UpdateProductDto } from './dtos/update-product.dto.js';
 import { UpdateVariantDto } from './dtos/update-variant.dto.js';
 import { CreateProductVariantDto } from './dtos/create-product-variant.dto.js';
 import { CloudinaryService } from '../cloudinary/cloudinary.service.js';
+import { UploadApiResponse } from 'cloudinary';
 
 @Injectable()
 export class ProductsService {
@@ -220,21 +225,68 @@ export class ProductsService {
     });
   }
 
-  async uploadProductVariantImage(
+  async uploadVariantImages(
     productId: string,
     variantId: string,
-    imageUrl: string,
+    files: Express.Multer.File[],
   ) {
-    return await this.prismaService.$transaction(async (tx) => {
-      const productVariant = await tx.productVariant.findUnique({
-        where: { id: variantId, productId },
-      });
-      if (!productVariant) throw new NotFoundException('Product not found');
+    if (!files || files.length === 0)
+      throw new BadRequestException('Please upload at least one image');
 
-      return await tx.productVariant.update({
-        where: { id: productVariant.id },
-        data: {},
-      });
+    // validate variant product
+    const variant = await this.prismaService.productVariant.findFirst({
+      where: { id: variantId, productId },
     });
+
+    if (!variant) throw new NotFoundException('Product variant not found');
+
+    const imageStats = await this.prismaService.productImage.aggregate({
+      where: { variantId },
+      _max: { sortOrder: true },
+      _count: { _all: true },
+    });
+
+    // image information
+    const startingOrder = (imageStats._max.sortOrder ?? -1) + 1;
+    const isFirstUpload = imageStats._count._all === 0;
+
+    // upload images to cloudinary
+    const uploadedImages =
+      await this.cloudinaryService.uploadMultipleImages(files);
+
+    try {
+      // save images to database
+      const images = await this.prismaService.$transaction(async (tx) => {
+        const publicIds = uploadedImages.map((image) => image.public_id);
+
+        await tx.productImage.createMany({
+          data: uploadedImages.map((image, index) => ({
+            variantId,
+            link: image.secure_url,
+            cloudinaryPublicId: image.public_id,
+            sortOrder: startingOrder + index,
+            isPrimary: isFirstUpload && index === 0,
+          })),
+        });
+
+        return tx.productImage.findMany({
+          where: { variantId, cloudinaryPublicId: { in: publicIds } },
+          orderBy: {
+            sortOrder: 'asc',
+          },
+        });
+      });
+
+      return { message: 'Images uploaded successfully', images };
+    } catch (error) {
+      // clean cloudinary
+      await Promise.allSettled(
+        uploadedImages.map((image) =>
+          this.cloudinaryService.deleteImage(image.public_id),
+        ),
+      );
+
+      return error;
+    }
   }
 }

@@ -39,6 +39,30 @@ export class CloudinaryService {
   async uploadMultipleImages(
     files: Express.Multer.File[],
   ): Promise<UploadApiResponse[]> {
-    return Promise.all(files.map((file) => this.uploadImage(file)));
+    const results = await Promise.allSettled(
+      files.map((file) => this.uploadImage(file)),
+    );
+
+    const successfulUploads = results
+      .filter(
+        (result): result is PromiseFulfilledResult<UploadApiResponse> =>
+          result.status === 'fulfilled',
+      )
+      .map((result) => result.value);
+
+    const failedUpload = results.find((result) => result.status === 'rejected');
+
+    if (failedUpload) {
+      await Promise.allSettled(
+        successfulUploads.map((image) => this.deleteImage(image.public_id)),
+      );
+      throw failedUpload.reason;
+    }
+
+    return successfulUploads;
+  }
+
+  async deleteImage(publicId: string) {
+    return cloudinary.uploader.destroy(publicId, { resource_type: 'image' });
   }
 }

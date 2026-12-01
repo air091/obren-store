@@ -5,7 +5,7 @@ import {
   Param,
   Patch,
   Post,
-  UploadedFile,
+  UploadedFiles,
   UseGuards,
   UseInterceptors,
 } from '@nestjs/common';
@@ -21,8 +21,9 @@ import {
 import { UpdateProductDto } from './dtos/update-product.dto.js';
 import { UpdateVariantDto } from './dtos/update-variant.dto.js';
 import { CreateProductVariantDto } from './dtos/create-product-variant.dto.js';
-import { FileInterceptor } from '@nestjs/platform-express';
+import { FilesInterceptor } from '@nestjs/platform-express';
 import { CloudinaryService } from '../cloudinary/cloudinary.service.js';
+import { UserRole } from '../generated/prisma/enums.js';
 
 @Controller('api/products')
 export class ProductsController {
@@ -41,7 +42,7 @@ export class ProductsController {
     return this.productsService.create(createProductDto, user.id);
   }
 
-  @Post(':productId/variant')
+  @Post(':productId/variants')
   @Roles('ADMIN')
   @UseGuards(JwtAuthGuard, RolesGuard)
   createVariant(
@@ -107,7 +108,7 @@ export class ProductsController {
     return this.productsService.softDeleteProduct(productId, user.id);
   }
 
-  @Patch(':productId/variant/:variantId/soft-delete')
+  @Patch(':productId/variants/:variantId/soft-delete')
   @Roles('ADMIN')
   @UseGuards(JwtAuthGuard, RolesGuard)
   softDeleteProductVariant(
@@ -117,16 +118,19 @@ export class ProductsController {
     return this.productsService.softDeleteProductVariant(productId, variantId);
   }
 
-  @Post('upload-image')
-  @Roles('ADMIN')
+  @Post(':productId/variants/:variantId/images')
+  @Roles(UserRole.ADMIN)
   @UseGuards(JwtAuthGuard, RolesGuard)
-  @UseInterceptors(FileInterceptor('file'))
-  async uploadImage(@UploadedFile() file: Express.Multer.File) {
-    const result = await this.cloudinaryService.uploadImage(file);
-    return {
-      message: 'Image uploaded successfully',
-      imageUrl: result.secure_url,
-      publicId: result.public_id,
-    };
+  @UseInterceptors(FilesInterceptor('files', 5))
+  async uploadVariantImages(
+    @Param('productId') productId: string,
+    @Param('variantId') variantId: string,
+    @UploadedFiles() files: Express.Multer.File[],
+  ) {
+    return this.productsService.uploadVariantImages(
+      productId,
+      variantId,
+      files,
+    );
   }
 }
