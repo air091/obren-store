@@ -38,7 +38,7 @@ export type ProductImageMinAggregateOutputType = {
   id: string | null
   variantId: string | null
   link: string | null
-  allText: string | null
+  altText: string | null
   sortOrder: number | null
   isPrimary: boolean | null
   createdAt: Date | null
@@ -49,7 +49,7 @@ export type ProductImageMaxAggregateOutputType = {
   id: string | null
   variantId: string | null
   link: string | null
-  allText: string | null
+  altText: string | null
   sortOrder: number | null
   isPrimary: boolean | null
   createdAt: Date | null
@@ -60,7 +60,7 @@ export type ProductImageCountAggregateOutputType = {
   id: number
   variantId: number
   link: number
-  allText: number
+  altText: number
   sortOrder: number
   isPrimary: number
   createdAt: number
@@ -81,7 +81,7 @@ export type ProductImageMinAggregateInputType = {
   id?: true
   variantId?: true
   link?: true
-  allText?: true
+  altText?: true
   sortOrder?: true
   isPrimary?: true
   createdAt?: true
@@ -92,7 +92,7 @@ export type ProductImageMaxAggregateInputType = {
   id?: true
   variantId?: true
   link?: true
-  allText?: true
+  altText?: true
   sortOrder?: true
   isPrimary?: true
   createdAt?: true
@@ -103,7 +103,7 @@ export type ProductImageCountAggregateInputType = {
   id?: true
   variantId?: true
   link?: true
-  allText?: true
+  altText?: true
   sortOrder?: true
   isPrimary?: true
   createdAt?: true
@@ -201,7 +201,7 @@ export type ProductImageGroupByOutputType = {
   id: string
   variantId: string
   link: string
-  allText: string | null
+  altText: string | null
   sortOrder: number
   isPrimary: boolean
   createdAt: Date
@@ -235,7 +235,7 @@ export type ProductImageWhereInput = {
   id?: Prisma.StringFilter<"ProductImage"> | string
   variantId?: Prisma.StringFilter<"ProductImage"> | string
   link?: Prisma.StringFilter<"ProductImage"> | string
-  allText?: Prisma.StringNullableFilter<"ProductImage"> | string | null
+  altText?: Prisma.StringNullableFilter<"ProductImage"> | string | null
   sortOrder?: Prisma.IntFilter<"ProductImage"> | number
   isPrimary?: Prisma.BoolFilter<"ProductImage"> | boolean
   createdAt?: Prisma.DateTimeFilter<"ProductImage"> | Date | string
@@ -247,7 +247,7 @@ export type ProductImageOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   variantId?: Prisma.SortOrder
   link?: Prisma.SortOrder
-  allText?: Prisma.SortOrderInput | Prisma.SortOrder
+  altText?: Prisma.SortOrderInput | Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   isPrimary?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -262,7 +262,7 @@ export type ProductImageWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.ProductImageWhereInput | Prisma.ProductImageWhereInput[]
   variantId?: Prisma.StringFilter<"ProductImage"> | string
   link?: Prisma.StringFilter<"ProductImage"> | string
-  allText?: Prisma.StringNullableFilter<"ProductImage"> | string | null
+  altText?: Prisma.StringNullableFilter<"ProductImage"> | string | null
   sortOrder?: Prisma.IntFilter<"ProductImage"> | number
   isPrimary?: Prisma.BoolFilter<"ProductImage"> | boolean
   createdAt?: Prisma.DateTimeFilter<"ProductImage"> | Date | string
@@ -274,7 +274,7 @@ export type ProductImageOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   variantId?: Prisma.SortOrder
   link?: Prisma.SortOrder
-  allText?: Prisma.SortOrderInput | Prisma.SortOrder
+  altText?: Prisma.SortOrderInput | Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   isPrimary?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -293,7 +293,7 @@ export type ProductImageScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"ProductImage"> | string
   variantId?: Prisma.StringWithAggregatesFilter<"ProductImage"> | string
   link?: Prisma.StringWithAggregatesFilter<"ProductImage"> | string
-  allText?: Prisma.StringNullableWithAggregatesFilter<"ProductImage"> | string | null
+  altText?: Prisma.StringNullableWithAggregatesFilter<"ProductImage"> | string | null
   sortOrder?: Prisma.IntWithAggregatesFilter<"ProductImage"> | number
   isPrimary?: Prisma.BoolWithAggregatesFilter<"ProductImage"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ProductImage"> | Date | string
@@ -303,7 +303,7 @@ export type ProductImageScalarWhereWithAggregatesInput = {
 export type ProductImageCreateInput = {
   id?: string
   link: string
-  allText?: string | null
+  altText?: string | null
   sortOrder?: number
   isPrimary?: boolean
   createdAt?: Date | string
@@ -315,7 +315,7 @@ export type ProductImageUncheckedCreateInput = {
   id?: string
   variantId: string
   link: string
-  allText?: string | null
+  altText?: string | null
   sortOrder?: number
   isPrimary?: boolean
   createdAt?: Date | string
@@ -325,7 +325,7 @@ export type ProductImageUncheckedCreateInput = {
 export type ProductImageUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   link?: Prisma.StringFieldUpdateOperationsInput | string
-  allText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -337,7 +337,7 @@ export type ProductImageUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   variantId?: Prisma.StringFieldUpdateOperationsInput | string
   link?: Prisma.StringFieldUpdateOperationsInput | string
-  allText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -348,7 +348,7 @@ export type ProductImageCreateManyInput = {
   id?: string
   variantId: string
   link: string
-  allText?: string | null
+  altText?: string | null
   sortOrder?: number
   isPrimary?: boolean
   createdAt?: Date | string
@@ -358,7 +358,7 @@ export type ProductImageCreateManyInput = {
 export type ProductImageUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   link?: Prisma.StringFieldUpdateOperationsInput | string
-  allText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -369,7 +369,7 @@ export type ProductImageUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   variantId?: Prisma.StringFieldUpdateOperationsInput | string
   link?: Prisma.StringFieldUpdateOperationsInput | string
-  allText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -390,7 +390,7 @@ export type ProductImageCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   variantId?: Prisma.SortOrder
   link?: Prisma.SortOrder
-  allText?: Prisma.SortOrder
+  altText?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   isPrimary?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -405,7 +405,7 @@ export type ProductImageMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   variantId?: Prisma.SortOrder
   link?: Prisma.SortOrder
-  allText?: Prisma.SortOrder
+  altText?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   isPrimary?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -416,7 +416,7 @@ export type ProductImageMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   variantId?: Prisma.SortOrder
   link?: Prisma.SortOrder
-  allText?: Prisma.SortOrder
+  altText?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   isPrimary?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -472,7 +472,7 @@ export type ProductImageUncheckedUpdateManyWithoutVariantNestedInput = {
 export type ProductImageCreateWithoutVariantInput = {
   id?: string
   link: string
-  allText?: string | null
+  altText?: string | null
   sortOrder?: number
   isPrimary?: boolean
   createdAt?: Date | string
@@ -482,7 +482,7 @@ export type ProductImageCreateWithoutVariantInput = {
 export type ProductImageUncheckedCreateWithoutVariantInput = {
   id?: string
   link: string
-  allText?: string | null
+  altText?: string | null
   sortOrder?: number
   isPrimary?: boolean
   createdAt?: Date | string
@@ -522,7 +522,7 @@ export type ProductImageScalarWhereInput = {
   id?: Prisma.StringFilter<"ProductImage"> | string
   variantId?: Prisma.StringFilter<"ProductImage"> | string
   link?: Prisma.StringFilter<"ProductImage"> | string
-  allText?: Prisma.StringNullableFilter<"ProductImage"> | string | null
+  altText?: Prisma.StringNullableFilter<"ProductImage"> | string | null
   sortOrder?: Prisma.IntFilter<"ProductImage"> | number
   isPrimary?: Prisma.BoolFilter<"ProductImage"> | boolean
   createdAt?: Prisma.DateTimeFilter<"ProductImage"> | Date | string
@@ -532,7 +532,7 @@ export type ProductImageScalarWhereInput = {
 export type ProductImageCreateManyVariantInput = {
   id?: string
   link: string
-  allText?: string | null
+  altText?: string | null
   sortOrder?: number
   isPrimary?: boolean
   createdAt?: Date | string
@@ -542,7 +542,7 @@ export type ProductImageCreateManyVariantInput = {
 export type ProductImageUpdateWithoutVariantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   link?: Prisma.StringFieldUpdateOperationsInput | string
-  allText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -552,7 +552,7 @@ export type ProductImageUpdateWithoutVariantInput = {
 export type ProductImageUncheckedUpdateWithoutVariantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   link?: Prisma.StringFieldUpdateOperationsInput | string
-  allText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -562,7 +562,7 @@ export type ProductImageUncheckedUpdateWithoutVariantInput = {
 export type ProductImageUncheckedUpdateManyWithoutVariantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   link?: Prisma.StringFieldUpdateOperationsInput | string
-  allText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -575,7 +575,7 @@ export type ProductImageSelect<ExtArgs extends runtime.Types.Extensions.Internal
   id?: boolean
   variantId?: boolean
   link?: boolean
-  allText?: boolean
+  altText?: boolean
   sortOrder?: boolean
   isPrimary?: boolean
   createdAt?: boolean
@@ -587,7 +587,7 @@ export type ProductImageSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   id?: boolean
   variantId?: boolean
   link?: boolean
-  allText?: boolean
+  altText?: boolean
   sortOrder?: boolean
   isPrimary?: boolean
   createdAt?: boolean
@@ -599,7 +599,7 @@ export type ProductImageSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   id?: boolean
   variantId?: boolean
   link?: boolean
-  allText?: boolean
+  altText?: boolean
   sortOrder?: boolean
   isPrimary?: boolean
   createdAt?: boolean
@@ -611,14 +611,14 @@ export type ProductImageSelectScalar = {
   id?: boolean
   variantId?: boolean
   link?: boolean
-  allText?: boolean
+  altText?: boolean
   sortOrder?: boolean
   isPrimary?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ProductImageOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "variantId" | "link" | "allText" | "sortOrder" | "isPrimary" | "createdAt" | "updatedAt", ExtArgs["result"]["productImage"]>
+export type ProductImageOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "variantId" | "link" | "altText" | "sortOrder" | "isPrimary" | "createdAt" | "updatedAt", ExtArgs["result"]["productImage"]>
 export type ProductImageInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   variant?: boolean | Prisma.ProductVariantDefaultArgs<ExtArgs>
 }
@@ -638,7 +638,7 @@ export type $ProductImagePayload<ExtArgs extends runtime.Types.Extensions.Intern
     id: string
     variantId: string
     link: string
-    allText: string | null
+    altText: string | null
     sortOrder: number
     isPrimary: boolean
     createdAt: Date
@@ -1070,7 +1070,7 @@ export interface ProductImageFieldRefs {
   readonly id: Prisma.FieldRef<"ProductImage", 'String'>
   readonly variantId: Prisma.FieldRef<"ProductImage", 'String'>
   readonly link: Prisma.FieldRef<"ProductImage", 'String'>
-  readonly allText: Prisma.FieldRef<"ProductImage", 'String'>
+  readonly altText: Prisma.FieldRef<"ProductImage", 'String'>
   readonly sortOrder: Prisma.FieldRef<"ProductImage", 'Int'>
   readonly isPrimary: Prisma.FieldRef<"ProductImage", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"ProductImage", 'DateTime'>

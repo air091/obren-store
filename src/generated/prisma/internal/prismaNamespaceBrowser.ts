@@ -144,7 +144,7 @@ export const ProductImageScalarFieldEnum = {
   id: 'id',
   variantId: 'variantId',
   link: 'link',
-  allText: 'allText',
+  altText: 'altText',
   sortOrder: 'sortOrder',
   isPrimary: 'isPrimary',
   createdAt: 'createdAt',

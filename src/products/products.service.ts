@@ -219,4 +219,22 @@ export class ProductsService {
       });
     });
   }
+
+  async uploadProductVariantImage(
+    productId: string,
+    variantId: string,
+    imageUrl: string,
+  ) {
+    return await this.prismaService.$transaction(async (tx) => {
+      const productVariant = await tx.productVariant.findUnique({
+        where: { id: variantId, productId },
+      });
+      if (!productVariant) throw new NotFoundException('Product not found');
+
+      return await tx.productVariant.update({
+        where: { id: productVariant.id },
+        data: {},
+      });
+    });
+  }
 }

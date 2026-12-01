@@ -5,7 +5,9 @@ import {
   Param,
   Patch,
   Post,
+  UploadedFile,
   UseGuards,
+  UseInterceptors,
 } from '@nestjs/common';
 import { ProductsService } from './products.service.js';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
@@ -19,10 +21,15 @@ import {
 import { UpdateProductDto } from './dtos/update-product.dto.js';
 import { UpdateVariantDto } from './dtos/update-variant.dto.js';
 import { CreateProductVariantDto } from './dtos/create-product-variant.dto.js';
+import { FileInterceptor } from '@nestjs/platform-express';
+import { CloudinaryService } from '../cloudinary/cloudinary.service.js';
 
 @Controller('api/products')
 export class ProductsController {
-  constructor(private readonly productsService: ProductsService) {}
+  constructor(
+    private readonly productsService: ProductsService,
+    private readonly cloudinaryService: CloudinaryService,
+  ) {}
 
   @Post()
   @Roles('ADMIN')
@@ -108,5 +115,18 @@ export class ProductsController {
     @Param('variantId') variantId: string,
   ) {
     return this.productsService.softDeleteProductVariant(productId, variantId);
+  }
+
+  @Post('upload-image')
+  @Roles('ADMIN')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @UseInterceptors(FileInterceptor('file'))
+  async uploadImage(@UploadedFile() file: Express.Multer.File) {
+    const result = await this.cloudinaryService.uploadImage(file);
+    return {
+      message: 'Image uploaded successfully',
+      imageUrl: result.secure_url,
+      publicId: result.public_id,
+    };
   }
 }
