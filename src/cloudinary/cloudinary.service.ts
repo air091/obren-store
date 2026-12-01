@@ -35,4 +35,10 @@ export class CloudinaryService {
       uploadStream.end(file.buffer);
     });
   }
+
+  async uploadMultipleImages(
+    files: Express.Multer.File[],
+  ): Promise<UploadApiResponse[]> {
+    return Promise.all(files.map((file) => this.uploadImage(file)));
+  }
 }
