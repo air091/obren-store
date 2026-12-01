@@ -19,7 +19,7 @@ import {
 } from '../auth/decorators/current-user.decorator.js';
 import { UpdateAddressDto } from './dtos/update-address.dto.js';
 
-@Controller('addresses')
+@Controller('api/addresses')
 @UseGuards(JwtAuthGuard)
 export class AddressesController {
   constructor(private readonly addressesService: AddressesService) {}

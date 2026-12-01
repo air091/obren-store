@@ -9,7 +9,7 @@ import {
 } from './decorators/current-user.decorator.js';
 import type { Response } from 'express';
 
-@Controller('auth')
+@Controller('api/auth')
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
