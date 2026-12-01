@@ -4,10 +4,14 @@ import { CreateProductDto } from './dtos/create-product.dto.js';
 import { UpdateProductDto } from './dtos/update-product.dto.js';
 import { UpdateVariantDto } from './dtos/update-variant.dto.js';
 import { CreateProductVariantDto } from './dtos/create-product-variant.dto.js';
+import { CloudinaryService } from '../cloudinary/cloudinary.service.js';
 
 @Injectable()
 export class ProductsService {
-  constructor(private readonly prismaService: PrismaService) {}
+  constructor(
+    private readonly prismaService: PrismaService,
+    private readonly cloudinaryService: CloudinaryService,
+  ) {}
 
   async create(createProductDto: CreateProductDto, userId: string) {
     let {

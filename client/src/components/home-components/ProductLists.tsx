@@ -32,7 +32,7 @@ export default function ProductLists() {
           <li key={p.id}>
             {/* card */}
             <div>
-              <p>Name: {p.name}</p>
+              <p>{p.name}</p>
               <p>{p.description}</p>
             </div>
           </li>
