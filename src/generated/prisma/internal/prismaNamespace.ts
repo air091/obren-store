@@ -899,6 +899,7 @@ export type ProductVariantScalarFieldEnum = (typeof ProductVariantScalarFieldEnu
 export const ProductImageScalarFieldEnum = {
   id: 'id',
   variantId: 'variantId',
+  cloudinaryPublicId: 'cloudinaryPublicId',
   link: 'link',
   altText: 'altText',
   sortOrder: 'sortOrder',

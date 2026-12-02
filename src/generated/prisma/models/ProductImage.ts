@@ -37,6 +37,7 @@ export type ProductImageSumAggregateOutputType = {
 export type ProductImageMinAggregateOutputType = {
   id: string | null
   variantId: string | null
+  cloudinaryPublicId: string | null
   link: string | null
   altText: string | null
   sortOrder: number | null
@@ -48,6 +49,7 @@ export type ProductImageMinAggregateOutputType = {
 export type ProductImageMaxAggregateOutputType = {
   id: string | null
   variantId: string | null
+  cloudinaryPublicId: string | null
   link: string | null
   altText: string | null
   sortOrder: number | null
@@ -59,6 +61,7 @@ export type ProductImageMaxAggregateOutputType = {
 export type ProductImageCountAggregateOutputType = {
   id: number
   variantId: number
+  cloudinaryPublicId: number
   link: number
   altText: number
   sortOrder: number
@@ -80,6 +83,7 @@ export type ProductImageSumAggregateInputType = {
 export type ProductImageMinAggregateInputType = {
   id?: true
   variantId?: true
+  cloudinaryPublicId?: true
   link?: true
   altText?: true
   sortOrder?: true
@@ -91,6 +95,7 @@ export type ProductImageMinAggregateInputType = {
 export type ProductImageMaxAggregateInputType = {
   id?: true
   variantId?: true
+  cloudinaryPublicId?: true
   link?: true
   altText?: true
   sortOrder?: true
@@ -102,6 +107,7 @@ export type ProductImageMaxAggregateInputType = {
 export type ProductImageCountAggregateInputType = {
   id?: true
   variantId?: true
+  cloudinaryPublicId?: true
   link?: true
   altText?: true
   sortOrder?: true
@@ -200,6 +206,7 @@ export type ProductImageGroupByArgs<ExtArgs extends runtime.Types.Extensions.Int
 export type ProductImageGroupByOutputType = {
   id: string
   variantId: string
+  cloudinaryPublicId: string
   link: string
   altText: string | null
   sortOrder: number
@@ -234,6 +241,7 @@ export type ProductImageWhereInput = {
   NOT?: Prisma.ProductImageWhereInput | Prisma.ProductImageWhereInput[]
   id?: Prisma.StringFilter<"ProductImage"> | string
   variantId?: Prisma.StringFilter<"ProductImage"> | string
+  cloudinaryPublicId?: Prisma.StringFilter<"ProductImage"> | string
   link?: Prisma.StringFilter<"ProductImage"> | string
   altText?: Prisma.StringNullableFilter<"ProductImage"> | string | null
   sortOrder?: Prisma.IntFilter<"ProductImage"> | number
@@ -246,6 +254,7 @@ export type ProductImageWhereInput = {
 export type ProductImageOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   variantId?: Prisma.SortOrder
+  cloudinaryPublicId?: Prisma.SortOrder
   link?: Prisma.SortOrder
   altText?: Prisma.SortOrderInput | Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
@@ -257,6 +266,7 @@ export type ProductImageOrderByWithRelationInput = {
 
 export type ProductImageWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  cloudinaryPublicId?: string
   AND?: Prisma.ProductImageWhereInput | Prisma.ProductImageWhereInput[]
   OR?: Prisma.ProductImageWhereInput[]
   NOT?: Prisma.ProductImageWhereInput | Prisma.ProductImageWhereInput[]
@@ -268,11 +278,12 @@ export type ProductImageWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"ProductImage"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ProductImage"> | Date | string
   variant?: Prisma.XOR<Prisma.ProductVariantScalarRelationFilter, Prisma.ProductVariantWhereInput>
-}, "id">
+}, "id" | "cloudinaryPublicId">
 
 export type ProductImageOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   variantId?: Prisma.SortOrder
+  cloudinaryPublicId?: Prisma.SortOrder
   link?: Prisma.SortOrder
   altText?: Prisma.SortOrderInput | Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
@@ -292,6 +303,7 @@ export type ProductImageScalarWhereWithAggregatesInput = {
   NOT?: Prisma.ProductImageScalarWhereWithAggregatesInput | Prisma.ProductImageScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"ProductImage"> | string
   variantId?: Prisma.StringWithAggregatesFilter<"ProductImage"> | string
+  cloudinaryPublicId?: Prisma.StringWithAggregatesFilter<"ProductImage"> | string
   link?: Prisma.StringWithAggregatesFilter<"ProductImage"> | string
   altText?: Prisma.StringNullableWithAggregatesFilter<"ProductImage"> | string | null
   sortOrder?: Prisma.IntWithAggregatesFilter<"ProductImage"> | number
@@ -302,6 +314,7 @@ export type ProductImageScalarWhereWithAggregatesInput = {
 
 export type ProductImageCreateInput = {
   id?: string
+  cloudinaryPublicId: string
   link: string
   altText?: string | null
   sortOrder?: number
@@ -314,6 +327,7 @@ export type ProductImageCreateInput = {
 export type ProductImageUncheckedCreateInput = {
   id?: string
   variantId: string
+  cloudinaryPublicId: string
   link: string
   altText?: string | null
   sortOrder?: number
@@ -324,6 +338,7 @@ export type ProductImageUncheckedCreateInput = {
 
 export type ProductImageUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  cloudinaryPublicId?: Prisma.StringFieldUpdateOperationsInput | string
   link?: Prisma.StringFieldUpdateOperationsInput | string
   altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
@@ -336,6 +351,7 @@ export type ProductImageUpdateInput = {
 export type ProductImageUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   variantId?: Prisma.StringFieldUpdateOperationsInput | string
+  cloudinaryPublicId?: Prisma.StringFieldUpdateOperationsInput | string
   link?: Prisma.StringFieldUpdateOperationsInput | string
   altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
@@ -347,6 +363,7 @@ export type ProductImageUncheckedUpdateInput = {
 export type ProductImageCreateManyInput = {
   id?: string
   variantId: string
+  cloudinaryPublicId: string
   link: string
   altText?: string | null
   sortOrder?: number
@@ -357,6 +374,7 @@ export type ProductImageCreateManyInput = {
 
 export type ProductImageUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  cloudinaryPublicId?: Prisma.StringFieldUpdateOperationsInput | string
   link?: Prisma.StringFieldUpdateOperationsInput | string
   altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
@@ -368,6 +386,7 @@ export type ProductImageUpdateManyMutationInput = {
 export type ProductImageUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   variantId?: Prisma.StringFieldUpdateOperationsInput | string
+  cloudinaryPublicId?: Prisma.StringFieldUpdateOperationsInput | string
   link?: Prisma.StringFieldUpdateOperationsInput | string
   altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
@@ -389,6 +408,7 @@ export type ProductImageOrderByRelationAggregateInput = {
 export type ProductImageCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   variantId?: Prisma.SortOrder
+  cloudinaryPublicId?: Prisma.SortOrder
   link?: Prisma.SortOrder
   altText?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
@@ -404,6 +424,7 @@ export type ProductImageAvgOrderByAggregateInput = {
 export type ProductImageMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   variantId?: Prisma.SortOrder
+  cloudinaryPublicId?: Prisma.SortOrder
   link?: Prisma.SortOrder
   altText?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
@@ -415,6 +436,7 @@ export type ProductImageMaxOrderByAggregateInput = {
 export type ProductImageMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   variantId?: Prisma.SortOrder
+  cloudinaryPublicId?: Prisma.SortOrder
   link?: Prisma.SortOrder
   altText?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
@@ -471,6 +493,7 @@ export type ProductImageUncheckedUpdateManyWithoutVariantNestedInput = {
 
 export type ProductImageCreateWithoutVariantInput = {
   id?: string
+  cloudinaryPublicId: string
   link: string
   altText?: string | null
   sortOrder?: number
@@ -481,6 +504,7 @@ export type ProductImageCreateWithoutVariantInput = {
 
 export type ProductImageUncheckedCreateWithoutVariantInput = {
   id?: string
+  cloudinaryPublicId: string
   link: string
   altText?: string | null
   sortOrder?: number
@@ -521,6 +545,7 @@ export type ProductImageScalarWhereInput = {
   NOT?: Prisma.ProductImageScalarWhereInput | Prisma.ProductImageScalarWhereInput[]
   id?: Prisma.StringFilter<"ProductImage"> | string
   variantId?: Prisma.StringFilter<"ProductImage"> | string
+  cloudinaryPublicId?: Prisma.StringFilter<"ProductImage"> | string
   link?: Prisma.StringFilter<"ProductImage"> | string
   altText?: Prisma.StringNullableFilter<"ProductImage"> | string | null
   sortOrder?: Prisma.IntFilter<"ProductImage"> | number
@@ -531,6 +556,7 @@ export type ProductImageScalarWhereInput = {
 
 export type ProductImageCreateManyVariantInput = {
   id?: string
+  cloudinaryPublicId: string
   link: string
   altText?: string | null
   sortOrder?: number
@@ -541,6 +567,7 @@ export type ProductImageCreateManyVariantInput = {
 
 export type ProductImageUpdateWithoutVariantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  cloudinaryPublicId?: Prisma.StringFieldUpdateOperationsInput | string
   link?: Prisma.StringFieldUpdateOperationsInput | string
   altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
@@ -551,6 +578,7 @@ export type ProductImageUpdateWithoutVariantInput = {
 
 export type ProductImageUncheckedUpdateWithoutVariantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  cloudinaryPublicId?: Prisma.StringFieldUpdateOperationsInput | string
   link?: Prisma.StringFieldUpdateOperationsInput | string
   altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
@@ -561,6 +589,7 @@ export type ProductImageUncheckedUpdateWithoutVariantInput = {
 
 export type ProductImageUncheckedUpdateManyWithoutVariantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  cloudinaryPublicId?: Prisma.StringFieldUpdateOperationsInput | string
   link?: Prisma.StringFieldUpdateOperationsInput | string
   altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
@@ -574,6 +603,7 @@ export type ProductImageUncheckedUpdateManyWithoutVariantInput = {
 export type ProductImageSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   variantId?: boolean
+  cloudinaryPublicId?: boolean
   link?: boolean
   altText?: boolean
   sortOrder?: boolean
@@ -586,6 +616,7 @@ export type ProductImageSelect<ExtArgs extends runtime.Types.Extensions.Internal
 export type ProductImageSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   variantId?: boolean
+  cloudinaryPublicId?: boolean
   link?: boolean
   altText?: boolean
   sortOrder?: boolean
@@ -598,6 +629,7 @@ export type ProductImageSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
 export type ProductImageSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   variantId?: boolean
+  cloudinaryPublicId?: boolean
   link?: boolean
   altText?: boolean
   sortOrder?: boolean
@@ -610,6 +642,7 @@ export type ProductImageSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
 export type ProductImageSelectScalar = {
   id?: boolean
   variantId?: boolean
+  cloudinaryPublicId?: boolean
   link?: boolean
   altText?: boolean
   sortOrder?: boolean
@@ -618,7 +651,7 @@ export type ProductImageSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ProductImageOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "variantId" | "link" | "altText" | "sortOrder" | "isPrimary" | "createdAt" | "updatedAt", ExtArgs["result"]["productImage"]>
+export type ProductImageOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "variantId" | "cloudinaryPublicId" | "link" | "altText" | "sortOrder" | "isPrimary" | "createdAt" | "updatedAt", ExtArgs["result"]["productImage"]>
 export type ProductImageInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   variant?: boolean | Prisma.ProductVariantDefaultArgs<ExtArgs>
 }
@@ -637,6 +670,7 @@ export type $ProductImagePayload<ExtArgs extends runtime.Types.Extensions.Intern
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     variantId: string
+    cloudinaryPublicId: string
     link: string
     altText: string | null
     sortOrder: number
@@ -1069,6 +1103,7 @@ export interface Prisma__ProductImageClient<T, Null = never, ExtArgs extends run
 export interface ProductImageFieldRefs {
   readonly id: Prisma.FieldRef<"ProductImage", 'String'>
   readonly variantId: Prisma.FieldRef<"ProductImage", 'String'>
+  readonly cloudinaryPublicId: Prisma.FieldRef<"ProductImage", 'String'>
   readonly link: Prisma.FieldRef<"ProductImage", 'String'>
   readonly altText: Prisma.FieldRef<"ProductImage", 'String'>
   readonly sortOrder: Prisma.FieldRef<"ProductImage", 'Int'>

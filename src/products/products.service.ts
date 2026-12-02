@@ -286,7 +286,7 @@ export class ProductsService {
         ),
       );
 
-      return error;
+      throw error;
     }
   }
 }
