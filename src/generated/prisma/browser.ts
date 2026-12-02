@@ -28,10 +28,20 @@ export type User = Prisma.UserModel
  */
 export type Address = Prisma.AddressModel
 /**
+ * Model Event
+ * 
+ */
+export type Event = Prisma.EventModel
+/**
  * Model Product
  * 
  */
 export type Product = Prisma.ProductModel
+/**
+ * Model ProductEvent
+ * 
+ */
+export type ProductEvent = Prisma.ProductEventModel
 /**
  * Model ProductVariant
  * 

@@ -53,10 +53,18 @@ model Address {
   updatedAt       DateTime @updatedAt
 }
 
+model Event {
+  id          String @id @default(uuid())
+  name        String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  deletedAt   DateTime?
+
+  products    ProductEvent[]
+}
+
 model Product {
   id              String @id @default(uuid())
-  name            String
-  slug            String
   description     String?
   createdById     String?
   creator         User? @relation("ProductCreator", fields: [createdById], references: [id], onDelete: SetNull, onUpdate: Cascade)
@@ -66,9 +74,27 @@ model Product {
   updatedAt       DateTime @updatedAt
   deletedAt       DateTime?
 
+  events          ProductEvent[]
   variants        ProductVariant[]
 
-  @@index([slug])
+  @@index([deletedAt])
+}
+
+model ProductEvent {
+  productId     String
+  product       Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  eventId       String
+  event         Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@unique([productId, eventId])
+  @@index([eventId])
+}
+
+enum Category {
+  OIL
+  WATER
 }
 
 model ProductVariant {
@@ -76,9 +102,11 @@ model ProductVariant {
   productId       String
   product         Product @relation(fields: [productId], references: [id], onDelete: Cascade, onUpdate: Cascade)
   sku             String @unique
-  title           String?
+  name            String
   size            String?
+  description     String?
   price           Decimal @db.Decimal(12, 2)
+  category        Category @default(OIL)
   comparedAtPrice Decimal? @db.Decimal(12, 2)
   stockQuantity   Int @default(0)
   isDefault       Boolean @default(false)
@@ -89,6 +117,8 @@ model ProductVariant {
   images          ProductImage[]
 
   @@index([productId])
+  @@index([deletedAt])
+  @@index([productId, deletedAt])
 }
 
 model ProductImage {

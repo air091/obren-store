@@ -53,7 +53,9 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   User: 'User',
   Address: 'Address',
+  Event: 'Event',
   Product: 'Product',
+  ProductEvent: 'ProductEvent',
   ProductVariant: 'ProductVariant',
   ProductImage: 'ProductImage'
 } as const
@@ -107,10 +109,19 @@ export const AddressScalarFieldEnum = {
 export type AddressScalarFieldEnum = (typeof AddressScalarFieldEnum)[keyof typeof AddressScalarFieldEnum]
 
 
-export const ProductScalarFieldEnum = {
+export const EventScalarFieldEnum = {
   id: 'id',
   name: 'name',
-  slug: 'slug',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type EventScalarFieldEnum = (typeof EventScalarFieldEnum)[keyof typeof EventScalarFieldEnum]
+
+
+export const ProductScalarFieldEnum = {
+  id: 'id',
   description: 'description',
   createdById: 'createdById',
   updatedById: 'updatedById',
@@ -122,13 +133,25 @@ export const ProductScalarFieldEnum = {
 export type ProductScalarFieldEnum = (typeof ProductScalarFieldEnum)[keyof typeof ProductScalarFieldEnum]
 
 
+export const ProductEventScalarFieldEnum = {
+  productId: 'productId',
+  eventId: 'eventId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProductEventScalarFieldEnum = (typeof ProductEventScalarFieldEnum)[keyof typeof ProductEventScalarFieldEnum]
+
+
 export const ProductVariantScalarFieldEnum = {
   id: 'id',
   productId: 'productId',
   sku: 'sku',
-  title: 'title',
+  name: 'name',
   size: 'size',
+  description: 'description',
   price: 'price',
+  category: 'category',
   comparedAtPrice: 'comparedAtPrice',
   stockQuantity: 'stockQuantity',
   isDefault: 'isDefault',

@@ -10,7 +10,9 @@
  */
 export type * from './models/User.js'
 export type * from './models/Address.js'
+export type * from './models/Event.js'
 export type * from './models/Product.js'
+export type * from './models/ProductEvent.js'
 export type * from './models/ProductVariant.js'
 export type * from './models/ProductImage.js'
 export type * from './commonInputTypes.js'

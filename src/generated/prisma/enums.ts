@@ -22,3 +22,11 @@ export const CountryCode = {
 } as const
 
 export type CountryCode = (typeof CountryCode)[keyof typeof CountryCode]
+
+
+export const Category = {
+  OIL: 'OIL',
+  WATER: 'WATER'
+} as const
+
+export type Category = (typeof Category)[keyof typeof Category]
