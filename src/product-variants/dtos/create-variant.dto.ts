@@ -1,27 +1,27 @@
 import { Transform } from 'class-transformer';
-import { IsOptional, IsString } from 'class-validator';
+import { IsNotEmpty, IsNumber, IsOptional, IsString } from 'class-validator';
 
-export class UpdateVariantDto {
+export class CreateVariantDto {
   @IsString()
-  @IsOptional()
+  @IsNotEmpty()
   @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
-  title?: string;
+  title: string;
 
   @IsString()
-  @IsOptional()
+  @IsNotEmpty()
   @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
-  size?: string;
+  size: string;
 
-  @IsString()
-  @IsOptional()
+  @IsNumber()
+  @IsNotEmpty()
   @Transform(({ value }) =>
     value !== undefined && value !== null && value !== ''
       ? Number(value)
       : value,
   )
-  price?: number;
+  price: number;
 
-  @IsString()
+  @IsNumber()
   @IsOptional()
   @Transform(({ value }) =>
     value !== undefined && value !== null && value !== ''
@@ -30,12 +30,7 @@ export class UpdateVariantDto {
   )
   comparedAtPrice?: number;
 
-  @IsString()
-  @IsOptional()
-  @Transform(({ value }) =>
-    value !== undefined && value !== null && value !== ''
-      ? Number(value)
-      : value,
-  )
-  stockQuantity?: number;
+  @IsNumber()
+  @IsNumber()
+  stockQuantity: number;
 }

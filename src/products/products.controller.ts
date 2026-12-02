@@ -20,7 +20,7 @@ import {
 } from '../auth/decorators/current-user.decorator.js';
 import { UpdateProductDto } from './dtos/update-product.dto.js';
 import { UpdateVariantDto } from './dtos/update-variant.dto.js';
-import { CreateProductVariantDto } from './dtos/create-product-variant.dto.js';
+import { CreateProductVariantDto } from '../product-variants/dtos/create-variant.dto.js';
 import { FilesInterceptor } from '@nestjs/platform-express';
 import { CloudinaryService } from '../cloudinary/cloudinary.service.js';
 import { UserRole } from '../generated/prisma/enums.js';
