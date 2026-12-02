@@ -8,9 +8,10 @@ import { AuthModule } from './auth/auth.module.js';
 import { AddressesModule } from './addresses/addresses.module.js';
 import { ProductsModule } from './products/products.module.js';
 import { CloudinaryModule } from './cloudinary/cloudinary.module.js';
+import { ProductVariantsModule } from './product-variants/product-variants.module.js';
 
 @Module({
-  imports: [ConfigModule.forRoot({ isGlobal: true }), PrismaModule, UsersModule, AuthModule, AddressesModule, ProductsModule, CloudinaryModule],
+  imports: [ConfigModule.forRoot({ isGlobal: true }), PrismaModule, UsersModule, AuthModule, AddressesModule, ProductsModule, CloudinaryModule, ProductVariantsModule],
   controllers: [AppController],
   providers: [AppService],
 })
