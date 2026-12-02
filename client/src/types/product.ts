@@ -34,7 +34,7 @@ interface ProductImage {
   link: string;
   altText?: string;
   sortOrder: number;
-  isPrimary: string;
+  isPrimary: boolean;
   createdAt: Date;
   updatedAt: Date;
 }

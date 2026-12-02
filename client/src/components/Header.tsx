@@ -5,7 +5,7 @@ export default function Header() {
     <header className="flex items-center justify-between p-6 w-full">
       <div>
         <Link href="/" className="font-medium text-xl">
-          Obren
+          OBREN
         </Link>
       </div>
       <nav>
@@ -13,6 +13,11 @@ export default function Header() {
           <li>
             <Link href="/" className="hover:text-green-600">
               Home
+            </Link>
+          </li>
+          <li>
+            <Link href="/about-us" className="hover:text-green-600">
+              Shop
             </Link>
           </li>
           <li>
