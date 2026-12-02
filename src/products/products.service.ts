@@ -86,6 +86,35 @@ export class ProductsService {
     });
   }
 
+  async setPrimaryVariant(productId: string, variantId: string) {
+    return await this.prismaService.$transaction(async (tx) => {
+      // 1. check product existence
+      const product = await tx.product.findUnique({
+        where: { id: productId },
+        select: { id: true },
+      });
+      if (!product) throw new NotFoundException('Product not found');
+
+      // 2. check variant existence
+      const variant = await tx.productVariant.findFirst({
+        where: { id: variantId, productId: product.id },
+      });
+      if (!variant) throw new NotFoundException('Product variant not found');
+
+      // 3. set all variants default to false
+      await tx.productVariant.updateMany({
+        where: { productId: product.id },
+        data: { isDefault: false },
+      });
+
+      // 4. set specific variant default to true
+      return tx.productVariant.update({
+        where: { id: variant.id },
+        data: { isDefault: true },
+      });
+    });
+  }
+
   async findAll() {
     return await this.prismaService.product.findMany({
       include: {

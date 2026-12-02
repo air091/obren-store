@@ -27,4 +27,14 @@ interface ProductVariant {
   deletedAt?: Date;
 }
 
-interface ProductImage {}
+interface ProductImage {
+  id: string;
+  variant: string;
+  cloudinaryPublicId: string;
+  link: string;
+  altText?: string;
+  sortOrder: number;
+  isPrimary: string;
+  createdAt: Date;
+  updatedAt: Date;
+}

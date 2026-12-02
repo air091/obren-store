@@ -98,6 +98,16 @@ export class ProductsController {
     );
   }
 
+  @Patch(':productId/variants/:variantId/set-variant')
+  @Roles(UserRole.ADMIN)
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  setPrimaryVariant(
+    @Param('productId') productId: string,
+    @Param('variantId') variantId: string,
+  ) {
+    return this.productsService.setPrimaryVariant(productId, variantId);
+  }
+
   @Patch(':productId/soft-delete')
   @Roles('ADMIN')
   @UseGuards(JwtAuthGuard, RolesGuard)

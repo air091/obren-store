@@ -32,7 +32,14 @@ export default function ProductLists() {
           <li key={p.id}>
             {/* card */}
             <div>
-              <p>{p.name}</p>
+              <span>
+                <span>{p.name}</span>
+                <span>
+                  {p.variants.map((variant) =>
+                    variant.isDefault ? variant.price : null,
+                  )}
+                </span>
+              </span>
               <p>{p.description}</p>
             </div>
           </li>
