@@ -5,12 +5,12 @@ export class CreateVariantDto {
   @IsString()
   @IsNotEmpty()
   @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
-  title: string;
+  name: string;
 
   @IsString()
-  @IsNotEmpty()
+  @IsOptional()
   @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
-  size: string;
+  size?: string;
 
   @IsNumber()
   @IsNotEmpty()
