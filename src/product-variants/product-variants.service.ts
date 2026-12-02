@@ -1,6 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { CreateVariantDto } from './dtos/create-variant.dto.js';
+import { UpdateVariantDto } from './dtos/update-variant.dto.js';
 
 @Injectable()
 export class ProductVariantsService {
@@ -48,7 +49,7 @@ export class ProductVariantsService {
     });
   }
 
-  async setPrimaryVariant(productId: string, variantId: string) {
+  async setDefaultVariant(productId: string, variantId: string) {
     return await this.prismaService.$transaction(async (tx) => {
       // 1. check product existence
       const product = await tx.product.findUnique({
@@ -73,6 +74,40 @@ export class ProductVariantsService {
       return tx.productVariant.update({
         where: { id: variant.id },
         data: { isDefault: true },
+      });
+    });
+  }
+
+  async updateProductVariant(
+    productId: string,
+    variantId: string,
+    updateVariantDto: UpdateVariantDto,
+  ) {
+    const { name, size, price, comparedAtPrice, stockQuantity } =
+      updateVariantDto;
+    return await this.prismaService.$transaction(async (tx) => {
+      // validate product variant
+      const productVariant = await tx.productVariant.findFirst({
+        where: { id: variantId, productId, deletedAt: null },
+        select: { id: true },
+      });
+      if (!productVariant)
+        throw new NotFoundException('Product variant not found');
+
+      // update variant
+      return await tx.productVariant.update({
+        where: { id: productVariant.id },
+        data: {
+          name,
+          size,
+          price,
+          comparedAtPrice,
+          stockQuantity,
+        },
+        include: {
+          product: true,
+          images: true,
+        },
       });
     });
   }
