@@ -128,13 +128,12 @@ export class ProductsController {
     return this.variantsService.softDelete(productId, variantId);
   }
 
-  @Post(':productId/variants/:variantId/images/admin')
+  @Post(':productId/images/admin')
   @Roles(UserRole.ADMIN)
   @UseGuards(JwtAuthGuard, RolesGuard)
   @UseInterceptors(FilesInterceptor('files', 5))
   async uploadProductImages(
     @Param('productId') productId: string,
-    @Param('variantId') variantId: string,
     @UploadedFiles() files: Express.Multer.File[],
   ) {
     return this.productsService.uploadProductImages(productId, files);
