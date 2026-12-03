@@ -77,7 +77,8 @@ export class ProductsService {
     return await this.prismaService.product.findMany({
       where: { deletedAt: null },
       include: {
-        variants: { include: { images: true } },
+        variants: true,
+        images: true,
       },
     });
   }
