@@ -65,21 +65,6 @@ export default function ProductLists() {
                     {defaultVariant?.price}
                   </span>
                 </span>
-                <span
-                  className="line-clamp-2 text-sm text-gray-600"
-                  style={{
-                    WebkitMaskImage:
-                      'linear-gradient(to bottom, #000 0 50%, transparent 50%), linear-gradient(to right, #000 50%, transparent 100%)',
-                    WebkitMaskSize: '100% 100%',
-                    WebkitMaskRepeat: 'no-repeat',
-                    maskImage:
-                      'linear-gradient(to bottom, #000 0 50%, transparent 50%), linear-gradient(to right, #000 50%, transparent 100%)',
-                    maskSize: '100% 100%',
-                    maskRepeat: 'no-repeat',
-                  }}
-                >
-                  {product.description}
-                </span>
               </div>
             </div>
           </li>
