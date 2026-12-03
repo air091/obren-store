@@ -17,11 +17,6 @@ export class CreateProductDto {
   name: string;
 
   @IsString()
-  @IsNotEmpty()
-  @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
-  slug: string;
-
-  @IsString()
   @IsOptional()
   description?: string;
 

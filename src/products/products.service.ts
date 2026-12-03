@@ -16,22 +16,22 @@ export class ProductsService {
   ) {}
 
   async create(createProductDto: CreateProductDto, userId: string) {
-    let {
-      // product
-      name,
-      description,
-
-      // variant
-      title,
-      size,
-      price,
-      category,
-      comparedAtPrice,
-      stockQuantity,
-      isDefault,
-    } = createProductDto;
-
     return await this.prismaService.$transaction(async (tx) => {
+      let {
+        // product
+        name,
+        description,
+
+        // variant
+        title,
+        size,
+        price,
+        category,
+        comparedAtPrice,
+        stockQuantity,
+        isDefault,
+      } = createProductDto;
+
       // create slug
       const slug = name.trim().toLowerCase().replace('/\s+/g', '-');
 
@@ -43,11 +43,12 @@ export class ProductsService {
           description,
           createdById: userId,
         },
+        select: { id: true },
       });
 
       const generatedSku = 'PR-' + Date.now();
 
-      return await tx.productVariant.create({
+      await tx.productVariant.create({
         data: {
           productId: product.id,
           sku: generatedSku,
@@ -60,9 +61,14 @@ export class ProductsService {
           isDefault,
           createdById: userId,
         },
+        select: { id: true },
+      });
+
+      return await tx.product.findUnique({
+        where: { id: product.id },
         include: {
-          product: true,
           images: true,
+          variants: true,
         },
       });
     });
