@@ -21,27 +21,26 @@ export default function ProductLists() {
       .finally(() => setLoading(false));
   }, []);
 
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>{error}</p>;
+
   return (
     <ul className="grid grid-cols-5">
-      {loading ? (
-        <p>Loading...</p>
-      ) : (
-        products.map((product) => (
-          <li key={product.id}>
-            <div className="border w-full max-w-[320px] h-full">
-              {/* product image */}
-              <div></div>
-              {/* product details */}
-              <div className="flex flex-col">
-                <span>
-                  <span>{product.name}</span>
-                </span>
-                <span>{product.description}</span>
-              </div>
+      {products.map((product) => (
+        <li key={product.id}>
+          <div className="border w-full max-w-[320px] h-full">
+            {/* product image */}
+            <div></div>
+            {/* product details */}
+            <div className="flex flex-col">
+              <span>
+                <span>{product.name}</span>
+              </span>
+              <span>{product.description}</span>
             </div>
-          </li>
-        ))
-      )}
+          </div>
+        </li>
+      ))}
     </ul>
   );
 }
