@@ -54,7 +54,7 @@ export class ProductVariantsService {
     });
   }
 
-  async setDefaultVariant(productId: string, variantId: string) {
+  async setDefault(productId: string, variantId: string) {
     return await this.prismaService.$transaction(async (tx) => {
       // 1. check product existence
       const product = await tx.product.findUnique({
@@ -83,7 +83,7 @@ export class ProductVariantsService {
     });
   }
 
-  async updateProductVariant(
+  async update(
     productId: string,
     variantId: string,
     updateVariantDto: UpdateVariantDto,
@@ -117,7 +117,7 @@ export class ProductVariantsService {
     });
   }
 
-  async softDeleteProductVariant(productId: string, variantId: string) {
+  async softDelete(productId: string, variantId: string) {
     return await this.prismaService.$transaction(async (tx) => {
       // validate product variant
       const productVariant = await tx.productVariant.findFirst({

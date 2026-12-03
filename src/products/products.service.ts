@@ -68,6 +68,7 @@ export class ProductsService {
     });
   }
 
+  // admin
   async findAll() {
     return await this.prismaService.product.findMany({
       include: {
@@ -81,17 +82,30 @@ export class ProductsService {
     return await this.prismaService.product.findMany({
       where: { deletedAt: null },
       include: {
-        variants: true,
+        variants: { where: { deletedAt: null } },
         images: true,
       },
     });
   }
 
+  // admin
   async findOne(id: string) {
     const product = await this.prismaService.product.findUnique({
       where: { id },
       include: {
         variants: true,
+        images: true,
+      },
+    });
+    if (!product) throw new NotFoundException('Product not found');
+    return product;
+  }
+
+  async findOneAvailable(id: string) {
+    const product = await this.prismaService.product.findUnique({
+      where: { id, deletedAt: null },
+      include: {
+        variants: { where: { deletedAt: null } },
         images: true,
       },
     });
@@ -133,7 +147,7 @@ export class ProductsService {
     });
   }
 
-  async softDeleteProduct(productId: string, userId: string) {
+  async softDelete(productId: string, userId: string) {
     return await this.prismaService.$transaction(async (tx) => {
       const product = await tx.product.findUnique({
         where: { id: productId, deletedAt: null },
