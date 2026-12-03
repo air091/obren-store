@@ -1,6 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { CreateEventDto } from './dtos/create-event.dto.js';
+import { UpdateEventDto } from './dtos/update-event.dto.js';
 
 @Injectable()
 export class EventsService {
@@ -25,7 +26,8 @@ export class EventsService {
     return event;
   }
 
-  async update(eventId: string, name: string) {
+  async update(eventId: string, updateEventDto: UpdateEventDto) {
+    const { name } = updateEventDto;
     await this.findOne(eventId);
     return await this.prismaService.event.update({
       where: { id: eventId },
