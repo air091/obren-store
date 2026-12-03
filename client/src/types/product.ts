@@ -6,6 +6,7 @@ export interface Product {
   createdById: string;
   updatedById?: string;
   variants: ProductVariant[];
+  images: ProductImage[];
   createdAt: Date;
   updatedAt: Date;
   deletedAt: Date;
@@ -29,7 +30,7 @@ interface ProductVariant {
 
 interface ProductImage {
   id: string;
-  variant: string;
+  productId: string;
   cloudinaryPublicId: string;
   link: string;
   altText?: string;
