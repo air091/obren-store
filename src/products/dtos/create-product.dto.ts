@@ -1,11 +1,17 @@
-import { IsNotEmpty, IsNumber, IsOptional, IsString } from 'class-validator';
+import {
+  IsEnum,
+  IsNotEmpty,
+  IsNumber,
+  IsOptional,
+  IsString,
+} from 'class-validator';
 import { Transform } from 'class-transformer';
+import { ProductEvent } from '../../generated/prisma/client.js';
 
 export class CreateProductDto {
-  @IsString()
+  @IsEnum(ProductEvent)
   @IsNotEmpty()
-  @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
-  name: string;
+  event: ProductEvent;
 
   @IsString()
   @IsOptional()

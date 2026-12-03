@@ -14,9 +14,9 @@ export class ProductsService {
 
   async create(createProductDto: CreateProductDto, userId: string) {
     let {
-      name,
+      event,
       description,
-      title,
+      name,
       size,
       price,
       comparedAtPrice,
@@ -27,7 +27,7 @@ export class ProductsService {
       const slug = name.trim().toLowerCase().replace('/\s+/g', '-');
       const product = await tx.product.create({
         data: {
-          name,
+          event,
           slug,
           description,
           createdById: userId,
@@ -40,7 +40,7 @@ export class ProductsService {
         data: {
           productId: product.id,
           sku: generatedSku,
-          title,
+          name,
           size,
           price,
           comparedAtPrice,
