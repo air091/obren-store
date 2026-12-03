@@ -54,6 +54,7 @@ export class ProductsService {
           comparedAtPrice,
           stockQuantity,
           isDefault,
+          createdById: userId,
         },
         include: {
           product: true,
