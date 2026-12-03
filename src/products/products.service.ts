@@ -87,7 +87,8 @@ export class ProductsService {
     const product = await this.prismaService.product.findUnique({
       where: { id },
       include: {
-        variants: { include: { images: true } },
+        variants: true,
+        images: true,
       },
     });
     if (!product) throw new NotFoundException('Product not found');
@@ -121,7 +122,8 @@ export class ProductsService {
           updatedById: userId,
         },
         include: {
-          variants: { include: { images: true } },
+          variants: true,
+          images: true,
         },
       });
     });
