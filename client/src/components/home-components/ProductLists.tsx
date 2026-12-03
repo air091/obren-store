@@ -23,21 +23,25 @@ export default function ProductLists() {
 
   return (
     <ul className="grid grid-cols-5">
-      {products.map((product) => (
-        <li key={product.id}>
-          <div className="border w-full max-w-[320px] h-full">
-            {/* product image */}
-            <div></div>
-            {/* product details */}
-            <div className="flex flex-col">
-              <span>
-                <span>{product.name}</span>
-              </span>
-              <span>{product.description}</span>
+      {loading ? (
+        <p>Loading...</p>
+      ) : (
+        products.map((product) => (
+          <li key={product.id}>
+            <div className="border w-full max-w-[320px] h-full">
+              {/* product image */}
+              <div></div>
+              {/* product details */}
+              <div className="flex flex-col">
+                <span>
+                  <span>{product.name}</span>
+                </span>
+                <span>{product.description}</span>
+              </div>
             </div>
-          </div>
-        </li>
-      ))}
+          </li>
+        ))
+      )}
     </ul>
   );
 }
