@@ -9,10 +9,6 @@ import { Transform } from 'class-transformer';
 import { ProductEvent } from '../../generated/prisma/client.js';
 
 export class CreateProductDto {
-  @IsEnum(ProductEvent)
-  @IsNotEmpty()
-  event: ProductEvent;
-
   @IsString()
   @IsOptional()
   description?: string;

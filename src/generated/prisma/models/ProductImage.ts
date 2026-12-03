@@ -36,7 +36,7 @@ export type ProductImageSumAggregateOutputType = {
 
 export type ProductImageMinAggregateOutputType = {
   id: string | null
-  variantId: string | null
+  productId: string | null
   cloudinaryPublicId: string | null
   link: string | null
   altText: string | null
@@ -48,7 +48,7 @@ export type ProductImageMinAggregateOutputType = {
 
 export type ProductImageMaxAggregateOutputType = {
   id: string | null
-  variantId: string | null
+  productId: string | null
   cloudinaryPublicId: string | null
   link: string | null
   altText: string | null
@@ -60,7 +60,7 @@ export type ProductImageMaxAggregateOutputType = {
 
 export type ProductImageCountAggregateOutputType = {
   id: number
-  variantId: number
+  productId: number
   cloudinaryPublicId: number
   link: number
   altText: number
@@ -82,7 +82,7 @@ export type ProductImageSumAggregateInputType = {
 
 export type ProductImageMinAggregateInputType = {
   id?: true
-  variantId?: true
+  productId?: true
   cloudinaryPublicId?: true
   link?: true
   altText?: true
@@ -94,7 +94,7 @@ export type ProductImageMinAggregateInputType = {
 
 export type ProductImageMaxAggregateInputType = {
   id?: true
-  variantId?: true
+  productId?: true
   cloudinaryPublicId?: true
   link?: true
   altText?: true
@@ -106,7 +106,7 @@ export type ProductImageMaxAggregateInputType = {
 
 export type ProductImageCountAggregateInputType = {
   id?: true
-  variantId?: true
+  productId?: true
   cloudinaryPublicId?: true
   link?: true
   altText?: true
@@ -205,7 +205,7 @@ export type ProductImageGroupByArgs<ExtArgs extends runtime.Types.Extensions.Int
 
 export type ProductImageGroupByOutputType = {
   id: string
-  variantId: string
+  productId: string
   cloudinaryPublicId: string
   link: string
   altText: string | null
@@ -240,7 +240,7 @@ export type ProductImageWhereInput = {
   OR?: Prisma.ProductImageWhereInput[]
   NOT?: Prisma.ProductImageWhereInput | Prisma.ProductImageWhereInput[]
   id?: Prisma.StringFilter<"ProductImage"> | string
-  variantId?: Prisma.StringFilter<"ProductImage"> | string
+  productId?: Prisma.StringFilter<"ProductImage"> | string
   cloudinaryPublicId?: Prisma.StringFilter<"ProductImage"> | string
   link?: Prisma.StringFilter<"ProductImage"> | string
   altText?: Prisma.StringNullableFilter<"ProductImage"> | string | null
@@ -248,12 +248,12 @@ export type ProductImageWhereInput = {
   isPrimary?: Prisma.BoolFilter<"ProductImage"> | boolean
   createdAt?: Prisma.DateTimeFilter<"ProductImage"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ProductImage"> | Date | string
-  variant?: Prisma.XOR<Prisma.ProductVariantScalarRelationFilter, Prisma.ProductVariantWhereInput>
+  product?: Prisma.XOR<Prisma.ProductScalarRelationFilter, Prisma.ProductWhereInput>
 }
 
 export type ProductImageOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  variantId?: Prisma.SortOrder
+  productId?: Prisma.SortOrder
   cloudinaryPublicId?: Prisma.SortOrder
   link?: Prisma.SortOrder
   altText?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -261,7 +261,7 @@ export type ProductImageOrderByWithRelationInput = {
   isPrimary?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  variant?: Prisma.ProductVariantOrderByWithRelationInput
+  product?: Prisma.ProductOrderByWithRelationInput
 }
 
 export type ProductImageWhereUniqueInput = Prisma.AtLeast<{
@@ -270,19 +270,19 @@ export type ProductImageWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.ProductImageWhereInput | Prisma.ProductImageWhereInput[]
   OR?: Prisma.ProductImageWhereInput[]
   NOT?: Prisma.ProductImageWhereInput | Prisma.ProductImageWhereInput[]
-  variantId?: Prisma.StringFilter<"ProductImage"> | string
+  productId?: Prisma.StringFilter<"ProductImage"> | string
   link?: Prisma.StringFilter<"ProductImage"> | string
   altText?: Prisma.StringNullableFilter<"ProductImage"> | string | null
   sortOrder?: Prisma.IntFilter<"ProductImage"> | number
   isPrimary?: Prisma.BoolFilter<"ProductImage"> | boolean
   createdAt?: Prisma.DateTimeFilter<"ProductImage"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ProductImage"> | Date | string
-  variant?: Prisma.XOR<Prisma.ProductVariantScalarRelationFilter, Prisma.ProductVariantWhereInput>
+  product?: Prisma.XOR<Prisma.ProductScalarRelationFilter, Prisma.ProductWhereInput>
 }, "id" | "cloudinaryPublicId">
 
 export type ProductImageOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  variantId?: Prisma.SortOrder
+  productId?: Prisma.SortOrder
   cloudinaryPublicId?: Prisma.SortOrder
   link?: Prisma.SortOrder
   altText?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -302,7 +302,7 @@ export type ProductImageScalarWhereWithAggregatesInput = {
   OR?: Prisma.ProductImageScalarWhereWithAggregatesInput[]
   NOT?: Prisma.ProductImageScalarWhereWithAggregatesInput | Prisma.ProductImageScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"ProductImage"> | string
-  variantId?: Prisma.StringWithAggregatesFilter<"ProductImage"> | string
+  productId?: Prisma.StringWithAggregatesFilter<"ProductImage"> | string
   cloudinaryPublicId?: Prisma.StringWithAggregatesFilter<"ProductImage"> | string
   link?: Prisma.StringWithAggregatesFilter<"ProductImage"> | string
   altText?: Prisma.StringNullableWithAggregatesFilter<"ProductImage"> | string | null
@@ -321,12 +321,12 @@ export type ProductImageCreateInput = {
   isPrimary?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
-  variant: Prisma.ProductVariantCreateNestedOneWithoutImagesInput
+  product: Prisma.ProductCreateNestedOneWithoutImagesInput
 }
 
 export type ProductImageUncheckedCreateInput = {
   id?: string
-  variantId: string
+  productId: string
   cloudinaryPublicId: string
   link: string
   altText?: string | null
@@ -345,12 +345,12 @@ export type ProductImageUpdateInput = {
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  variant?: Prisma.ProductVariantUpdateOneRequiredWithoutImagesNestedInput
+  product?: Prisma.ProductUpdateOneRequiredWithoutImagesNestedInput
 }
 
 export type ProductImageUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  variantId?: Prisma.StringFieldUpdateOperationsInput | string
+  productId?: Prisma.StringFieldUpdateOperationsInput | string
   cloudinaryPublicId?: Prisma.StringFieldUpdateOperationsInput | string
   link?: Prisma.StringFieldUpdateOperationsInput | string
   altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -362,7 +362,7 @@ export type ProductImageUncheckedUpdateInput = {
 
 export type ProductImageCreateManyInput = {
   id?: string
-  variantId: string
+  productId: string
   cloudinaryPublicId: string
   link: string
   altText?: string | null
@@ -385,7 +385,7 @@ export type ProductImageUpdateManyMutationInput = {
 
 export type ProductImageUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  variantId?: Prisma.StringFieldUpdateOperationsInput | string
+  productId?: Prisma.StringFieldUpdateOperationsInput | string
   cloudinaryPublicId?: Prisma.StringFieldUpdateOperationsInput | string
   link?: Prisma.StringFieldUpdateOperationsInput | string
   altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -407,7 +407,7 @@ export type ProductImageOrderByRelationAggregateInput = {
 
 export type ProductImageCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  variantId?: Prisma.SortOrder
+  productId?: Prisma.SortOrder
   cloudinaryPublicId?: Prisma.SortOrder
   link?: Prisma.SortOrder
   altText?: Prisma.SortOrder
@@ -423,7 +423,7 @@ export type ProductImageAvgOrderByAggregateInput = {
 
 export type ProductImageMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  variantId?: Prisma.SortOrder
+  productId?: Prisma.SortOrder
   cloudinaryPublicId?: Prisma.SortOrder
   link?: Prisma.SortOrder
   altText?: Prisma.SortOrder
@@ -435,7 +435,7 @@ export type ProductImageMaxOrderByAggregateInput = {
 
 export type ProductImageMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  variantId?: Prisma.SortOrder
+  productId?: Prisma.SortOrder
   cloudinaryPublicId?: Prisma.SortOrder
   link?: Prisma.SortOrder
   altText?: Prisma.SortOrder
@@ -449,49 +449,49 @@ export type ProductImageSumOrderByAggregateInput = {
   sortOrder?: Prisma.SortOrder
 }
 
-export type ProductImageCreateNestedManyWithoutVariantInput = {
-  create?: Prisma.XOR<Prisma.ProductImageCreateWithoutVariantInput, Prisma.ProductImageUncheckedCreateWithoutVariantInput> | Prisma.ProductImageCreateWithoutVariantInput[] | Prisma.ProductImageUncheckedCreateWithoutVariantInput[]
-  connectOrCreate?: Prisma.ProductImageCreateOrConnectWithoutVariantInput | Prisma.ProductImageCreateOrConnectWithoutVariantInput[]
-  createMany?: Prisma.ProductImageCreateManyVariantInputEnvelope
+export type ProductImageCreateNestedManyWithoutProductInput = {
+  create?: Prisma.XOR<Prisma.ProductImageCreateWithoutProductInput, Prisma.ProductImageUncheckedCreateWithoutProductInput> | Prisma.ProductImageCreateWithoutProductInput[] | Prisma.ProductImageUncheckedCreateWithoutProductInput[]
+  connectOrCreate?: Prisma.ProductImageCreateOrConnectWithoutProductInput | Prisma.ProductImageCreateOrConnectWithoutProductInput[]
+  createMany?: Prisma.ProductImageCreateManyProductInputEnvelope
   connect?: Prisma.ProductImageWhereUniqueInput | Prisma.ProductImageWhereUniqueInput[]
 }
 
-export type ProductImageUncheckedCreateNestedManyWithoutVariantInput = {
-  create?: Prisma.XOR<Prisma.ProductImageCreateWithoutVariantInput, Prisma.ProductImageUncheckedCreateWithoutVariantInput> | Prisma.ProductImageCreateWithoutVariantInput[] | Prisma.ProductImageUncheckedCreateWithoutVariantInput[]
-  connectOrCreate?: Prisma.ProductImageCreateOrConnectWithoutVariantInput | Prisma.ProductImageCreateOrConnectWithoutVariantInput[]
-  createMany?: Prisma.ProductImageCreateManyVariantInputEnvelope
+export type ProductImageUncheckedCreateNestedManyWithoutProductInput = {
+  create?: Prisma.XOR<Prisma.ProductImageCreateWithoutProductInput, Prisma.ProductImageUncheckedCreateWithoutProductInput> | Prisma.ProductImageCreateWithoutProductInput[] | Prisma.ProductImageUncheckedCreateWithoutProductInput[]
+  connectOrCreate?: Prisma.ProductImageCreateOrConnectWithoutProductInput | Prisma.ProductImageCreateOrConnectWithoutProductInput[]
+  createMany?: Prisma.ProductImageCreateManyProductInputEnvelope
   connect?: Prisma.ProductImageWhereUniqueInput | Prisma.ProductImageWhereUniqueInput[]
 }
 
-export type ProductImageUpdateManyWithoutVariantNestedInput = {
-  create?: Prisma.XOR<Prisma.ProductImageCreateWithoutVariantInput, Prisma.ProductImageUncheckedCreateWithoutVariantInput> | Prisma.ProductImageCreateWithoutVariantInput[] | Prisma.ProductImageUncheckedCreateWithoutVariantInput[]
-  connectOrCreate?: Prisma.ProductImageCreateOrConnectWithoutVariantInput | Prisma.ProductImageCreateOrConnectWithoutVariantInput[]
-  upsert?: Prisma.ProductImageUpsertWithWhereUniqueWithoutVariantInput | Prisma.ProductImageUpsertWithWhereUniqueWithoutVariantInput[]
-  createMany?: Prisma.ProductImageCreateManyVariantInputEnvelope
+export type ProductImageUpdateManyWithoutProductNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductImageCreateWithoutProductInput, Prisma.ProductImageUncheckedCreateWithoutProductInput> | Prisma.ProductImageCreateWithoutProductInput[] | Prisma.ProductImageUncheckedCreateWithoutProductInput[]
+  connectOrCreate?: Prisma.ProductImageCreateOrConnectWithoutProductInput | Prisma.ProductImageCreateOrConnectWithoutProductInput[]
+  upsert?: Prisma.ProductImageUpsertWithWhereUniqueWithoutProductInput | Prisma.ProductImageUpsertWithWhereUniqueWithoutProductInput[]
+  createMany?: Prisma.ProductImageCreateManyProductInputEnvelope
   set?: Prisma.ProductImageWhereUniqueInput | Prisma.ProductImageWhereUniqueInput[]
   disconnect?: Prisma.ProductImageWhereUniqueInput | Prisma.ProductImageWhereUniqueInput[]
   delete?: Prisma.ProductImageWhereUniqueInput | Prisma.ProductImageWhereUniqueInput[]
   connect?: Prisma.ProductImageWhereUniqueInput | Prisma.ProductImageWhereUniqueInput[]
-  update?: Prisma.ProductImageUpdateWithWhereUniqueWithoutVariantInput | Prisma.ProductImageUpdateWithWhereUniqueWithoutVariantInput[]
-  updateMany?: Prisma.ProductImageUpdateManyWithWhereWithoutVariantInput | Prisma.ProductImageUpdateManyWithWhereWithoutVariantInput[]
+  update?: Prisma.ProductImageUpdateWithWhereUniqueWithoutProductInput | Prisma.ProductImageUpdateWithWhereUniqueWithoutProductInput[]
+  updateMany?: Prisma.ProductImageUpdateManyWithWhereWithoutProductInput | Prisma.ProductImageUpdateManyWithWhereWithoutProductInput[]
   deleteMany?: Prisma.ProductImageScalarWhereInput | Prisma.ProductImageScalarWhereInput[]
 }
 
-export type ProductImageUncheckedUpdateManyWithoutVariantNestedInput = {
-  create?: Prisma.XOR<Prisma.ProductImageCreateWithoutVariantInput, Prisma.ProductImageUncheckedCreateWithoutVariantInput> | Prisma.ProductImageCreateWithoutVariantInput[] | Prisma.ProductImageUncheckedCreateWithoutVariantInput[]
-  connectOrCreate?: Prisma.ProductImageCreateOrConnectWithoutVariantInput | Prisma.ProductImageCreateOrConnectWithoutVariantInput[]
-  upsert?: Prisma.ProductImageUpsertWithWhereUniqueWithoutVariantInput | Prisma.ProductImageUpsertWithWhereUniqueWithoutVariantInput[]
-  createMany?: Prisma.ProductImageCreateManyVariantInputEnvelope
+export type ProductImageUncheckedUpdateManyWithoutProductNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductImageCreateWithoutProductInput, Prisma.ProductImageUncheckedCreateWithoutProductInput> | Prisma.ProductImageCreateWithoutProductInput[] | Prisma.ProductImageUncheckedCreateWithoutProductInput[]
+  connectOrCreate?: Prisma.ProductImageCreateOrConnectWithoutProductInput | Prisma.ProductImageCreateOrConnectWithoutProductInput[]
+  upsert?: Prisma.ProductImageUpsertWithWhereUniqueWithoutProductInput | Prisma.ProductImageUpsertWithWhereUniqueWithoutProductInput[]
+  createMany?: Prisma.ProductImageCreateManyProductInputEnvelope
   set?: Prisma.ProductImageWhereUniqueInput | Prisma.ProductImageWhereUniqueInput[]
   disconnect?: Prisma.ProductImageWhereUniqueInput | Prisma.ProductImageWhereUniqueInput[]
   delete?: Prisma.ProductImageWhereUniqueInput | Prisma.ProductImageWhereUniqueInput[]
   connect?: Prisma.ProductImageWhereUniqueInput | Prisma.ProductImageWhereUniqueInput[]
-  update?: Prisma.ProductImageUpdateWithWhereUniqueWithoutVariantInput | Prisma.ProductImageUpdateWithWhereUniqueWithoutVariantInput[]
-  updateMany?: Prisma.ProductImageUpdateManyWithWhereWithoutVariantInput | Prisma.ProductImageUpdateManyWithWhereWithoutVariantInput[]
+  update?: Prisma.ProductImageUpdateWithWhereUniqueWithoutProductInput | Prisma.ProductImageUpdateWithWhereUniqueWithoutProductInput[]
+  updateMany?: Prisma.ProductImageUpdateManyWithWhereWithoutProductInput | Prisma.ProductImageUpdateManyWithWhereWithoutProductInput[]
   deleteMany?: Prisma.ProductImageScalarWhereInput | Prisma.ProductImageScalarWhereInput[]
 }
 
-export type ProductImageCreateWithoutVariantInput = {
+export type ProductImageCreateWithoutProductInput = {
   id?: string
   cloudinaryPublicId: string
   link: string
@@ -502,7 +502,7 @@ export type ProductImageCreateWithoutVariantInput = {
   updatedAt?: Date | string
 }
 
-export type ProductImageUncheckedCreateWithoutVariantInput = {
+export type ProductImageUncheckedCreateWithoutProductInput = {
   id?: string
   cloudinaryPublicId: string
   link: string
@@ -513,30 +513,30 @@ export type ProductImageUncheckedCreateWithoutVariantInput = {
   updatedAt?: Date | string
 }
 
-export type ProductImageCreateOrConnectWithoutVariantInput = {
+export type ProductImageCreateOrConnectWithoutProductInput = {
   where: Prisma.ProductImageWhereUniqueInput
-  create: Prisma.XOR<Prisma.ProductImageCreateWithoutVariantInput, Prisma.ProductImageUncheckedCreateWithoutVariantInput>
+  create: Prisma.XOR<Prisma.ProductImageCreateWithoutProductInput, Prisma.ProductImageUncheckedCreateWithoutProductInput>
 }
 
-export type ProductImageCreateManyVariantInputEnvelope = {
-  data: Prisma.ProductImageCreateManyVariantInput | Prisma.ProductImageCreateManyVariantInput[]
+export type ProductImageCreateManyProductInputEnvelope = {
+  data: Prisma.ProductImageCreateManyProductInput | Prisma.ProductImageCreateManyProductInput[]
   skipDuplicates?: boolean
 }
 
-export type ProductImageUpsertWithWhereUniqueWithoutVariantInput = {
+export type ProductImageUpsertWithWhereUniqueWithoutProductInput = {
   where: Prisma.ProductImageWhereUniqueInput
-  update: Prisma.XOR<Prisma.ProductImageUpdateWithoutVariantInput, Prisma.ProductImageUncheckedUpdateWithoutVariantInput>
-  create: Prisma.XOR<Prisma.ProductImageCreateWithoutVariantInput, Prisma.ProductImageUncheckedCreateWithoutVariantInput>
+  update: Prisma.XOR<Prisma.ProductImageUpdateWithoutProductInput, Prisma.ProductImageUncheckedUpdateWithoutProductInput>
+  create: Prisma.XOR<Prisma.ProductImageCreateWithoutProductInput, Prisma.ProductImageUncheckedCreateWithoutProductInput>
 }
 
-export type ProductImageUpdateWithWhereUniqueWithoutVariantInput = {
+export type ProductImageUpdateWithWhereUniqueWithoutProductInput = {
   where: Prisma.ProductImageWhereUniqueInput
-  data: Prisma.XOR<Prisma.ProductImageUpdateWithoutVariantInput, Prisma.ProductImageUncheckedUpdateWithoutVariantInput>
+  data: Prisma.XOR<Prisma.ProductImageUpdateWithoutProductInput, Prisma.ProductImageUncheckedUpdateWithoutProductInput>
 }
 
-export type ProductImageUpdateManyWithWhereWithoutVariantInput = {
+export type ProductImageUpdateManyWithWhereWithoutProductInput = {
   where: Prisma.ProductImageScalarWhereInput
-  data: Prisma.XOR<Prisma.ProductImageUpdateManyMutationInput, Prisma.ProductImageUncheckedUpdateManyWithoutVariantInput>
+  data: Prisma.XOR<Prisma.ProductImageUpdateManyMutationInput, Prisma.ProductImageUncheckedUpdateManyWithoutProductInput>
 }
 
 export type ProductImageScalarWhereInput = {
@@ -544,7 +544,7 @@ export type ProductImageScalarWhereInput = {
   OR?: Prisma.ProductImageScalarWhereInput[]
   NOT?: Prisma.ProductImageScalarWhereInput | Prisma.ProductImageScalarWhereInput[]
   id?: Prisma.StringFilter<"ProductImage"> | string
-  variantId?: Prisma.StringFilter<"ProductImage"> | string
+  productId?: Prisma.StringFilter<"ProductImage"> | string
   cloudinaryPublicId?: Prisma.StringFilter<"ProductImage"> | string
   link?: Prisma.StringFilter<"ProductImage"> | string
   altText?: Prisma.StringNullableFilter<"ProductImage"> | string | null
@@ -554,7 +554,7 @@ export type ProductImageScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"ProductImage"> | Date | string
 }
 
-export type ProductImageCreateManyVariantInput = {
+export type ProductImageCreateManyProductInput = {
   id?: string
   cloudinaryPublicId: string
   link: string
@@ -565,7 +565,7 @@ export type ProductImageCreateManyVariantInput = {
   updatedAt?: Date | string
 }
 
-export type ProductImageUpdateWithoutVariantInput = {
+export type ProductImageUpdateWithoutProductInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   cloudinaryPublicId?: Prisma.StringFieldUpdateOperationsInput | string
   link?: Prisma.StringFieldUpdateOperationsInput | string
@@ -576,7 +576,7 @@ export type ProductImageUpdateWithoutVariantInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type ProductImageUncheckedUpdateWithoutVariantInput = {
+export type ProductImageUncheckedUpdateWithoutProductInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   cloudinaryPublicId?: Prisma.StringFieldUpdateOperationsInput | string
   link?: Prisma.StringFieldUpdateOperationsInput | string
@@ -587,7 +587,7 @@ export type ProductImageUncheckedUpdateWithoutVariantInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type ProductImageUncheckedUpdateManyWithoutVariantInput = {
+export type ProductImageUncheckedUpdateManyWithoutProductInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   cloudinaryPublicId?: Prisma.StringFieldUpdateOperationsInput | string
   link?: Prisma.StringFieldUpdateOperationsInput | string
@@ -602,7 +602,7 @@ export type ProductImageUncheckedUpdateManyWithoutVariantInput = {
 
 export type ProductImageSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  variantId?: boolean
+  productId?: boolean
   cloudinaryPublicId?: boolean
   link?: boolean
   altText?: boolean
@@ -610,12 +610,12 @@ export type ProductImageSelect<ExtArgs extends runtime.Types.Extensions.Internal
   isPrimary?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  variant?: boolean | Prisma.ProductVariantDefaultArgs<ExtArgs>
+  product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["productImage"]>
 
 export type ProductImageSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  variantId?: boolean
+  productId?: boolean
   cloudinaryPublicId?: boolean
   link?: boolean
   altText?: boolean
@@ -623,12 +623,12 @@ export type ProductImageSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   isPrimary?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  variant?: boolean | Prisma.ProductVariantDefaultArgs<ExtArgs>
+  product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["productImage"]>
 
 export type ProductImageSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  variantId?: boolean
+  productId?: boolean
   cloudinaryPublicId?: boolean
   link?: boolean
   altText?: boolean
@@ -636,12 +636,12 @@ export type ProductImageSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   isPrimary?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  variant?: boolean | Prisma.ProductVariantDefaultArgs<ExtArgs>
+  product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["productImage"]>
 
 export type ProductImageSelectScalar = {
   id?: boolean
-  variantId?: boolean
+  productId?: boolean
   cloudinaryPublicId?: boolean
   link?: boolean
   altText?: boolean
@@ -651,25 +651,25 @@ export type ProductImageSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ProductImageOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "variantId" | "cloudinaryPublicId" | "link" | "altText" | "sortOrder" | "isPrimary" | "createdAt" | "updatedAt", ExtArgs["result"]["productImage"]>
+export type ProductImageOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "productId" | "cloudinaryPublicId" | "link" | "altText" | "sortOrder" | "isPrimary" | "createdAt" | "updatedAt", ExtArgs["result"]["productImage"]>
 export type ProductImageInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  variant?: boolean | Prisma.ProductVariantDefaultArgs<ExtArgs>
+  product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
 }
 export type ProductImageIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  variant?: boolean | Prisma.ProductVariantDefaultArgs<ExtArgs>
+  product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
 }
 export type ProductImageIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  variant?: boolean | Prisma.ProductVariantDefaultArgs<ExtArgs>
+  product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
 }
 
 export type $ProductImagePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "ProductImage"
   objects: {
-    variant: Prisma.$ProductVariantPayload<ExtArgs>
+    product: Prisma.$ProductPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
-    variantId: string
+    productId: string
     cloudinaryPublicId: string
     link: string
     altText: string | null
@@ -1071,7 +1071,7 @@ readonly fields: ProductImageFieldRefs;
  */
 export interface Prisma__ProductImageClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  variant<T extends Prisma.ProductVariantDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductVariantDefaultArgs<ExtArgs>>): Prisma.Prisma__ProductVariantClient<runtime.Types.Result.GetResult<Prisma.$ProductVariantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  product<T extends Prisma.ProductDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductDefaultArgs<ExtArgs>>): Prisma.Prisma__ProductClient<runtime.Types.Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1102,7 +1102,7 @@ export interface Prisma__ProductImageClient<T, Null = never, ExtArgs extends run
  */
 export interface ProductImageFieldRefs {
   readonly id: Prisma.FieldRef<"ProductImage", 'String'>
-  readonly variantId: Prisma.FieldRef<"ProductImage", 'String'>
+  readonly productId: Prisma.FieldRef<"ProductImage", 'String'>
   readonly cloudinaryPublicId: Prisma.FieldRef<"ProductImage", 'String'>
   readonly link: Prisma.FieldRef<"ProductImage", 'String'>
   readonly altText: Prisma.FieldRef<"ProductImage", 'String'>

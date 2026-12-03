@@ -6,7 +6,6 @@ import {
 import { PrismaService } from '../prisma/prisma.service.js';
 import { CreateProductDto } from './dtos/create-product.dto.js';
 import { UpdateProductDto } from './dtos/update-product.dto.js';
-import { CloudinaryService } from '../cloudinary/cloudinary.service.js';
 
 @Injectable()
 export class ProductsService {

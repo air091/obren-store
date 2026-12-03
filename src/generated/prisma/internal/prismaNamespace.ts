@@ -1026,6 +1026,8 @@ export type EventScalarFieldEnum = (typeof EventScalarFieldEnum)[keyof typeof Ev
 
 export const ProductScalarFieldEnum = {
   id: 'id',
+  name: 'name',
+  slug: 'slug',
   description: 'description',
   createdById: 'createdById',
   updatedById: 'updatedById',
@@ -1051,9 +1053,8 @@ export const ProductVariantScalarFieldEnum = {
   id: 'id',
   productId: 'productId',
   sku: 'sku',
-  name: 'name',
+  title: 'title',
   size: 'size',
-  description: 'description',
   price: 'price',
   category: 'category',
   comparedAtPrice: 'comparedAtPrice',
@@ -1069,7 +1070,7 @@ export type ProductVariantScalarFieldEnum = (typeof ProductVariantScalarFieldEnu
 
 export const ProductImageScalarFieldEnum = {
   id: 'id',
-  variantId: 'variantId',
+  productId: 'productId',
   cloudinaryPublicId: 'cloudinaryPublicId',
   link: 'link',
   altText: 'altText',
