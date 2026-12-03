@@ -120,23 +120,19 @@ export class ProductVariantsService {
     });
   }
 
-  async uploadVariantImages(
-    productId: string,
-    variantId: string,
-    files: Express.Multer.File[],
-  ) {
+  async uploadVariantImages(productId: string, files: Express.Multer.File[]) {
     if (!files || files.length === 0)
       throw new BadRequestException('Please upload at least one image');
 
-    // validate variant product
-    const variant = await this.prismaService.productVariant.findFirst({
-      where: { id: variantId, productId },
+    // validate product
+    const product = await this.prismaService.product.findUnique({
+      where: { id: productId },
     });
 
-    if (!variant) throw new NotFoundException('Product variant not found');
+    if (!product) throw new NotFoundException('Product variant not found');
 
     const imageStats = await this.prismaService.productImage.aggregate({
-      where: { variantId },
+      where: { productId },
       _max: { sortOrder: true },
       _count: { _all: true },
     });
@@ -156,7 +152,7 @@ export class ProductVariantsService {
 
         await tx.productImage.createMany({
           data: uploadedImages.map((image, index) => ({
-            variantId,
+            productId,
             link: image.secure_url,
             cloudinaryPublicId: image.public_id,
             sortOrder: startingOrder + index,
@@ -165,7 +161,7 @@ export class ProductVariantsService {
         });
 
         return tx.productImage.findMany({
-          where: { variantId, cloudinaryPublicId: { in: publicIds } },
+          where: { productId, cloudinaryPublicId: { in: publicIds } },
           orderBy: {
             sortOrder: 'asc',
           },
