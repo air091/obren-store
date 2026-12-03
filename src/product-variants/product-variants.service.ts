@@ -10,10 +10,7 @@ import { CloudinaryService } from '../cloudinary/cloudinary.service.js';
 
 @Injectable()
 export class ProductVariantsService {
-  constructor(
-    private readonly prismaService: PrismaService,
-    private readonly cloudinaryService: CloudinaryService,
-  ) {}
+  constructor(private readonly prismaService: PrismaService) {}
 
   async create(productId: string, createVariantDto: CreateVariantDto) {
     const { name, size, price, comparedAtPrice, stockQuantity } =
@@ -118,67 +115,6 @@ export class ProductVariantsService {
         },
       });
     });
-  }
-
-  async uploadVariantImages(productId: string, files: Express.Multer.File[]) {
-    if (!files || files.length === 0)
-      throw new BadRequestException('Please upload at least one image');
-
-    // validate product
-    const product = await this.prismaService.product.findUnique({
-      where: { id: productId },
-    });
-
-    if (!product) throw new NotFoundException('Product variant not found');
-
-    const imageStats = await this.prismaService.productImage.aggregate({
-      where: { productId },
-      _max: { sortOrder: true },
-      _count: { _all: true },
-    });
-
-    // image information
-    const startingOrder = (imageStats._max.sortOrder ?? -1) + 1;
-    const isFirstUpload = imageStats._count._all === 0;
-
-    // upload images to cloudinary
-    const uploadedImages =
-      await this.cloudinaryService.uploadMultipleImages(files);
-
-    try {
-      // save images to database
-      const images = await this.prismaService.$transaction(async (tx) => {
-        const publicIds = uploadedImages.map((image) => image.public_id);
-
-        await tx.productImage.createMany({
-          data: uploadedImages.map((image, index) => ({
-            productId,
-            link: image.secure_url,
-            cloudinaryPublicId: image.public_id,
-            sortOrder: startingOrder + index,
-            isPrimary: isFirstUpload && index === 0,
-          })),
-        });
-
-        return tx.productImage.findMany({
-          where: { productId, cloudinaryPublicId: { in: publicIds } },
-          orderBy: {
-            sortOrder: 'asc',
-          },
-        });
-      });
-
-      return { message: 'Images uploaded successfully', images };
-    } catch (error) {
-      // clean cloudinary
-      await Promise.allSettled(
-        uploadedImages.map((image) =>
-          this.cloudinaryService.deleteImage(image.public_id),
-        ),
-      );
-
-      throw error;
-    }
   }
 
   async softDeleteProductVariant(productId: string, variantId: string) {
