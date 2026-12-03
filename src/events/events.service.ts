@@ -24,4 +24,12 @@ export class EventsService {
 
     return event;
   }
+
+  async update(eventId: string, name: string) {
+    await this.findOne(eventId);
+    return await this.prismaService.event.update({
+      where: { id: eventId },
+      data: { name },
+    });
+  }
 }
