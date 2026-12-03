@@ -16,7 +16,7 @@ export default function Header() {
             </Link>
           </li>
           <li>
-            <Link href="/about-us" className="hover:text-green-600">
+            <Link href="/shop" className="hover:text-green-600">
               Shop
             </Link>
           </li>
