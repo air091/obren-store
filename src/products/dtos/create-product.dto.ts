@@ -1,4 +1,5 @@
 import {
+  IsBoolean,
   IsEnum,
   IsNotEmpty,
   IsNumber,
@@ -6,13 +7,25 @@ import {
   IsString,
 } from 'class-validator';
 import { Transform } from 'class-transformer';
-import { ProductEvent } from '../../generated/prisma/client.js';
+import { Category } from '../../generated/prisma/enums.js';
 
 export class CreateProductDto {
+  // product
+  @IsString()
+  @IsNotEmpty()
+  @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
+  name: string;
+
+  @IsString()
+  @IsNotEmpty()
+  @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
+  slug: string;
+
   @IsString()
   @IsOptional()
   description?: string;
 
+  // variant
   @IsString()
   @IsOptional()
   @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
@@ -32,6 +45,10 @@ export class CreateProductDto {
   )
   price: number;
 
+  @IsEnum(Category)
+  @IsOptional()
+  category?: Category;
+
   @IsNumber()
   @IsOptional()
   @Transform(({ value }) =>
@@ -42,6 +59,10 @@ export class CreateProductDto {
   comparedAtPrice?: number;
 
   @IsNumber()
-  @IsNumber()
+  @IsNotEmpty()
   stockQuantity: number;
+
+  @IsBoolean()
+  @IsOptional()
+  isDefault?: boolean;
 }

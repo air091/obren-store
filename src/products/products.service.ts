@@ -13,20 +13,28 @@ export class ProductsService {
 
   async create(createProductDto: CreateProductDto, userId: string) {
     let {
-      event,
-      description,
+      // product
       name,
+      description,
+
+      // variant
+      title,
       size,
       price,
+      category,
       comparedAtPrice,
       stockQuantity,
+      isDefault,
     } = createProductDto;
 
     return await this.prismaService.$transaction(async (tx) => {
+      // create slug
       const slug = name.trim().toLowerCase().replace('/\s+/g', '-');
+
+      // create product
       const product = await tx.product.create({
         data: {
-          event,
+          name,
           slug,
           description,
           createdById: userId,
@@ -39,11 +47,13 @@ export class ProductsService {
         data: {
           productId: product.id,
           sku: generatedSku,
-          name,
+          title,
           size,
           price,
+          category,
           comparedAtPrice,
           stockQuantity,
+          isDefault,
         },
         include: {
           product: true,

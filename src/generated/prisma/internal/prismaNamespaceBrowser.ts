@@ -156,6 +156,8 @@ export const ProductVariantScalarFieldEnum = {
   comparedAtPrice: 'comparedAtPrice',
   stockQuantity: 'stockQuantity',
   isDefault: 'isDefault',
+  createdById: 'createdById',
+  updatedById: 'updatedById',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deletedAt: 'deletedAt'

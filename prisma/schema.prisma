@@ -29,6 +29,8 @@ model User {
   addresses       Address[]
   productCreated  Product[] @relation("ProductCreator")
   productUpdated  Product[] @relation("ProductUpdator")
+  variantCreated  ProductVariant[] @relation("VariantCreator")
+  variantUpdated  ProductVariant[] @relation("VariantUpdator")
 }
 
 enum CountryCode {
@@ -112,6 +114,10 @@ model ProductVariant {
   comparedAtPrice Decimal? @db.Decimal(12, 2)
   stockQuantity   Int @default(0)
   isDefault       Boolean @default(false)
+  createdById     String?
+  variantCreator  User? @relation("VariantCreator",fields: [createdById], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  updatedById     String?
+  variantUpdator  User? @relation("VariantUpdator",fields: [updatedById], references: [id], onDelete: SetNull, onUpdate: Cascade)
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
   deletedAt       DateTime?
