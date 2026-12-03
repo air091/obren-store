@@ -32,4 +32,9 @@ export class EventsService {
       data: { name },
     });
   }
+
+  async remove(eventId: string) {
+    await this.findOne(eventId);
+    return await this.prismaService.event.delete({ where: { id: eventId } });
+  }
 }

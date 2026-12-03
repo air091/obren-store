@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   Param,
   Patch,
@@ -40,5 +41,12 @@ export class EventsController {
   @UseGuards(JwtAuthGuard, RolesGuard)
   update(@Param('id') id: string, @Body() name: string) {
     return this.eventsService.update(id, name);
+  }
+
+  @Delete(':id')
+  @Roles(UserRole.ADMIN)
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  remove(@Param('id') id: string) {
+    return this.eventsService.remove(id);
   }
 }
