@@ -11,3 +11,20 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+enum UserRoles {
+  ADMIN
+}
+
+model User { 
+  id              String @id @default(uuid())
+  name            String
+  email           String @unique
+  hashedPassword  String
+  role            UserRoles
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  createdById     String?
+  createdBy       User? @relation("UserCreatedBy",fields: [createdById], references: [id], onDelete: SetNull)
+  createdUsers    User[] @relation("UserCreatedBy")
+}
