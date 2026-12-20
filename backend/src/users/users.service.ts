@@ -1,4 +1,8 @@
-import { ConflictException, Injectable } from '@nestjs/common';
+import {
+  BadRequestException,
+  ConflictException,
+  Injectable,
+} from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto.js';
 import { UpdateUserDto } from './dto/update-user.dto.js';
 import { PrismaService } from '../prisma/prisma.service.js';
@@ -11,6 +15,12 @@ export class UsersService {
 
   async create(createUserDto: CreateUserDto) {
     const { name, email, password, role, createdBy } = createUserDto;
+
+    if (!name) throw new BadRequestException('Name is required');
+    if (!email) throw new BadRequestException('Email is required');
+    if (!password) throw new BadRequestException('Password is required');
+    if (!role) throw new BadRequestException('Role is required');
+
     const existingUser = await this.prismaService.users.findUnique({
       where: { email },
     });
