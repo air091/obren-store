@@ -30,6 +30,6 @@ export class CreateUserDto {
   role: string;
 
   @IsString()
-  @IsOptional()
-  createdBy?: string;
+  @IsNotEmpty()
+  createdBy: string;
 }

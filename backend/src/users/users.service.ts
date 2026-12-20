@@ -2,6 +2,7 @@ import {
   BadRequestException,
   ConflictException,
   Injectable,
+  NotFoundException,
 } from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto.js';
 import { UpdateUserDto } from './dto/update-user.dto.js';
@@ -34,26 +35,72 @@ export class UsersService {
         role: role as UserRoles,
         createdById: createdBy,
       },
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        role: true,
+        createdBy: { select: { id: true, name: true } },
+        createdAt: true,
+        updatedAt: true,
+      },
     });
 
-    const { hashedPassword, ...safeUser } = user;
-
-    return safeUser;
+    return user;
   }
 
-  findAll() {
-    return `This action returns all users`;
+  async findAll() {
+    return await this.prismaService.users.findMany({
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        role: true,
+        createdBy: { select: { id: true, name: true } },
+        createdAt: true,
+        updatedAt: true,
+      },
+    });
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} user`;
+  async findOne(id: string) {
+    const user = await this.prismaService.users.findUnique({
+      where: { id },
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        role: true,
+        createdBy: { select: { id: true, name: true } },
+        createdAt: true,
+        updatedAt: true,
+      },
+    });
+    if (!user) throw new NotFoundException('User not found');
+    return user;
   }
 
-  update(id: number, updateUserDto: UpdateUserDto) {
-    return `This action updates a #${id} user`;
+  async update(id: string, updateUserDto: UpdateUserDto) {
+    const { name, email, password } = updateUserDto;
+    await this.findOne(id);
+    const user = await this.prismaService.users.update({
+      where: { id },
+      data: { name, email, password },
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        role: true,
+        createdBy: { select: { id: true, name: true } },
+        createdAt: true,
+        updatedAt: true,
+      },
+    });
+    return user;
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} user`;
+  async remove(id: string) {
+    await this.findOne(id);
+    await this.prismaService.users.delete({ where: { id } });
   }
 }
