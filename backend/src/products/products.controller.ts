@@ -19,12 +19,12 @@ import { Roles } from '../auth/decorators/roles.decorator.js';
 import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
 import { type AuthenticatedUser } from '../auth/auth.controller.js';
 
-@UseGuards(JwtAuthGuard, RolesGuard)
-@Roles('ADMIN')
 @Controller('api/products')
 export class ProductsController {
   constructor(private readonly productsService: ProductsService) {}
 
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('ADMIN')
   @Post()
   create(
     @CurrentUser() createdById: AuthenticatedUser,
@@ -43,6 +43,8 @@ export class ProductsController {
     return this.productsService.findOne(id);
   }
 
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('ADMIN')
   @Patch(':id')
   update(
     @CurrentUser() user: AuthenticatedUser,
@@ -52,6 +54,8 @@ export class ProductsController {
     return this.productsService.update(user.id, id, updateProductDto);
   }
 
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('ADMIN')
   @HttpCode(HttpStatus.NO_CONTENT)
   @Delete(':id')
   remove(@CurrentUser() user: AuthenticatedUser, @Param('id') id: string) {
