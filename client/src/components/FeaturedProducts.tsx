@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import ProductCard from "@/components/ProductCard";
 
 const products = [
   {
@@ -47,31 +47,7 @@ export default function FeaturedProducts() {
 
       <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
         {products.map((product) => (
-          <div key={product.id} className="group">
-            <div className="relative aspect-square overflow-hidden rounded-lg bg-gray-100">
-              <Image
-                src={product.image}
-                alt={product.name}
-                fill
-                className="object-cover transition duration-300 group-hover:scale-105"
-              />
-            </div>
-
-            <div className="mt-4">
-              <h3 className="font-semibold">{product.name}</h3>
-
-              <p className="mt-1 text-gray-600">
-                ₱{product.price.toLocaleString("en-PH")}
-              </p>
-
-              <Link
-                href={`/products/${product.slug}`}
-                className="mt-4 inline-block text-sm font-medium underline underline-offset-4 hover:text-gray-500"
-              >
-                View Details
-              </Link>
-            </div>
-          </div>
+          <ProductCard key={product.id} {...product} />
         ))}
       </div>
     </section>
