@@ -151,7 +151,7 @@ export class ProductsService {
   }
 
   async findOne(slug: string) {
-    return await this.prismaService.products.findUnique({
+    const product = await this.prismaService.products.findUnique({
       where: { slug, isPublished: true, deletedAt: null },
       select: {
         id: true,
@@ -164,10 +164,13 @@ export class ProductsService {
         createdAt: true,
       },
     });
+    if (!product) throw new NotFoundException('Product not found');
+
+    return;
   }
 
   async findOneByIdAdmin(id: string) {
-    return await this.prismaService.products.findUnique({
+    const product = await this.prismaService.products.findUnique({
       where: { id },
       select: {
         id: true,
@@ -184,6 +187,8 @@ export class ProductsService {
         deletedAt: true,
       },
     });
+    if (!product) throw new NotFoundException('Product not found');
+    return product;
   }
 
   async update(
