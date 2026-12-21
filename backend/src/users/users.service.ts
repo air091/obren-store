@@ -80,6 +80,14 @@ export class UsersService {
     return user;
   }
 
+  async findByEmail(email: string) {
+    const user = await this.prismaService.users.findUnique({
+      where: { email },
+    });
+    if (!user) return null;
+    return user;
+  }
+
   async update(id: string, updateUserDto: UpdateUserDto) {
     const { name, email, password } = updateUserDto;
     await this.findOne(id);
