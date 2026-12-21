@@ -28,8 +28,4 @@ export class CreateUserDto {
   @IsEnum(UserRoles)
   @IsNotEmpty()
   role: string;
-
-  @IsString()
-  @IsNotEmpty()
-  createdBy: string;
 }

@@ -14,8 +14,8 @@ import { UserRoles } from '../generated/prisma/enums.js';
 export class UsersService {
   constructor(private readonly prismaService: PrismaService) {}
 
-  async create(createUserDto: CreateUserDto) {
-    const { name, email, password, role, createdBy } = createUserDto;
+  async create(createUserDto: CreateUserDto, createdById: string) {
+    const { name, email, password, role } = createUserDto;
 
     if (!name) throw new BadRequestException('Name is required');
     if (!email) throw new BadRequestException('Email is required');
@@ -33,7 +33,7 @@ export class UsersService {
         email,
         hashedPassword: hashedPasswordBcrypt,
         role: role as UserRoles,
-        createdById: createdBy,
+        createdById,
       },
       select: {
         id: true,
