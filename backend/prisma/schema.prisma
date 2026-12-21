@@ -53,14 +53,15 @@ model Products {
 }
 
 model ProductImages {
-  id                String @id @default(uuid())
-  productId         String
-  product           Products @relation(fields: [productId], references: [id], onDelete: Cascade)
-  publicId          String
-  secureUrl         String
-  sortOrder         Int @default(0)
-  isDefault         Boolean @default(false)
-  altText           String?
-  createdAt         DateTime @default(now())
+  id          String   @id @default(uuid())
+  productId   String
+  product     Products @relation(fields: [productId], references: [id], onDelete: Cascade)
+  publicId    String
+  secureUrl   String
+  sortOrder   Int      @default(0)
+  isDefault   Boolean  @default(false)
+  altText     String?
+  createdAt   DateTime @default(now())
+
   @@index([productId])
 }
