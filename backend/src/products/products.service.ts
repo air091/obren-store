@@ -115,32 +115,6 @@ export class ProductsService {
     }
   }
 
-  async findAll() {
-    return await this.prismaService.products.findMany({
-      where: { isPublished: true, deletedAt: null },
-      select: {
-        id: true,
-        name: true,
-        slug: true,
-        price: true,
-        description: true,
-        isPublished: true,
-        featured: true,
-        images: {
-          orderBy: { sortOrder: 'asc' },
-          select: {
-            id: true,
-            publicId: true,
-            secureUrl: true,
-            sortOrder: true,
-            isDefault: true,
-            altText: true,
-          },
-        },
-      },
-    });
-  }
-
   async findAllAdmin() {
     return await this.prismaService.products.findMany({
       select: {
@@ -170,35 +144,6 @@ export class ProductsService {
         deletedAt: true,
       },
     });
-  }
-
-  async findOne(slug: string) {
-    const product = await this.prismaService.products.findUnique({
-      where: { slug, isPublished: true, deletedAt: null },
-      select: {
-        id: true,
-        name: true,
-        slug: true,
-        price: true,
-        description: true,
-        isPublished: true,
-        featured: true,
-        images: {
-          orderBy: { sortOrder: 'asc' },
-          select: {
-            id: true,
-            publicId: true,
-            secureUrl: true,
-            sortOrder: true,
-            isDefault: true,
-            altText: true,
-          },
-        },
-      },
-    });
-    if (!product) throw new NotFoundException('Product not found');
-
-    return;
   }
 
   async findOneByIdAdmin(id: string) {
@@ -232,6 +177,71 @@ export class ProductsService {
       },
     });
     if (!product) throw new NotFoundException('Product not found');
+    return product;
+  }
+
+  async findAll() {
+    return this.prismaService.products.findMany({
+      where: {
+        deletedAt: null,
+        isPublished: true,
+      },
+      select: {
+        id: true,
+        name: true,
+        slug: true,
+        price: true,
+        description: true,
+        featured: true,
+        images: {
+          where: {
+            isDefault: true,
+          },
+          select: {
+            secureUrl: true,
+            altText: true,
+          },
+          take: 1,
+        },
+        createdAt: true,
+      },
+    });
+  }
+
+  async findOne(slug: string) {
+    const product = await this.prismaService.products.findFirst({
+      where: {
+        slug,
+        deletedAt: null,
+        isPublished: true,
+      },
+      select: {
+        id: true,
+        name: true,
+        slug: true,
+        price: true,
+        description: true,
+        featured: true,
+        images: {
+          orderBy: {
+            sortOrder: 'asc',
+          },
+          select: {
+            id: true,
+            secureUrl: true,
+            altText: true,
+            sortOrder: true,
+            isDefault: true,
+          },
+        },
+        createdAt: true,
+      },
+    });
+
+    if (!product) {
+      throw new NotFoundException('Product not found');
+    }
+
     return product;
   }
 
