@@ -91,8 +91,49 @@ export class ProductsService {
     });
   }
 
-  update(id: string, updateProductDto: UpdateProductDto) {
-    return `This action updates a #${id} product`;
+  async update(
+    updatedById: string,
+    id: string,
+    updateProductDto: UpdateProductDto,
+  ) {
+    const product = await this.findOne(id);
+
+    const { name, price, description, isPublished, featured } =
+      updateProductDto;
+
+    let slug: string | undefined;
+
+    // Generate a new slug only when the name changes.
+    if (name !== undefined && name !== product?.name) {
+      slug = await this.generateUniqueSlug(name);
+    }
+
+    return this.prismaService.products.update({
+      where: { id },
+      data: {
+        ...(name !== undefined && { name }),
+        ...(slug !== undefined && { slug }),
+        ...(price !== undefined && { price }),
+        ...(description !== undefined && { description }),
+        ...(isPublished !== undefined && { isPublished }),
+        ...(featured !== undefined && { featured }),
+
+        updatedById,
+      },
+      select: {
+        id: true,
+        name: true,
+        slug: true,
+        price: true,
+        description: true,
+        isPublished: true,
+        createdBy: { select: { id: true, name: true } },
+        updatedBy: { select: { id: true, name: true } },
+        createdAt: true,
+        updatedAt: true,
+        deletedAt: true,
+      },
+    });
   }
 
   remove(id: string) {
