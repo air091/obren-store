@@ -19,7 +19,7 @@ export const products: Product[] = [
     slug: "sorin",
     featured: true,
     description:
-      "A refreshing and crisp blend of citrus and green tea that is light and easy.",
+      "A refreshing and crisp blend of citrus and green tea that is light and easy. The vibe: Clean, light, easy-going",
   },
   {
     id: 3,
