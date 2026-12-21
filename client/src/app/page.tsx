@@ -18,16 +18,16 @@ export default function Home() {
           </h1>
 
           <p className="mt-6 text-lg leading-relaxed text-gray-600">
-            Explore our collection of fragrances, carefully selected to
+            Explore our collections of fragrances, carefully selected to
             complement your personality and make every moment memorable.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-4">
             <Link
-              href="/collection"
+              href="/collections"
               className="rounded-md bg-black px-6 py-3 font-medium text-white transition hover:bg-gray-800"
             >
-              Shop Collection
+              Shop Collections
             </Link>
 
             <Link

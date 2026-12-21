@@ -13,8 +13,8 @@ export default function Navbar() {
             Home
           </Link>
 
-          <Link href="/collection" className="hover:text-gray-500">
-            Collection
+          <Link href="/collections" className="hover:text-gray-500">
+            Collections
           </Link>
 
           <Link href="/about" className="hover:text-gray-500">

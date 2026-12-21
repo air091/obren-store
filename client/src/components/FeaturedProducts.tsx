@@ -38,7 +38,7 @@ export default function FeaturedProducts() {
         </div>
 
         <Link
-          href="/collection"
+          href="/collections"
           className="text-sm font-medium underline underline-offset-4 hover:text-gray-500"
         >
           View All
