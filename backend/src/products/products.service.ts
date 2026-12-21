@@ -126,7 +126,17 @@ export class ProductsService {
         description: true,
         isPublished: true,
         featured: true,
-        createdAt: true,
+        images: {
+          orderBy: { sortOrder: 'asc' },
+          select: {
+            id: true,
+            publicId: true,
+            secureUrl: true,
+            sortOrder: true,
+            isDefault: true,
+            altText: true,
+          },
+        },
       },
     });
   }
@@ -141,6 +151,18 @@ export class ProductsService {
         description: true,
         isPublished: true,
         featured: true,
+        images: {
+          orderBy: { sortOrder: 'asc' },
+          select: {
+            id: true,
+            publicId: true,
+            secureUrl: true,
+            sortOrder: true,
+            isDefault: true,
+            altText: true,
+            createdAt: true,
+          },
+        },
         createdBy: { select: { id: true, name: true } },
         updatedBy: { select: { id: true, name: true } },
         createdAt: true,
@@ -161,7 +183,17 @@ export class ProductsService {
         description: true,
         isPublished: true,
         featured: true,
-        createdAt: true,
+        images: {
+          orderBy: { sortOrder: 'asc' },
+          select: {
+            id: true,
+            publicId: true,
+            secureUrl: true,
+            sortOrder: true,
+            isDefault: true,
+            altText: true,
+          },
+        },
       },
     });
     if (!product) throw new NotFoundException('Product not found');
@@ -180,6 +212,18 @@ export class ProductsService {
         description: true,
         isPublished: true,
         featured: true,
+        images: {
+          orderBy: { sortOrder: 'asc' },
+          select: {
+            id: true,
+            publicId: true,
+            secureUrl: true,
+            sortOrder: true,
+            isDefault: true,
+            altText: true,
+            createdAt: true,
+          },
+        },
         createdBy: { select: { id: true, name: true } },
         updatedBy: { select: { id: true, name: true } },
         createdAt: true,
