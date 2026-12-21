@@ -136,7 +136,11 @@ export class ProductsService {
     });
   }
 
-  remove(id: string) {
-    return `This action removes a #${id} product`;
+  async remove(updatedById: string, id: string) {
+    await this.findOne(id);
+    await this.prismaService.products.update({
+      where: { id, deletedAt: null },
+      data: { updatedById, deletedAt: new Date() },
+    });
   }
 }
