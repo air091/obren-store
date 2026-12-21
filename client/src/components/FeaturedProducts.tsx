@@ -1,7 +1,7 @@
 import Link from "next/link";
 import ProductCard from "@/components/ProductCard";
 
-const products = [
+export const products = [
   {
     id: 1,
     name: "Midnight Essence",
@@ -27,7 +27,7 @@ const products = [
 
 export default function FeaturedProducts() {
   return (
-    <section className="mx-auto max-w-7xl px-6 py-16">
+    <section className="mx-auto max-w-7xl py-16">
       <div className="mb-10 flex items-end justify-between">
         <div>
           <p className="text-sm font-medium uppercase tracking-wider text-gray-500">

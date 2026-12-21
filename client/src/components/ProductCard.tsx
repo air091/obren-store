@@ -1,12 +1,6 @@
+import { ProductCardProps } from "@/types/product";
 import Image from "next/image";
 import Link from "next/link";
-
-type ProductCardProps = {
-  name: string;
-  price: number;
-  image: string;
-  slug: string;
-};
 
 export default function ProductCard({
   name,

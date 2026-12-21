@@ -38,8 +38,8 @@ export default function Home() {
             </Link>
           </div>
         </div>
+        <FeaturedProducts />
       </section>
-      <FeaturedProducts />
     </main>
   );
 }
