@@ -7,10 +7,20 @@ import {
   Param,
   Delete,
   Res,
+  UseGuards,
 } from '@nestjs/common';
 import { AuthService } from './auth.service.js';
 import { LoginDto } from './dto/login.dto.js';
 import { type Response } from 'express';
+import { JwtAuthGuard } from './guards/jwt-auth.guard.js';
+import { CurrentUser } from './decorators/current-user.decorator.js';
+
+export interface AuthenticatedUser {
+  id: string;
+  name: string;
+  email: string;
+  role: string;
+}
 
 @Controller('api/auth')
 export class AuthController {
@@ -32,5 +42,14 @@ export class AuthController {
     });
 
     return result.user;
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Get('me')
+  getMe(@CurrentUser() user: AuthenticatedUser) {
+    return {
+      message: 'Authenticated successfully',
+      user,
+    };
   }
 }
