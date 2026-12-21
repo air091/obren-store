@@ -54,8 +54,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
             </p>
 
             <p className="mt-6 leading-relaxed text-gray-600">
-              Discover a fragrance carefully selected to complement your style
-              and make every moment memorable.
+              {product.description}
             </p>
 
             <Link

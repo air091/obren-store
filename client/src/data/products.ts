@@ -8,6 +8,8 @@ export const products: Product[] = [
     image: "/products/midnight-essence.jpg",
     slug: "midnight-essence",
     featured: true,
+    description:
+      "A sophisticated fragrance with a warm and captivating character, perfect for evening occasions.",
   },
   {
     id: 2,
@@ -16,6 +18,8 @@ export const products: Product[] = [
     image: "/products/ocean-breeze.jpg",
     slug: "ocean-breeze",
     featured: true,
+    description:
+      "A sophisticated fragrance with a warm and captivating character, perfect for evening occasions.",
   },
   {
     id: 3,
@@ -24,5 +28,7 @@ export const products: Product[] = [
     image: "/products/velvet-bloom.jpg",
     slug: "velvet-bloom",
     featured: false,
+    description:
+      "A sophisticated fragrance with a warm and captivating character, perfect for evening occasions.",
   },
 ];

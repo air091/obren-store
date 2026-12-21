@@ -5,6 +5,7 @@ export type Product = {
   image: string;
   slug: string;
   featured: boolean;
+  description: string;
 };
 
 export type ProductCardProps = Pick<
