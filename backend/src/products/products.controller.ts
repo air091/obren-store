@@ -9,6 +9,11 @@ import {
   UseGuards,
   HttpCode,
   HttpStatus,
+  UploadedFiles,
+  UseInterceptors,
+  ParseFilePipe,
+  MaxFileSizeValidator,
+  FileTypeValidator,
 } from '@nestjs/common';
 import { ProductsService } from './products.service.js';
 import { CreateProductDto } from './dto/create-product.dto.js';
@@ -18,6 +23,7 @@ import { RolesGuard } from '../auth/guards/roles.guard.js';
 import { Roles } from '../auth/decorators/roles.decorator.js';
 import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
 import { type AuthenticatedUser } from '../auth/auth.controller.js';
+import { FilesInterceptor } from '@nestjs/platform-express';
 
 @Controller('api/products')
 export class ProductsController {
@@ -26,11 +32,32 @@ export class ProductsController {
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('ADMIN')
   @Post()
+  @UseInterceptors(
+    FilesInterceptor('images', 5, {
+      limits: {
+        fileSize: 5 * 1024 * 1024,
+      },
+    }),
+  )
   create(
-    @CurrentUser() createdById: AuthenticatedUser,
+    @CurrentUser() user: AuthenticatedUser,
     @Body() createProductDto: CreateProductDto,
+    @UploadedFiles(
+      new ParseFilePipe({
+        validators: [
+          new MaxFileSizeValidator({
+            maxSize: 5 * 1024 * 1024,
+          }),
+          new FileTypeValidator({
+            fileType: /^image\/(jpeg|png|webp)$/,
+          }),
+        ],
+        fileIsRequired: false,
+      }),
+    )
+    images: Express.Multer.File[],
   ) {
-    return this.productsService.create(createdById.id, createProductDto);
+    return this.productsService.create(user.id, createProductDto, images);
   }
 
   @UseGuards(JwtAuthGuard, RolesGuard)

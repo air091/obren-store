@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   ConflictException,
   Injectable,
   NotFoundException,
@@ -7,10 +8,14 @@ import { CreateProductDto } from './dto/create-product.dto.js';
 import { UpdateProductDto } from './dto/update-product.dto.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { generateSlug } from '../utils/slug.js';
+import { CloudinaryService } from '../cloudinary/cloudinary.service.js';
 
 @Injectable()
 export class ProductsService {
-  constructor(private readonly prismaService: PrismaService) {}
+  constructor(
+    private readonly prismaService: PrismaService,
+    private readonly cloudinaryService: CloudinaryService,
+  ) {}
 
   private async generateUniqueSlug(name: string): Promise<string> {
     const baseSlug = generateSlug(name);
@@ -30,31 +35,84 @@ export class ProductsService {
     return slug;
   }
 
-  async create(createdById: string, createProductDto: CreateProductDto) {
+  async create(
+    createdById: string,
+    createProductDto: CreateProductDto,
+    images: Express.Multer.File[] = [],
+  ) {
     const { name, price, description, isPublished, featured } =
       createProductDto;
 
-    const slug = await this.generateUniqueSlug(name);
-
-    const existingProduct = await this.prismaService.products.findUnique({
-      where: { slug },
-    });
-
-    if (existingProduct) {
-      throw new ConflictException('Product slug already exists');
+    // A published product must have at least one image.
+    if (isPublished && images.length === 0) {
+      throw new BadRequestException(
+        'A product must have at least one image before publishing.',
+      );
     }
 
-    return this.prismaService.products.create({
-      data: {
-        name,
-        slug,
-        price,
-        description,
-        isPublished: isPublished ?? false,
-        featured: featured ?? false,
-        createdById,
-      },
-    });
+    const slug = await this.generateUniqueSlug(name);
+
+    const uploadedImages: {
+      publicId: string;
+      secureUrl: string;
+      sortOrder: number;
+      isDefault: boolean;
+    }[] = [];
+
+    try {
+      // Upload images to Cloudinary.
+      for (const [index, image] of images.entries()) {
+        const uploadedImage = await this.cloudinaryService.uploadImage(
+          image.buffer,
+          'obren-store/products',
+        );
+
+        uploadedImages.push({
+          publicId: uploadedImage.publicId,
+          secureUrl: uploadedImage.url,
+          sortOrder: index,
+          isDefault: index === 0,
+        });
+      }
+
+      // Save product and image records in PostgreSQL.
+      return await this.prismaService.products.create({
+        data: {
+          name,
+          slug,
+          price,
+          description,
+          isPublished: isPublished ?? false,
+          featured: featured ?? false,
+          createdById,
+
+          images: {
+            create: uploadedImages.map((image) => ({
+              publicId: image.publicId,
+              secureUrl: image.secureUrl,
+              sortOrder: image.sortOrder,
+              isDefault: image.isDefault,
+            })),
+          },
+        },
+        include: {
+          images: {
+            orderBy: {
+              sortOrder: 'asc',
+            },
+          },
+        },
+      });
+    } catch (error) {
+      // Clean up uploaded Cloudinary images if something fails.
+      await Promise.allSettled(
+        uploadedImages.map((image) =>
+          this.cloudinaryService.deleteImage(image.publicId),
+        ),
+      );
+
+      throw error;
+    }
   }
 
   async findAll() {
