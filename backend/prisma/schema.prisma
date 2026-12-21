@@ -17,15 +17,35 @@ enum UserRoles {
 }
 
 model Users { 
-  id              String @id @default(uuid())
-  name            String
-  email           String @unique
-  hashedPassword  String
-  role            UserRoles
-  isActive        Boolean @default(true)
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
-  createdById     String?
-  createdBy       Users? @relation("UserCreatedBy",fields: [createdById], references: [id], onDelete: SetNull)
-  createdUsers    Users[] @relation("UserCreatedBy")
+  id                String @id @default(uuid())
+  name              String
+  email             String @unique
+  hashedPassword    String
+  role              UserRoles
+  isActive          Boolean @default(true)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  createdById       String?
+  createdBy         Users? @relation("UserCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  createdUsers      Users[] @relation("UserCreatedBy")
+
+  createdProducts   Products[] @relation("createdProducts")
+  updatedProducts   Products[] @relation("updatedProducts")
+}
+
+model Products {
+  id                String @id @default(uuid())
+  name              String
+  slug              String @unique
+  price             Decimal @default(0.00) @db.Decimal(12, 2)
+  description       String?
+  isPublished       Boolean @default(false)
+  featured          Boolean @default(false)
+  createdById       String
+  createdBy         Users @relation("createdProducts", fields: [createdById], references: [id], onDelete: Restrict)
+  updatedById       String?
+  updatedBy         Users? @relation("updatedProducts", fields: [updatedById], references: [id], onDelete: SetNull)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  deletedAt         DateTime?
 }
