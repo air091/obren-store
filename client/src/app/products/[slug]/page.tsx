@@ -21,60 +21,70 @@ export default async function ProductPage({ params }: ProductPageProps) {
   }
 
   return (
-    <main className="min-h-screen bg-white text-gray-900">
+    <main className="min-h-screen bg-[#f2eedf] text-[#29251f]">
       <Navbar />
 
-      <section className="mx-auto max-w-7xl px-6 py-12 md:py-16">
+      <section className="mx-auto max-w-7xl px-6 py-12 md:py-20">
+        {/* Back Navigation */}
         <Link
           href="/collections"
-          className="text-sm text-gray-500 transition hover:text-black"
+          className="inline-block text-[10px] font-medium uppercase tracking-[0.25em] text-[#77752f] transition hover:text-[#c5ac63]"
         >
           ← Back to Collections
         </Link>
 
-        <div className="mt-8 grid items-center gap-12 md:grid-cols-2 md:gap-16">
+        <div className="mt-12 grid items-center gap-12 md:mt-16 md:grid-cols-2 md:gap-20">
           {/* Product Image */}
-          <div className="relative aspect-square overflow-hidden rounded-xl border border-gray-100 bg-gray-50">
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-lg overflow-hidden bg-transparent">
             <Image
               src={product.image}
               alt={product.name}
               fill
               priority
-              className="object-cover transition duration-500 hover:scale-105"
               sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-contain p-6 drop-shadow-[0_20px_20px_rgba(41,37,31,0.12)]"
             />
           </div>
 
           {/* Product Information */}
-          <div className="flex flex-col justify-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gray-500">
-              Obren Collection
+          <div className="flex flex-col py-4 md:py-10">
+            <p className="text-[10px] font-medium uppercase tracking-[0.4em] text-[#77752f]">
+              The Obren Collection
             </p>
 
-            <h1 className="mt-4 text-4xl font-semibold tracking-tight md:text-5xl">
+            <h1 className="mt-6 font-serif text-5xl font-normal tracking-wide text-[#29251f] md:text-6xl lg:text-7xl">
               {product.name}
             </h1>
 
-            <p className="mt-5 text-2xl font-medium">
+            <div className="mt-8 h-px w-14 bg-[#c5ac63]" />
+
+            <p className="mt-8 text-2xl font-light tracking-wide text-[#67432f]">
               ₱{product.price.toLocaleString("en-PH")}
             </p>
 
-            <div className="my-8 h-px w-full bg-gray-200" />
+            {/* Fragrance Description */}
+            <div className="mt-10">
+              <h2 className="text-[10px] font-semibold uppercase tracking-[0.3em] text-[#77752f]">
+                The Fragrance
+              </h2>
 
-            <h2 className="text-sm font-semibold uppercase tracking-wider">
-              Product Description
-            </h2>
+              <p className="mt-5 max-w-lg text-sm leading-8 text-[#71695e]">
+                {product.description}
+              </p>
+            </div>
 
-            <p className="mt-3 max-w-lg leading-8 text-gray-600">
-              {product.description}
-            </p>
-
+            {/* Call to Action */}
             <Link
               href="/collections"
-              className="mt-10 inline-flex w-fit items-center justify-center rounded-md bg-black px-8 py-3.5 text-sm font-medium text-white transition hover:bg-gray-800"
+              className="mt-12 inline-flex w-full items-center justify-center border border-[#c5ac63] bg-[#102c20] px-8 py-5 text-[10px] font-medium uppercase tracking-[0.25em] text-[#f2eedf] transition duration-300 hover:bg-[#77752f] sm:w-fit"
             >
-              Explore More Products
+              Explore the Collection
+              <span className="ml-4">→</span>
             </Link>
+
+            <p className="mt-10 text-[10px] uppercase tracking-[0.25em] text-[#77752f]">
+              OBREN — A fragrance worth remembering.
+            </p>
           </div>
         </div>
       </section>

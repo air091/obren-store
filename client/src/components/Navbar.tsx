@@ -2,35 +2,50 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+const navigationLinks = [
+  { label: "Home", href: "/" },
+  { label: "Collections", href: "/collections" },
+  { label: "About", href: "/about" },
+];
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const pathname = usePathname();
 
   return (
-    <header className="border-b border-gray-200 bg-white">
+    <header className="sticky top-0 z-50 border-b border-[#ded7c5] bg-[#f2eedf]/95 backdrop-blur-md">
       <nav className="relative mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
         {/* Logo */}
         <Link
           href="/"
-          className="text-xl font-bold tracking-widest"
           onClick={() => setIsMenuOpen(false)}
+          className="font-serif text-2xl font-medium tracking-[0.25em] text-[#102c20] transition-colors duration-300 hover:text-[#77752f]"
         >
           OBREN
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden items-center gap-8 text-sm md:flex">
-          <Link href="/" className="transition hover:text-gray-500">
-            Home
-          </Link>
+        <div className="hidden items-center gap-12 md:flex">
+          {navigationLinks.map((link) => {
+            const isActive = pathname === link.href;
 
-          <Link href="/collections" className="transition hover:text-gray-500">
-            Collections
-          </Link>
-
-          <Link href="/about" className="transition hover:text-gray-500">
-            About
-          </Link>
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={isActive ? "page" : undefined}
+                className={`relative py-2 text-[10px] font-medium uppercase tracking-[0.25em] transition-colors duration-300 ${
+                  isActive
+                    ? "text-[#77752f] after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:bg-[#c5ac63]"
+                    : "text-[#71695e] hover:text-[#77752f]"
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
         </div>
 
         {/* Mobile Menu Button */}
@@ -41,27 +56,47 @@ export default function Navbar() {
             isMenuOpen ? "Close navigation menu" : "Open navigation menu"
           }
           aria-expanded={isMenuOpen}
-          className="flex flex-col gap-1.5 md:hidden cursor-pointer"
+          className="flex cursor-pointer flex-col gap-1.5 md:hidden"
         >
-          <span className="h-0.5 w-6 bg-black" />
-          <span className="h-0.5 w-6 bg-black" />
-          <span className="h-0.5 w-6 bg-black" />
+          <span
+            className={`h-px w-6 bg-[#102c20] transition-transform duration-300 ${
+              isMenuOpen ? "translate-y-[7px] rotate-45" : ""
+            }`}
+          />
+          <span
+            className={`h-px w-6 bg-[#102c20] transition-opacity duration-300 ${
+              isMenuOpen ? "opacity-0" : "opacity-100"
+            }`}
+          />
+          <span
+            className={`h-px w-6 bg-[#102c20] transition-transform duration-300 ${
+              isMenuOpen ? "-translate-y-[7px] -rotate-45" : ""
+            }`}
+          />
         </button>
 
         {/* Mobile Navigation */}
         {isMenuOpen && (
-          <div className="absolute left-0 top-full z-50 flex w-full flex-col gap-5 border-b border-gray-200 bg-white px-6 py-6 text-sm shadow-sm md:hidden">
-            <Link href="/" onClick={() => setIsMenuOpen(false)}>
-              Home
-            </Link>
+          <div className="absolute left-0 top-full flex w-full flex-col border-b border-[#ded7c5] bg-[#f2eedf] px-6 py-5 shadow-lg md:hidden">
+            {navigationLinks.map((link) => {
+              const isActive = pathname === link.href;
 
-            <Link href="/collections" onClick={() => setIsMenuOpen(false)}>
-              Collections
-            </Link>
-
-            <Link href="/about" onClick={() => setIsMenuOpen(false)}>
-              About
-            </Link>
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  aria-current={isActive ? "page" : undefined}
+                  onClick={() => setIsMenuOpen(false)}
+                  className={`border-b border-[#ded7c5] py-5 text-[10px] font-medium uppercase tracking-[0.25em] transition-colors duration-300 last:border-b-0 ${
+                    isActive
+                      ? "text-[#77752f]"
+                      : "text-[#71695e] hover:text-[#77752f]"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
           </div>
         )}
       </nav>

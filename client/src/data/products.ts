@@ -4,8 +4,8 @@ export const products: Product[] = [
   {
     id: 1,
     name: "Oryn",
-    price: 1299,
-    image: "/products/oryn.jpg",
+    price: 499,
+    image: "/products/oryn-nobg.png",
     slug: "oryn",
     featured: true,
     description:
@@ -14,8 +14,8 @@ export const products: Product[] = [
   {
     id: 2,
     name: "Sorin",
-    price: 1499,
-    image: "/products/sorin.jpg",
+    price: 399,
+    image: "/products/sorin-nobg.png",
     slug: "sorin",
     featured: true,
     description:
@@ -24,8 +24,8 @@ export const products: Product[] = [
   {
     id: 3,
     name: "Velour",
-    price: 1199,
-    image: "/products/velour.jpg",
+    price: 599,
+    image: "/products/velour-nobg.png",
     slug: "velour",
     featured: false,
     description:

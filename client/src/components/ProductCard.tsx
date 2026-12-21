@@ -1,4 +1,4 @@
-import { ProductCardProps } from "@/types/product";
+import type { ProductCardProps } from "@/types/product";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -9,28 +9,39 @@ export default function ProductCard({
   slug,
 }: ProductCardProps) {
   return (
-    <div className="group">
-      <div className="relative aspect-square overflow-hidden rounded-lg bg-gray-100">
+    <article className="group">
+      {/* Product Image */}
+      <Link
+        href={`/products/${slug}`}
+        className="relative block aspect-[4/5] overflow-hidden bg-transparent"
+        aria-label={`View ${name} details`}
+      >
         <Image
           src={image}
           alt={name}
           fill
-          className="object-cover transition duration-300 group-hover:scale-105"
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          className="object-contain p-6 drop-shadow-[0_18px_18px_rgba(41,37,31,0.12)] transition-transform duration-700 ease-out group-hover:scale-105"
         />
-      </div>
+      </Link>
 
-      <div className="mt-4">
-        <h3 className="font-semibold">{name}</h3>
+      {/* Product Information */}
+      <div className="mt-6 text-center">
+        <h3 className="font-serif text-2xl font-normal tracking-wide text-[#29251f]">
+          {name}
+        </h3>
 
-        <p className="mt-1 text-gray-600">₱{price.toLocaleString("en-PH")}</p>
+        <p className="mt-2 text-sm tracking-wider text-[#77752f]">
+          ₱{price.toLocaleString("en-PH")}
+        </p>
 
         <Link
           href={`/products/${slug}`}
-          className="mt-4 inline-block text-sm font-medium underline underline-offset-4 hover:text-gray-500"
+          className="mt-5 inline-block border-b border-[#c5ac63] pb-1 text-[10px] font-medium uppercase tracking-[0.2em] text-[#67432f] transition hover:text-[#77752f]"
         >
-          View Details
+          Discover Fragrance
         </Link>
       </div>
-    </div>
+    </article>
   );
 }
