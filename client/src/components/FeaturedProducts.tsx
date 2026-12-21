@@ -1,33 +1,12 @@
 import Link from "next/link";
 import ProductCard from "@/components/ProductCard";
-
-export const products = [
-  {
-    id: 1,
-    name: "Midnight Essence",
-    price: 1299,
-    image: "/products/midnight-essence.jpg",
-    slug: "midnight-essence",
-  },
-  {
-    id: 2,
-    name: "Ocean Breeze",
-    price: 1499,
-    image: "/products/ocean-breeze.jpg",
-    slug: "ocean-breeze",
-  },
-  {
-    id: 3,
-    name: "Velvet Bloom",
-    price: 1199,
-    image: "/products/velvet-bloom.jpg",
-    slug: "velvet-bloom",
-  },
-];
+import { products } from "@/data/products";
 
 export default function FeaturedProducts() {
+  const featuredProducts = products.filter((product) => product.featured);
+
   return (
-    <section className="mx-auto max-w-7xl py-16">
+    <section className="mx-auto max-w-7xl px-6 py-16">
       <div className="mb-10 flex items-end justify-between">
         <div>
           <p className="text-sm font-medium uppercase tracking-wider text-gray-500">
@@ -46,7 +25,7 @@ export default function FeaturedProducts() {
       </div>
 
       <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-        {products.map((product) => (
+        {featuredProducts.map((product) => (
           <ProductCard key={product.id} {...product} />
         ))}
       </div>

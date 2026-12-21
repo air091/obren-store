@@ -1,4 +1,4 @@
-import { products } from "@/components/FeaturedProducts";
+import { products } from "@/data/products";
 import Navbar from "@/components/Navbar";
 import ProductCard from "@/components/ProductCard";
 
