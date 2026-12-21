@@ -115,6 +115,73 @@ export class ProductsService {
     }
   }
 
+  async addImages(productId: string, images: Express.Multer.File[]) {
+    const product = await this.prismaService.products.findFirst({
+      where: {
+        id: productId,
+        deletedAt: null,
+      },
+      include: {
+        images: {
+          orderBy: {
+            sortOrder: 'desc',
+          },
+        },
+      },
+    });
+
+    if (!product) {
+      throw new NotFoundException('Product not found');
+    }
+
+    const currentImageCount = product.images.length;
+    const nextSortOrder =
+      currentImageCount > 0 ? product.images[0].sortOrder + 1 : 0;
+
+    const hasDefaultImage = product.images.some((image) => image.isDefault);
+
+    const uploadedImages: {
+      publicId: string;
+      secureUrl: string;
+      sortOrder: number;
+      isDefault: boolean;
+    }[] = [];
+
+    try {
+      for (const [index, image] of images.entries()) {
+        const uploadedImage = await this.cloudinaryService.uploadImage(
+          image.buffer,
+          'obren-store/products',
+        );
+
+        uploadedImages.push({
+          publicId: uploadedImage.publicId,
+          secureUrl: uploadedImage.url,
+          sortOrder: nextSortOrder + index,
+          isDefault: !hasDefaultImage && index === 0,
+        });
+      }
+
+      return await this.prismaService.productImages.createMany({
+        data: uploadedImages.map((image) => ({
+          productId,
+          publicId: image.publicId,
+          secureUrl: image.secureUrl,
+          sortOrder: image.sortOrder,
+          isDefault: image.isDefault,
+        })),
+      });
+    } catch (error) {
+      await Promise.allSettled(
+        uploadedImages.map((image) =>
+          this.cloudinaryService.deleteImage(image.publicId),
+        ),
+      );
+
+      throw error;
+    }
+  }
+
   async findAllAdmin() {
     return await this.prismaService.products.findMany({
       select: {
