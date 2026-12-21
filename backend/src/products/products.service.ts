@@ -54,12 +54,41 @@ export class ProductsService {
     });
   }
 
-  findAll() {
-    return `This action returns all products`;
+  async findAll() {
+    return await this.prismaService.products.findMany({
+      select: {
+        id: true,
+        name: true,
+        slug: true,
+        price: true,
+        description: true,
+        isPublished: true,
+        createdBy: { select: { id: true, name: true } },
+        updatedBy: { select: { id: true, name: true } },
+        createdAt: true,
+        updatedAt: true,
+        deletedAt: true,
+      },
+    });
   }
 
-  findOne(id: string) {
-    return `This action returns a #${id} product`;
+  async findOne(id: string) {
+    return await this.prismaService.products.findUnique({
+      where: { id },
+      select: {
+        id: true,
+        name: true,
+        slug: true,
+        price: true,
+        description: true,
+        isPublished: true,
+        createdBy: { select: { id: true, name: true } },
+        updatedBy: { select: { id: true, name: true } },
+        createdAt: true,
+        updatedAt: true,
+        deletedAt: true,
+      },
+    });
   }
 
   update(id: string, updateProductDto: UpdateProductDto) {
