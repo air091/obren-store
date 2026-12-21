@@ -16,13 +16,13 @@ export class AuthService {
     const user = await this.usersService.findByEmail(email);
 
     if (!user) {
-      throw new UnauthorizedException('Email or password is incorrect.');
+      throw new UnauthorizedException('Email or password is incorrect');
     }
 
     const isPasswordValid = await bcrypt.compare(password, user.hashedPassword);
 
     if (!isPasswordValid) {
-      throw new UnauthorizedException('Email or password is incorrect.');
+      throw new UnauthorizedException('Email or password is incorrect');
     }
 
     const payload = {

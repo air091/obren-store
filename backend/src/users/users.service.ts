@@ -25,7 +25,7 @@ export class UsersService {
     const existingUser = await this.prismaService.users.findUnique({
       where: { email },
     });
-    if (existingUser) throw new ConflictException('Email already registered.');
+    if (existingUser) throw new ConflictException('Email already registered');
     const hashedPasswordBcrypt = await bcrypt.hash(password, 12);
     const user = await this.prismaService.users.create({
       data: {
@@ -40,6 +40,7 @@ export class UsersService {
         name: true,
         email: true,
         role: true,
+        isActive: true,
         createdBy: { select: { id: true, name: true } },
         createdAt: true,
         updatedAt: true,
@@ -56,6 +57,7 @@ export class UsersService {
         name: true,
         email: true,
         role: true,
+        isActive: true,
         createdBy: { select: { id: true, name: true } },
         createdAt: true,
         updatedAt: true,
@@ -71,6 +73,7 @@ export class UsersService {
         name: true,
         email: true,
         role: true,
+        isActive: true,
         createdBy: { select: { id: true, name: true } },
         createdAt: true,
         updatedAt: true,
@@ -99,6 +102,7 @@ export class UsersService {
         name: true,
         email: true,
         role: true,
+        isActive: true,
         createdBy: { select: { id: true, name: true } },
         createdAt: true,
         updatedAt: true,
