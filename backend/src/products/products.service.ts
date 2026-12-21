@@ -1,8 +1,11 @@
-import { ConflictException, Injectable } from '@nestjs/common';
+import {
+  ConflictException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { CreateProductDto } from './dto/create-product.dto.js';
 import { UpdateProductDto } from './dto/update-product.dto.js';
 import { PrismaService } from '../prisma/prisma.service.js';
-import slugify from 'slugify';
 import { generateSlug } from '../utils/slug.js';
 
 @Injectable()
@@ -56,6 +59,7 @@ export class ProductsService {
 
   async findAll() {
     return await this.prismaService.products.findMany({
+      where: { isPublished: true, deletedAt: null },
       select: {
         id: true,
         name: true,
@@ -63,6 +67,22 @@ export class ProductsService {
         price: true,
         description: true,
         isPublished: true,
+        featured: true,
+        createdAt: true,
+      },
+    });
+  }
+
+  async findAllAdmin() {
+    return await this.prismaService.products.findMany({
+      select: {
+        id: true,
+        name: true,
+        slug: true,
+        price: true,
+        description: true,
+        isPublished: true,
+        featured: true,
         createdBy: { select: { id: true, name: true } },
         updatedBy: { select: { id: true, name: true } },
         createdAt: true,
@@ -72,7 +92,23 @@ export class ProductsService {
     });
   }
 
-  async findOne(id: string) {
+  async findOne(slug: string) {
+    return await this.prismaService.products.findUnique({
+      where: { slug, isPublished: true, deletedAt: null },
+      select: {
+        id: true,
+        name: true,
+        slug: true,
+        price: true,
+        description: true,
+        isPublished: true,
+        featured: true,
+        createdAt: true,
+      },
+    });
+  }
+
+  async findOneByIdAdmin(id: string) {
     return await this.prismaService.products.findUnique({
       where: { id },
       select: {
@@ -82,6 +118,7 @@ export class ProductsService {
         price: true,
         description: true,
         isPublished: true,
+        featured: true,
         createdBy: { select: { id: true, name: true } },
         updatedBy: { select: { id: true, name: true } },
         createdAt: true,
@@ -96,7 +133,11 @@ export class ProductsService {
     id: string,
     updateProductDto: UpdateProductDto,
   ) {
-    const product = await this.findOne(id);
+    const product = await this.findOneByIdAdmin(id);
+
+    if (!product) {
+      throw new NotFoundException('Product not found');
+    }
 
     const { name, price, description, isPublished, featured } =
       updateProductDto;
@@ -127,6 +168,7 @@ export class ProductsService {
         price: true,
         description: true,
         isPublished: true,
+        featured: true,
         createdBy: { select: { id: true, name: true } },
         updatedBy: { select: { id: true, name: true } },
         createdAt: true,
@@ -137,10 +179,18 @@ export class ProductsService {
   }
 
   async remove(updatedById: string, id: string) {
-    await this.findOne(id);
+    const product = await this.findOneByIdAdmin(id);
+
+    if (!product || product.deletedAt !== null) {
+      throw new NotFoundException('Product not found');
+    }
+
     await this.prismaService.products.update({
-      where: { id, deletedAt: null },
-      data: { updatedById, deletedAt: new Date() },
+      where: { id },
+      data: {
+        updatedById,
+        deletedAt: new Date(),
+      },
     });
   }
 }

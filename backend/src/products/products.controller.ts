@@ -33,14 +33,28 @@ export class ProductsController {
     return this.productsService.create(createdById.id, createProductDto);
   }
 
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('ADMIN')
+  @Get('admin')
+  findAllAdmin() {
+    return this.productsService.findAllAdmin();
+  }
+
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('ADMIN')
+  @Get('admin/:id')
+  findOneByIdAdmin(@Param('id') id: string) {
+    return this.productsService.findOneByIdAdmin(id);
+  }
+
   @Get()
   findAll() {
     return this.productsService.findAll();
   }
 
-  @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.productsService.findOne(id);
+  @Get(':slug')
+  findOne(@Param('slug') slug: string) {
+    return this.productsService.findOne(slug);
   }
 
   @UseGuards(JwtAuthGuard, RolesGuard)
