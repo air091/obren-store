@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import Navbar from "@/components/Navbar";
-import { products } from "@/data/products";
+import { getProductBySlug } from "@/lib/api";
 
 type ProductPageProps = {
   params: Promise<{
@@ -14,11 +14,14 @@ type ProductPageProps = {
 export default async function ProductPage({ params }: ProductPageProps) {
   const { slug } = await params;
 
-  const product = products.find((product) => product.slug === slug);
+  const product = await getProductBySlug(slug);
 
   if (!product) {
     notFound();
   }
+
+  const defaultImage =
+    product.images.find((image) => image.isDefault) ?? product.images[0];
 
   return (
     <main className="min-h-screen bg-[#f2eedf] text-[#29251f]">
@@ -36,14 +39,16 @@ export default async function ProductPage({ params }: ProductPageProps) {
         <div className="mt-12 grid items-center gap-12 md:mt-16 md:grid-cols-2 md:gap-20">
           {/* Product Image */}
           <div className="relative mx-auto aspect-[4/5] w-full max-w-lg overflow-hidden bg-transparent">
-            <Image
-              src={product.image}
-              alt={product.name}
-              fill
-              priority
-              sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-contain p-6 drop-shadow-[0_20px_20px_rgba(41,37,31,0.12)]"
-            />
+            {defaultImage && (
+              <Image
+                src={defaultImage.secureUrl}
+                alt={defaultImage.altText ?? product.name}
+                fill
+                priority
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-contain p-6 drop-shadow-[0_20px_20px_rgba(41,37,31,0.12)]"
+              />
+            )}
           </div>
 
           {/* Product Information */}
@@ -59,7 +64,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
             <div className="mt-8 h-px w-14 bg-[#c5ac63]" />
 
             <p className="mt-8 text-2xl font-light tracking-wide text-[#67432f]">
-              ₱{product.price.toLocaleString("en-PH")}
+              ₱{Number(product.price).toLocaleString("en-PH")}
             </p>
 
             {/* Fragrance Description */}
@@ -69,7 +74,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
               </h2>
 
               <p className="mt-5 max-w-lg text-sm leading-8 text-[#71695e]">
-                {product.description}
+                {product.description ?? "Discover this fragrance from Obren."}
               </p>
             </div>
 

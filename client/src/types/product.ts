@@ -1,6 +1,9 @@
 export type ProductImage = {
+  id?: string;
   secureUrl: string;
   altText: string | null;
+  sortOrder?: number;
+  isDefault?: boolean;
 };
 
 export type ProductCategory = {

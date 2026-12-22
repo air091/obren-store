@@ -53,3 +53,26 @@ export async function getProducts(
 
   return response.json();
 }
+
+export async function getProductBySlug(slug: string): Promise<Product | null> {
+  if (!API_BASE_URL) {
+    throw new Error("API_BASE_URL is not configured.");
+  }
+
+  const response = await fetch(
+    `${API_BASE_URL}/products/${encodeURIComponent(slug)}`,
+    {
+      cache: "no-store",
+    },
+  );
+
+  if (response.status === 404) {
+    return null;
+  }
+
+  if (!response.ok) {
+    throw new Error(`Failed to fetch product: ${response.status}`);
+  }
+
+  return response.json();
+}
