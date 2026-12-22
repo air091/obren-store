@@ -18,6 +18,8 @@ type GetProductsOptions = {
   limit?: number;
   page?: number;
   category?: string;
+  sortBy?: "name" | "price" | "createdAt";
+  sortOrder?: "asc" | "desc";
 };
 
 export async function getProducts(
@@ -43,6 +45,14 @@ export async function getProducts(
 
   if (options.category !== undefined) {
     query.set("category", options.category);
+  }
+
+  if (options.sortBy !== undefined) {
+    query.set("sortBy", options.sortBy);
+  }
+
+  if (options.sortOrder !== undefined) {
+    query.set("sortOrder", options.sortOrder);
   }
 
   const queryString = query.toString();

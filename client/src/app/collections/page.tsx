@@ -1,5 +1,6 @@
 import Navbar from "@/components/Navbar";
 import ProductCard from "@/components/ProductCard";
+import ProductSort from "@/components/ProductSort";
 import { getCategories, getProducts } from "@/lib/api";
 import Link from "next/link";
 
@@ -7,13 +8,15 @@ type CollectionPageProps = {
   searchParams: Promise<{
     category?: string;
     page?: string;
+    sortBy?: "name" | "price" | "createdAt";
+    sortOrder?: "asc" | "desc";
   }>;
 };
 
 export default async function CollectionPage({
   searchParams,
 }: CollectionPageProps) {
-  const { category, page } = await searchParams;
+  const { category, page, sortBy, sortOrder } = await searchParams;
 
   const parsedPage = Number(page);
 
@@ -26,6 +29,8 @@ export default async function CollectionPage({
       category,
       page: currentPage,
       limit: 9,
+      sortBy,
+      sortOrder,
     }),
   ]);
 
@@ -85,6 +90,8 @@ export default async function CollectionPage({
             <p className="text-xs tracking-wider text-[#71695e]">
               {meta.total} Fragrances
             </p>
+
+            <ProductSort />
           </div>
 
           {/* Category Filters */}
