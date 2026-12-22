@@ -24,7 +24,7 @@ export default function ProductImageGallery({
   return (
     <div className="mx-auto w-full max-w-lg">
       {/* Main Image */}
-      <div className="relative aspect-[4/5] overflow-hidden bg-transparent">
+      <div className="relative aspect-4/5 overflow-hidden bg-transparent">
         {selectedImage && (
           <Image
             key={selectedImage.secureUrl}

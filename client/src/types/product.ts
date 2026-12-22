@@ -30,3 +30,11 @@ export type ProductCardProps = Pick<
   Product,
   "name" | "price" | "slug" | "images"
 >;
+
+export type Category = {
+  id: string;
+  name: string;
+  slug: string;
+  description: string | null;
+  createdAt: string;
+};

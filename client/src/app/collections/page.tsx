@@ -1,10 +1,23 @@
-import { products } from "@/data/products";
 import Navbar from "@/components/Navbar";
 import ProductCard from "@/components/ProductCard";
-import { getProducts } from "@/lib/api";
+import { getCategories, getProducts } from "@/lib/api";
+import Link from "next/link";
 
-export default async function CollectionPage() {
-  const { data: products, meta } = await getProducts();
+type CollectionPageProps = {
+  searchParams: Promise<{
+    category?: string;
+  }>;
+};
+
+export default async function CollectionPage({
+  searchParams,
+}: CollectionPageProps) {
+  const { category } = await searchParams;
+
+  const [categories, { data: products, meta }] = await Promise.all([
+    getCategories(),
+    getProducts({ category }),
+  ]);
 
   return (
     <main className="min-h-screen bg-[#f2eedf] text-[#29251f]">
@@ -62,6 +75,40 @@ export default async function CollectionPage() {
             <p className="text-xs tracking-wider text-[#71695e]">
               {meta.total} Fragrances
             </p>
+          </div>
+
+          {/* Category Filters */}
+          <div className="mb-12 flex flex-wrap items-center justify-center gap-3">
+            <Link
+              href="/collections"
+              aria-current={!category ? "page" : undefined}
+              className={`border px-5 py-3 text-[10px] font-medium uppercase tracking-[0.15em] transition duration-300 ${
+                !category
+                  ? "border-[#102c20] bg-[#102c20] text-[#f2eedf]"
+                  : "border-[#c5ac63] text-[#67432f] hover:bg-[#102c20] hover:text-[#f2eedf]"
+              }`}
+            >
+              All Fragrances
+            </Link>
+
+            {categories.map((item) => {
+              const isActive = category === item.slug;
+
+              return (
+                <Link
+                  key={item.id}
+                  href={`/collections?category=${encodeURIComponent(item.slug)}`}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`border px-5 py-3 text-[10px] font-medium uppercase tracking-[0.15em] transition duration-300 ${
+                    isActive
+                      ? "border-[#102c20] bg-[#102c20] text-[#f2eedf]"
+                      : "border-[#c5ac63] text-[#67432f] hover:bg-[#102c20] hover:text-[#f2eedf]"
+                  }`}
+                >
+                  {item.name}
+                </Link>
+              );
+            })}
           </div>
 
           {/* Product Grid */}

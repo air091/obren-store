@@ -1,5 +1,5 @@
 import "server-only";
-import type { Product } from "@/types/product";
+import type { Category, Product } from "@/types/product";
 
 const API_BASE_URL = process.env.API_BASE_URL;
 
@@ -17,6 +17,7 @@ type GetProductsOptions = {
   featured?: boolean;
   limit?: number;
   page?: number;
+  category?: string;
 };
 
 export async function getProducts(
@@ -38,6 +39,10 @@ export async function getProducts(
 
   if (options.page !== undefined) {
     query.set("page", String(options.page));
+  }
+
+  if (options.category !== undefined) {
+    query.set("category", options.category);
   }
 
   const queryString = query.toString();
@@ -72,6 +77,22 @@ export async function getProductBySlug(slug: string): Promise<Product | null> {
 
   if (!response.ok) {
     throw new Error(`Failed to fetch product: ${response.status}`);
+  }
+
+  return response.json();
+}
+
+export async function getCategories(): Promise<Category[]> {
+  if (!API_BASE_URL) {
+    throw new Error("API_BASE_URL is not configured.");
+  }
+
+  const response = await fetch(`${API_BASE_URL}/categories`, {
+    cache: "no-store",
+  });
+
+  if (!response.ok) {
+    throw new Error(`Failed to fetch categories: ${response.status}`);
   }
 
   return response.json();
