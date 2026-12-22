@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -14,9 +14,14 @@ export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const pathname = usePathname();
 
+  // Close menu automatically when navigating
+  useEffect(() => {
+    setIsMenuOpen(false);
+  }, [pathname]);
+
   return (
     <header className="sticky top-0 z-50 border-b border-[#ded7c5] bg-[#f2eedf]/95 backdrop-blur-md">
-      <nav className="relative mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
+      <nav className="relative mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
         {/* Logo */}
         <Link
           href="/"
@@ -51,12 +56,14 @@ export default function Navbar() {
         {/* Mobile Menu Button */}
         <button
           type="button"
-          onClick={() => setIsMenuOpen(!isMenuOpen)}
+          onClick={() => {
+            setIsMenuOpen((prev) => !prev);
+          }}
           aria-label={
             isMenuOpen ? "Close navigation menu" : "Open navigation menu"
           }
           aria-expanded={isMenuOpen}
-          className="flex cursor-pointer flex-col gap-1.5 md:hidden"
+          className="relative z-20 flex h-11 w-11 shrink-0 cursor-pointer touch-manipulation flex-col items-center justify-center gap-1.5 md:hidden"
         >
           <span
             className={`h-px w-6 bg-[#102c20] transition-transform duration-300 ${
@@ -77,7 +84,7 @@ export default function Navbar() {
 
         {/* Mobile Navigation */}
         {isMenuOpen && (
-          <div className="absolute left-0 top-full flex w-full flex-col border-b border-[#ded7c5] bg-[#f2eedf] px-6 py-5 shadow-lg md:hidden">
+          <div className="absolute left-0 top-full z-10 flex w-full flex-col border-b border-[#ded7c5] bg-[#f2eedf] px-6 py-5 shadow-lg md:hidden">
             {navigationLinks.map((link) => {
               const isActive = pathname === link.href;
 
