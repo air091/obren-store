@@ -6,6 +6,7 @@ import Navbar from "@/components/Navbar";
 import { getProductBySlug } from "@/lib/api";
 import ProductImageGallery from "@/components/ProductImageGallery";
 import Breadcrumbs from "@/components/BreadCrumbs";
+import RelatedProducts from "@/components/RelatedProducts";
 
 type ProductPageProps = {
   params: Promise<{
@@ -29,7 +30,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
     <main className="min-h-screen bg-[#f2eedf] text-[#29251f]">
       <Navbar />
 
-      <section className="mx-auto max-w-7xl px-6 py-12 md:py-20">
+      <section className="mx-auto max-w-7xl px-6 py-12 md:py-12">
         <Breadcrumbs
           items={[
             { label: "Home", href: "/" },
@@ -63,6 +64,22 @@ export default async function ProductPage({ params }: ProductPageProps) {
               {product.name}
             </h1>
 
+            {/* Product Categories */}
+            {product.productCategories.length > 0 && (
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                {product.productCategories.map(({ category }) => (
+                  <Link
+                    key={category.id}
+                    href={`/collections?category=${encodeURIComponent(category.slug)}`}
+                    scroll={false}
+                    className="border border-[#c5ac63] px-3 py-2 text-[9px] font-medium uppercase tracking-[0.15em] text-[#77752f] transition duration-300 hover:bg-[#102c20] hover:text-[#f2eedf]"
+                  >
+                    {category.name}
+                  </Link>
+                ))}
+              </div>
+            )}
+
             <div className="mt-8 h-px w-14 bg-[#c5ac63]" />
 
             <p className="mt-8 text-2xl font-light tracking-wide text-[#67432f]">
@@ -94,6 +111,13 @@ export default async function ProductPage({ params }: ProductPageProps) {
             </p>
           </div>
         </div>
+
+        {product.productCategories.length > 0 && (
+          <RelatedProducts
+            productId={product.id}
+            categorySlug={product.productCategories[0].category.slug}
+          />
+        )}
       </section>
     </main>
   );
