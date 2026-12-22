@@ -194,13 +194,14 @@ export class ProductsService {
   }
 
   async findAllAdmin(paginationQueryDto: PaginationQueryDto) {
-    const { page, limit, search } = paginationQueryDto;
+    const { page, limit, search, featured, isPublished } = paginationQueryDto;
 
     const skip = (page - 1) * limit;
 
     const where = {
       deletedAt: null,
-      ...(search
+
+      ...(search?.trim()
         ? {
             name: {
               contains: search.trim(),
@@ -208,6 +209,10 @@ export class ProductsService {
             },
           }
         : {}),
+
+      ...(featured !== undefined ? { featured } : {}),
+
+      ...(isPublished !== undefined ? { isPublished } : {}),
     };
 
     const [products, total] = await this.prismaService.$transaction([
@@ -542,14 +547,15 @@ export class ProductsService {
   }
 
   async findAll(paginationQueryDto: PaginationQueryDto) {
-    const { page, limit, search } = paginationQueryDto;
+    const { page, limit, search, featured } = paginationQueryDto;
 
     const skip = (page - 1) * limit;
 
     const where = {
       deletedAt: null,
       isPublished: true,
-      ...(search
+
+      ...(search?.trim()
         ? {
             name: {
               contains: search.trim(),
@@ -557,6 +563,8 @@ export class ProductsService {
             },
           }
         : {}),
+
+      ...(featured !== undefined ? { featured } : {}),
     };
 
     const [products, total] = await this.prismaService.$transaction([
