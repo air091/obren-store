@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 
 import Navbar from "@/components/Navbar";
 import { getProductBySlug } from "@/lib/api";
+import ProductImageGallery from "@/components/ProductImageGallery";
 
 type ProductPageProps = {
   params: Promise<{
@@ -37,19 +38,11 @@ export default async function ProductPage({ params }: ProductPageProps) {
         </Link>
 
         <div className="mt-12 grid items-center gap-12 md:mt-16 md:grid-cols-2 md:gap-20">
-          {/* Product Image */}
-          <div className="relative mx-auto aspect-[4/5] w-full max-w-lg overflow-hidden bg-transparent">
-            {defaultImage && (
-              <Image
-                src={defaultImage.secureUrl}
-                alt={defaultImage.altText ?? product.name}
-                fill
-                priority
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-contain p-6 drop-shadow-[0_20px_20px_rgba(41,37,31,0.12)]"
-              />
-            )}
-          </div>
+          {/* Product Image Gallery */}
+          <ProductImageGallery
+            images={product.images}
+            productName={product.name}
+          />
 
           {/* Product Information */}
           <div className="flex flex-col py-4 md:py-10">
