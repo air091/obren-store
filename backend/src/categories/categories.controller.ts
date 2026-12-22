@@ -40,4 +40,15 @@ export class CategoriesController {
   findOne(@Param('slug') slug: string) {
     return this.categoriesService.findOne(slug);
   }
+
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('ADMIN')
+  @Patch(':id')
+  update(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('id') id: string,
+    @Body() updateCategoryDto: UpdateCategoryDto,
+  ) {
+    return this.categoriesService.update(id, user.id, updateCategoryDto);
+  }
 }

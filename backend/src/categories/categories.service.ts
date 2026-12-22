@@ -79,4 +79,39 @@ export class CategoriesService {
 
     return category;
   }
+
+  async update(
+    id: string,
+    updatedById: string,
+    updateCategoryDto: UpdateCategoryDto,
+  ) {
+    const category = await this.prismaService.categories.findFirst({
+      where: {
+        id,
+        deletedAt: null,
+      },
+    });
+
+    if (!category) {
+      throw new NotFoundException('Category not found');
+    }
+
+    const { name, description } = updateCategoryDto;
+
+    let slug = category.slug;
+
+    if (name && name !== category.name) {
+      slug = await this.generateUniqueSlug(name);
+    }
+
+    return this.prismaService.categories.update({
+      where: { id },
+      data: {
+        name,
+        description,
+        slug,
+        updatedById,
+      },
+    });
+  }
 }
