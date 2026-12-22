@@ -270,6 +270,24 @@ export class ProductsService {
           description: true,
           isPublished: true,
           featured: true,
+
+          productCategories: {
+            where: {
+              category: {
+                deletedAt: null,
+              },
+            },
+            select: {
+              category: {
+                select: {
+                  id: true,
+                  name: true,
+                  slug: true,
+                },
+              },
+            },
+          },
+
           images: {
             orderBy: { sortOrder: 'asc' },
             select: {
@@ -315,6 +333,24 @@ export class ProductsService {
         description: true,
         isPublished: true,
         featured: true,
+
+        productCategories: {
+          where: {
+            category: {
+              deletedAt: null,
+            },
+          },
+          select: {
+            category: {
+              select: {
+                id: true,
+                name: true,
+                slug: true,
+              },
+            },
+          },
+        },
+
         images: {
           orderBy: { sortOrder: 'asc' },
           select: {
@@ -651,6 +687,24 @@ export class ProductsService {
           price: true,
           description: true,
           featured: true,
+
+          productCategories: {
+            where: {
+              category: {
+                deletedAt: null,
+              },
+            },
+            select: {
+              category: {
+                select: {
+                  id: true,
+                  name: true,
+                  slug: true,
+                },
+              },
+            },
+          },
+
           images: {
             where: {
               isDefault: true,
@@ -693,6 +747,24 @@ export class ProductsService {
         price: true,
         description: true,
         featured: true,
+
+        productCategories: {
+          where: {
+            category: {
+              deletedAt: null,
+            },
+          },
+          select: {
+            category: {
+              select: {
+                id: true,
+                name: true,
+                slug: true,
+              },
+            },
+          },
+        },
+
         images: {
           orderBy: {
             sortOrder: 'asc',
