@@ -45,6 +45,12 @@ export class ProductsService {
     const { name, price, description, isPublished, featured, categoryIds } =
       createProductDto;
 
+    if (isPublished && images.length === 0) {
+      throw new BadRequestException(
+        'A product must have at least one image before publishing.',
+      );
+    }
+
     if (categoryIds && categoryIds.length > 0) {
       const categories = await this.prismaService.categories.findMany({
         where: {
@@ -232,8 +238,16 @@ export class ProductsService {
   }
 
   async findAllAdmin(paginationQueryDto: PaginationQueryDto) {
-    const { page, limit, search, featured, isPublished, sortBy, sortOrder } =
-      paginationQueryDto;
+    const {
+      page,
+      limit,
+      search,
+      featured,
+      isPublished,
+      sortBy,
+      sortOrder,
+      category,
+    } = paginationQueryDto;
 
     const skip = (page - 1) * limit;
     const orderBy = {
@@ -254,6 +268,19 @@ export class ProductsService {
       ...(featured !== undefined ? { featured } : {}),
 
       ...(isPublished !== undefined ? { isPublished } : {}),
+
+      ...(category
+        ? {
+            productCategories: {
+              some: {
+                category: {
+                  slug: category,
+                  deletedAt: null,
+                },
+              },
+            },
+          }
+        : {}),
     };
 
     const [products, total] = await this.prismaService.$transaction([
@@ -387,6 +414,12 @@ export class ProductsService {
 
     const { name, price, description, isPublished, featured, categoryIds } =
       updateProductDto;
+
+    if (isPublished === true && !product.images.length) {
+      throw new BadRequestException(
+        'A product must have at least one image before publishing.',
+      );
+    }
 
     if (categoryIds !== undefined && categoryIds.length > 0) {
       const categories = await this.prismaService.categories.findMany({
@@ -651,7 +684,7 @@ export class ProductsService {
   }
 
   async findAll(paginationQueryDto: PaginationQueryDto) {
-    const { page, limit, search, featured, sortBy, sortOrder } =
+    const { page, limit, search, featured, sortBy, sortOrder, category } =
       paginationQueryDto;
 
     const skip = (page - 1) * limit;
@@ -672,6 +705,19 @@ export class ProductsService {
         : {}),
 
       ...(featured !== undefined ? { featured } : {}),
+
+      ...(category
+        ? {
+            productCategories: {
+              some: {
+                category: {
+                  slug: category,
+                  deletedAt: null,
+                },
+              },
+            },
+          }
+        : {}),
     };
 
     const [products, total] = await this.prismaService.$transaction([

@@ -46,4 +46,9 @@ export class PaginationQueryDto {
   @IsOptional()
   @IsIn(['asc', 'desc'])
   sortOrder: 'asc' | 'desc' = 'desc';
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(100)
+  category?: string;
 }
