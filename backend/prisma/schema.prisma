@@ -31,6 +31,8 @@ model Users {
 
   createdProducts   Products[] @relation("createdProducts")
   updatedProducts   Products[] @relation("updatedProducts")
+  createdCategories Categories[] @relation("createdCategories")
+  updatedCategories Categories[] @relation("updatedCategories")
 }
 
 model Products {
@@ -49,6 +51,8 @@ model Products {
   updatedAt         DateTime @updatedAt
   deletedAt         DateTime?
 
+  productCategories ProductCategories[]
+
   images            ProductImages[]
 }
 
@@ -64,4 +68,34 @@ model ProductImages {
   createdAt   DateTime @default(now())
 
   @@index([productId])
+}
+
+model Categories {
+  id            String @id @default(uuid())
+  name          String
+  slug          String @unique
+  description   String?
+  createdById   String
+  createdBy     Users @relation("createdCategories", fields: [createdById], references: [id], onDelete: Restrict)
+  updatedById   String?
+  updatedBy     Users? @relation("updatedCategories", fields: [updatedById], references: [id], onDelete: SetNull)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  deletedAt     DateTime?
+
+  productCategories   ProductCategories[]
+
+  @@index([createdById])
+  @@index([updatedById])
+}
+
+model ProductCategories {
+  productId   String
+  product     Products @relation(fields: [productId], references: [id], onDelete: Cascade)
+  categoryId  String
+  category    Categories @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  createdAt   DateTime @default(now())
+  
+  @@id([productId, categoryId])
+  @@index([categoryId])
 }
