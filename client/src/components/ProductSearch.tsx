@@ -48,22 +48,96 @@ export default function ProductSearch() {
   }
 
   return (
-    <div className="flex items-center">
-      {isExpanded ? (
-        <form onSubmit={handleSearch} className="flex items-center gap-2">
-          <input
-            type="search"
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-            placeholder="Search fragrances..."
-            autoFocus
-            className="w-40 border-b border-[#c5ac63] bg-transparent px-2 py-2 text-xs text-[#29251f] outline-none placeholder:text-[#71695e] sm:w-52"
-          />
+    <div className="w-full flex items-center">
+      {/* Mobile Search - Always Visible */}
+      <form
+        onSubmit={handleSearch}
+        className="w-full flex items-center gap-2 sm:hidden"
+      >
+        <input
+          type="search"
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
+          placeholder="Search fragrances..."
+          className="w-full border-b border-[#c5ac63] bg-transparent px-2 py-2 text-xs text-[#29251f] outline-none placeholder:text-[#71695e]"
+        />
 
+        <button
+          type="submit"
+          aria-label="Submit search"
+          className="text-[#67432f] transition-colors hover:text-[#77752f]"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.35-4.35" />
+          </svg>
+        </button>
+      </form>
+
+      {/* Desktop Search - Expandable */}
+      <div className="hidden w-full items-center justify-end sm:flex">
+        {isExpanded ? (
+          <form
+            onSubmit={handleSearch}
+            className="w-full flex items-center justify-end gap-2"
+          >
+            <input
+              type="search"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder="Search fragrances..."
+              autoFocus
+              className="w-52 border-b border-[#c5ac63] bg-transparent px-2 py-2 text-xs text-[#29251f] outline-none placeholder:text-[#71695e]"
+            />
+
+            <button
+              type="submit"
+              aria-label="Submit search"
+              className="text-[#67432f] cursor-pointer"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.35-4.35" />
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleClose}
+              aria-label="Close search"
+              className="text-[#67432f] cursor-pointer"
+            >
+              ✕
+            </button>
+          </form>
+        ) : (
           <button
-            type="submit"
-            aria-label="Submit search"
-            className="text-[#67432f] transition-colors hover:text-[#77752f]"
+            type="button"
+            onClick={() => setIsExpanded(true)}
+            aria-label="Open product search"
+            className="text-[#67432f] transition-colors hover:text-[#77752f] cursor-pointer"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -81,54 +155,8 @@ export default function ProductSearch() {
               <path d="m21 21-4.35-4.35" />
             </svg>
           </button>
-
-          <button
-            type="button"
-            onClick={handleClose}
-            aria-label="Close search"
-            className="text-[#67432f] transition-colors hover:text-[#77752f]"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="m18 6-12 12" />
-              <path d="m6 6 12 12" />
-            </svg>
-          </button>
-        </form>
-      ) : (
-        <button
-          type="button"
-          onClick={() => setIsExpanded(true)}
-          aria-label="Open product search"
-          className="text-[#67432f] transition-colors hover:text-[#77752f]"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <circle cx="11" cy="11" r="8" />
-            <path d="m21 21-4.35-4.35" />
-          </svg>
-        </button>
-      )}
+        )}
+      </div>
     </div>
   );
 }

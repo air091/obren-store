@@ -85,18 +85,27 @@ export default async function CollectionPage({
         {/* Product Collection */}
         <div className="border-t border-[#ded7c5] pt-10">
           {/* Collection Header */}
-          <div className="mb-12 flex items-center justify-between">
-            <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-[#77752f]">
-              Our Fragrances
-            </p>
+          <div className="mb-12 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+            {/* Collection Label and Count */}
+            <div className="flex items-center justify-between sm:justify-start sm:gap-8">
+              <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-[#77752f]">
+                Our Fragrances
+              </p>
 
-            <p className="text-xs tracking-wider text-[#71695e]">
-              {meta.total} Fragrances
-            </p>
+              <p className="text-xs tracking-wider text-[#71695e]">
+                {meta.total} Fragrances
+              </p>
+            </div>
 
-            <div className="flex items-center gap-5">
-              <ProductSearch />
-              <ProductSort />
+            {/* Search and Sort */}
+            <div className="w-full flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-end sm:gap-5">
+              <div className="w-full flex justify-end">
+                <ProductSearch />
+              </div>
+
+              <div className="flex justify-end">
+                <ProductSort />
+              </div>
             </div>
           </div>
 
