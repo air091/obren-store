@@ -373,6 +373,70 @@ export class ProductsService {
     });
   }
 
+  async removeImage(productId: string, imageId: string) {
+    const product = await this.prismaService.products.findFirst({
+      where: {
+        id: productId,
+        deletedAt: null,
+      },
+      include: {
+        images: {
+          orderBy: {
+            sortOrder: 'asc',
+          },
+        },
+      },
+    });
+
+    if (!product) {
+      throw new NotFoundException('Product not found');
+    }
+
+    const image = product.images.find((item) => item.id === imageId);
+
+    if (!image) {
+      throw new NotFoundException('Product image not found');
+    }
+
+    if (product.isPublished && product.images.length === 1) {
+      throw new BadRequestException(
+        'Cannot delete the last image of a published product.',
+      );
+    }
+
+    // Delete image from Cloudinary
+    await this.cloudinaryService.deleteImage(image.publicId);
+
+    // Delete image from PostgreSQL
+    await this.prismaService.productImages.delete({
+      where: {
+        id: imageId,
+      },
+    });
+
+    // If the deleted image was the default, assign another image as default
+    if (image.isDefault && product.images.length > 1) {
+      const nextDefaultImage = product.images.find(
+        (item) => item.id !== imageId,
+      );
+
+      if (nextDefaultImage) {
+        await this.prismaService.productImages.update({
+          where: {
+            id: nextDefaultImage.id,
+          },
+          data: {
+            isDefault: true,
+          },
+        });
+      }
+    }
+
+    return {
+      message: 'Product image deleted successfully',
+    };
+  }
+
   async findAll() {
     return this.prismaService.products.findMany({
       where: {

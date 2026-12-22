@@ -131,6 +131,13 @@ export class ProductsController {
     return this.productsService.remove(user.id, id);
   }
 
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('ADMIN')
+  @Delete(':id/images/:imageId')
+  removeImage(@Param('id') id: string, @Param('imageId') imageId: string) {
+    return this.productsService.removeImage(id, imageId);
+  }
+
   @Get()
   findAll() {
     return this.productsService.findAll();
