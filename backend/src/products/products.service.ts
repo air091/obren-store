@@ -194,15 +194,25 @@ export class ProductsService {
   }
 
   async findAllAdmin(paginationQueryDto: PaginationQueryDto) {
-    const { page, limit } = paginationQueryDto;
+    const { page, limit, search } = paginationQueryDto;
 
     const skip = (page - 1) * limit;
 
+    const where = {
+      deletedAt: null,
+      ...(search
+        ? {
+            name: {
+              contains: search.trim(),
+              mode: 'insensitive' as const,
+            },
+          }
+        : {}),
+    };
+
     const [products, total] = await this.prismaService.$transaction([
       this.prismaService.products.findMany({
-        where: {
-          deletedAt: null,
-        },
+        where,
         skip,
         take: limit,
         orderBy: {
@@ -236,11 +246,7 @@ export class ProductsService {
         },
       }),
 
-      this.prismaService.products.count({
-        where: {
-          deletedAt: null,
-        },
-      }),
+      this.prismaService.products.count({ where }),
     ]);
 
     return {
@@ -536,16 +542,26 @@ export class ProductsService {
   }
 
   async findAll(paginationQueryDto: PaginationQueryDto) {
-    const { page, limit } = paginationQueryDto;
+    const { page, limit, search } = paginationQueryDto;
 
     const skip = (page - 1) * limit;
 
+    const where = {
+      deletedAt: null,
+      isPublished: true,
+      ...(search
+        ? {
+            name: {
+              contains: search.trim(),
+              mode: 'insensitive' as const,
+            },
+          }
+        : {}),
+    };
+
     const [products, total] = await this.prismaService.$transaction([
       this.prismaService.products.findMany({
-        where: {
-          deletedAt: null,
-          isPublished: true,
-        },
+        where,
         skip,
         take: limit,
         orderBy: {
@@ -572,12 +588,7 @@ export class ProductsService {
         },
       }),
 
-      this.prismaService.products.count({
-        where: {
-          deletedAt: null,
-          isPublished: true,
-        },
-      }),
+      this.prismaService.products.count({ where }),
     ]);
 
     return {
