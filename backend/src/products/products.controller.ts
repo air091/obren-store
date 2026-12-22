@@ -14,6 +14,7 @@ import {
   ParseFilePipe,
   MaxFileSizeValidator,
   FileTypeValidator,
+  Query,
 } from '@nestjs/common';
 import { ProductsService } from './products.service.js';
 import { CreateProductDto } from './dto/create-product.dto.js';
@@ -25,6 +26,7 @@ import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
 import { type AuthenticatedUser } from '../auth/auth.controller.js';
 import { FilesInterceptor } from '@nestjs/platform-express';
 import { ReorderProductImagesDto } from './dto/reorder-product-images.dto.js';
+import { PaginationQueryDto } from './dto/pagination-query.dto.js';
 
 @Controller('api/products')
 export class ProductsController {
@@ -95,8 +97,8 @@ export class ProductsController {
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('ADMIN')
   @Get('admin')
-  findAllAdmin() {
-    return this.productsService.findAllAdmin();
+  findAllAdmin(@Query() paginationQueryDto: PaginationQueryDto) {
+    return this.productsService.findAllAdmin(paginationQueryDto);
   }
 
   @UseGuards(JwtAuthGuard, RolesGuard)
@@ -152,10 +154,9 @@ export class ProductsController {
   // PUBLIC
 
   @Get()
-  findAll() {
-    return this.productsService.findAll();
+  findAll(@Query() paginationQueryDto: PaginationQueryDto) {
+    return this.productsService.findAll(paginationQueryDto);
   }
-
   @Get(':slug')
   findOne(@Param('slug') slug: string) {
     return this.productsService.findOne(slug);

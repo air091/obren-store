@@ -10,6 +10,7 @@ import { PrismaService } from '../prisma/prisma.service.js';
 import { generateSlug } from '../utils/slug.js';
 import { CloudinaryService } from '../cloudinary/cloudinary.service.js';
 import { ReorderProductImagesDto } from './dto/reorder-product-images.dto.js';
+import { PaginationQueryDto } from './dto/pagination-query.dto.js';
 
 @Injectable()
 export class ProductsService {
@@ -192,35 +193,65 @@ export class ProductsService {
     }
   }
 
-  async findAllAdmin() {
-    return await this.prismaService.products.findMany({
-      select: {
-        id: true,
-        name: true,
-        slug: true,
-        price: true,
-        description: true,
-        isPublished: true,
-        featured: true,
-        images: {
-          orderBy: { sortOrder: 'asc' },
-          select: {
-            id: true,
-            publicId: true,
-            secureUrl: true,
-            sortOrder: true,
-            isDefault: true,
-            altText: true,
-            createdAt: true,
-          },
+  async findAllAdmin(paginationQueryDto: PaginationQueryDto) {
+    const { page, limit } = paginationQueryDto;
+
+    const skip = (page - 1) * limit;
+
+    const [products, total] = await this.prismaService.$transaction([
+      this.prismaService.products.findMany({
+        where: {
+          deletedAt: null,
         },
-        createdBy: { select: { id: true, name: true } },
-        updatedBy: { select: { id: true, name: true } },
-        createdAt: true,
-        updatedAt: true,
-        deletedAt: true,
+        skip,
+        take: limit,
+        orderBy: {
+          createdAt: 'desc',
+        },
+        select: {
+          id: true,
+          name: true,
+          slug: true,
+          price: true,
+          description: true,
+          isPublished: true,
+          featured: true,
+          images: {
+            orderBy: { sortOrder: 'asc' },
+            select: {
+              id: true,
+              publicId: true,
+              secureUrl: true,
+              sortOrder: true,
+              isDefault: true,
+              altText: true,
+              createdAt: true,
+            },
+          },
+          createdBy: { select: { id: true, name: true } },
+          updatedBy: { select: { id: true, name: true } },
+          createdAt: true,
+          updatedAt: true,
+          deletedAt: true,
+        },
+      }),
+
+      this.prismaService.products.count({
+        where: {
+          deletedAt: null,
+        },
+      }),
+    ]);
+
+    return {
+      data: products,
+      meta: {
+        page,
+        limit,
+        total,
+        totalPages: Math.ceil(total / limit),
       },
-    });
+    };
   }
 
   async findOneByIdAdmin(id: string) {
@@ -504,32 +535,60 @@ export class ProductsService {
     });
   }
 
-  async findAll() {
-    return this.prismaService.products.findMany({
-      where: {
-        deletedAt: null,
-        isPublished: true,
-      },
-      select: {
-        id: true,
-        name: true,
-        slug: true,
-        price: true,
-        description: true,
-        featured: true,
-        images: {
-          where: {
-            isDefault: true,
-          },
-          select: {
-            secureUrl: true,
-            altText: true,
-          },
-          take: 1,
+  async findAll(paginationQueryDto: PaginationQueryDto) {
+    const { page, limit } = paginationQueryDto;
+
+    const skip = (page - 1) * limit;
+
+    const [products, total] = await this.prismaService.$transaction([
+      this.prismaService.products.findMany({
+        where: {
+          deletedAt: null,
+          isPublished: true,
         },
-        createdAt: true,
+        skip,
+        take: limit,
+        orderBy: {
+          createdAt: 'desc',
+        },
+        select: {
+          id: true,
+          name: true,
+          slug: true,
+          price: true,
+          description: true,
+          featured: true,
+          images: {
+            where: {
+              isDefault: true,
+            },
+            select: {
+              secureUrl: true,
+              altText: true,
+            },
+            take: 1,
+          },
+          createdAt: true,
+        },
+      }),
+
+      this.prismaService.products.count({
+        where: {
+          deletedAt: null,
+          isPublished: true,
+        },
+      }),
+    ]);
+
+    return {
+      data: products,
+      meta: {
+        page,
+        limit,
+        total,
+        totalPages: Math.ceil(total / limit),
       },
-    });
+    };
   }
 
   async findOne(slug: string) {
