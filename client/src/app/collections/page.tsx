@@ -1,8 +1,11 @@
 import { products } from "@/data/products";
 import Navbar from "@/components/Navbar";
 import ProductCard from "@/components/ProductCard";
+import { getProducts } from "@/lib/api";
 
-export default function CollectionPage() {
+export default async function CollectionPage() {
+  const { data: products, meta } = await getProducts();
+
   return (
     <main className="min-h-screen bg-[#f2eedf] text-[#29251f]">
       <Navbar />
@@ -57,7 +60,7 @@ export default function CollectionPage() {
             </p>
 
             <p className="text-xs tracking-wider text-[#71695e]">
-              {products.length} Fragrances
+              {meta.total} Fragrances
             </p>
           </div>
 

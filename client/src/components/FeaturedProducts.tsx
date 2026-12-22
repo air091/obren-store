@@ -1,9 +1,12 @@
 import Link from "next/link";
 import ProductCard from "@/components/ProductCard";
-import { products } from "@/data/products";
+import { getProducts } from "@/lib/api";
 
-export default function FeaturedProducts() {
-  const featuredProducts = products.filter((product) => product.featured);
+export default async function FeaturedProducts() {
+  const { data: featuredProducts } = await getProducts({
+    featured: true,
+    limit: 3,
+  });
 
   return (
     <section className="bg-[#f2eedf]">
