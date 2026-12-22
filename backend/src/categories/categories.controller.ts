@@ -51,4 +51,11 @@ export class CategoriesController {
   ) {
     return this.categoriesService.update(id, user.id, updateCategoryDto);
   }
+
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('ADMIN')
+  @Delete(':id')
+  remove(@Param('id') id: string) {
+    return this.categoriesService.remove(id);
+  }
 }

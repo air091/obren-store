@@ -114,4 +114,24 @@ export class CategoriesService {
       },
     });
   }
+
+  async remove(id: string) {
+    const category = await this.prismaService.categories.findFirst({
+      where: {
+        id,
+        deletedAt: null,
+      },
+    });
+
+    if (!category) {
+      throw new NotFoundException('Category not found');
+    }
+
+    return this.prismaService.categories.update({
+      where: { id },
+      data: {
+        deletedAt: new Date(),
+      },
+    });
+  }
 }
