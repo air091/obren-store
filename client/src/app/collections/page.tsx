@@ -6,17 +6,27 @@ import Link from "next/link";
 type CollectionPageProps = {
   searchParams: Promise<{
     category?: string;
+    page?: string;
   }>;
 };
 
 export default async function CollectionPage({
   searchParams,
 }: CollectionPageProps) {
-  const { category } = await searchParams;
+  const { category, page } = await searchParams;
+
+  const parsedPage = Number(page);
+
+  const currentPage =
+    Number.isInteger(parsedPage) && parsedPage > 0 ? parsedPage : 1;
 
   const [categories, { data: products, meta }] = await Promise.all([
     getCategories(),
-    getProducts({ category }),
+    getProducts({
+      category,
+      page: currentPage,
+      limit: 9,
+    }),
   ]);
 
   return (
@@ -135,6 +145,50 @@ export default async function CollectionPage({
               >
                 View All Fragrances
               </Link>
+            </div>
+          )}
+
+          {/* Pagination */}
+          {meta.totalPages > 1 && (
+            <div className="mt-20 flex items-center justify-center gap-8 border-t border-[#ded7c5] pt-8">
+              {/* Previous */}
+              {currentPage > 1 ? (
+                <Link
+                  href={`/collections?${new URLSearchParams({
+                    ...(category ? { category } : {}),
+                    page: String(currentPage - 1),
+                  }).toString()}`}
+                  className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#67432f] transition-colors hover:text-[#77752f]"
+                >
+                  ← Previous
+                </Link>
+              ) : (
+                <span className="cursor-not-allowed text-[10px] uppercase tracking-[0.2em] text-[#b9ac7d]">
+                  ← Previous
+                </span>
+              )}
+
+              {/* Page Indicator */}
+              <p className="text-xs tracking-wider text-[#71695e]">
+                Page {meta.page} of {meta.totalPages}
+              </p>
+
+              {/* Next */}
+              {currentPage < meta.totalPages ? (
+                <Link
+                  href={`/collections?${new URLSearchParams({
+                    ...(category ? { category } : {}),
+                    page: String(currentPage + 1),
+                  }).toString()}`}
+                  className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#67432f] transition-colors hover:text-[#77752f]"
+                >
+                  Next →
+                </Link>
+              ) : (
+                <span className="cursor-not-allowed text-[10px] uppercase tracking-[0.2em] text-[#b9ac7d]">
+                  Next →
+                </span>
+              )}
             </div>
           )}
         </div>
