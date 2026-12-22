@@ -1,19 +1,40 @@
 "use client";
 
+import { loginAdmin } from "@/lib/auth";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 export default function AdminLoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const router = useRouter();
+
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState("");
 
   const [cursorPosition, setCursorPosition] = useState({
     x: -500,
     y: -500,
   });
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    console.log({ email, password });
+
+    setIsLoading(true);
+    setError("");
+
+    try {
+      await loginAdmin(email, password);
+      router.push("/admin/dashboard");
+    } catch (error) {
+      setError(
+        error instanceof Error
+          ? error.message
+          : "Something went wrong. Please try again.",
+      );
+    } finally {
+      setIsLoading(false);
+    }
   }
 
   return (
@@ -233,11 +254,18 @@ export default function AdminLoginPage() {
               />
             </div>
 
+            {error && (
+              <p className="text-sm text-red-700" role="alert">
+                {error}
+              </p>
+            )}
+
             <button
               type="submit"
-              className="mt-4 w-full rounded-lg bg-[#102c20] px-6 py-4 text-[10px] font-medium uppercase tracking-[0.25em] text-[#f2eedf] transition duration-300 hover:bg-[#77752f] active:scale-[0.98] cursor-pointer"
+              disabled={isLoading}
+              className="mt-4 w-full rounded-lg bg-[#102c20] px-6 py-4 text-[10px] font-medium uppercase tracking-[0.25em] text-[#f2eedf] transition duration-300 hover:bg-[#77752f] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
             >
-              Sign In
+              {isLoading ? "Signing In..." : "Sign In"}
             </button>
           </form>
         </div>
