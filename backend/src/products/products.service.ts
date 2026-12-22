@@ -42,8 +42,26 @@ export class ProductsService {
     createProductDto: CreateProductDto,
     images: Express.Multer.File[] = [],
   ) {
-    const { name, price, description, isPublished, featured } =
+    const { name, price, description, isPublished, featured, categoryIds } =
       createProductDto;
+
+    if (categoryIds && categoryIds.length > 0) {
+      const categories = await this.prismaService.categories.findMany({
+        where: {
+          id: { in: categoryIds },
+          deletedAt: null,
+        },
+        select: {
+          id: true,
+        },
+      });
+
+      if (categories.length !== categoryIds.length) {
+        throw new BadRequestException(
+          'One or more categories are invalid or deleted.',
+        );
+      }
+    }
 
     // A published product must have at least one image.
     if (isPublished && images.length === 0) {
@@ -88,6 +106,14 @@ export class ProductsService {
           featured: featured ?? false,
           createdById,
 
+          productCategories: {
+            create: (categoryIds ?? []).map((categoryId) => ({
+              category: {
+                connect: { id: categoryId },
+              },
+            })),
+          },
+
           images: {
             create: uploadedImages.map((image) => ({
               publicId: image.publicId,
@@ -98,6 +124,18 @@ export class ProductsService {
           },
         },
         include: {
+          productCategories: {
+            include: {
+              category: {
+                select: {
+                  id: true,
+                  name: true,
+                  slug: true,
+                },
+              },
+            },
+          },
+
           images: {
             orderBy: {
               sortOrder: 'asc',

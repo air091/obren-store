@@ -5,8 +5,11 @@ import {
   IsNumber,
   Min,
   IsBoolean,
+  IsArray,
+  IsUUID,
+  ArrayUnique,
 } from 'class-validator';
-import { Type } from 'class-transformer';
+import { Transform, Type } from 'class-transformer';
 
 export class CreateProductDto {
   @IsString()
@@ -29,4 +32,13 @@ export class CreateProductDto {
   @IsOptional()
   @IsBoolean()
   featured?: boolean;
+
+  @IsOptional()
+  @Transform(({ value }) =>
+    Array.isArray(value) ? value : value ? [value] : value,
+  )
+  @IsArray()
+  @ArrayUnique()
+  @IsUUID('all', { each: true })
+  categoryIds?: string[];
 }
