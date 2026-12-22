@@ -17,7 +17,7 @@ export default async function CollectionPage() {
           <svg
             viewBox="0 0 300 400"
             fill="none"
-            className="pointer-events-none absolute -right-16 -top-12 -z-10 h-64 w-48 rotate-[25deg] text-[#77752f] opacity-[0.10] md:right-10 md:top-0 md:h-80 md:w-60"
+            className="pointer-events-none absolute -right-16 -top-12 -z-10 h-64 w-48 rotate-25 text-[#77752f] opacity-[0.10] md:right-10 md:top-0 md:h-80 md:w-60"
             aria-hidden="true"
           >
             <path

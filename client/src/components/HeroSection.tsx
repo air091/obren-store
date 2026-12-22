@@ -44,7 +44,7 @@ export default function HeroSection() {
         <svg
           viewBox="0 0 300 400"
           fill="none"
-          className="absolute -left-16 top-0 h-[380px] w-[280px] -rotate-12 text-[#a5a06a] opacity-[0.10] md:left-0 md:top-10"
+          className="absolute -left-16 top-0 h-95 w-70 -rotate-12 text-[#a5a06a] opacity-[0.10] md:left-0 md:top-10"
           aria-hidden="true"
         >
           <path
@@ -67,7 +67,7 @@ export default function HeroSection() {
         <svg
           viewBox="0 0 300 400"
           fill="none"
-          className="absolute -bottom-20 -right-20 h-[420px] w-[300px] rotate-[25deg] text-[#a5a06a] opacity-[0.08] md:-right-10 md:bottom-0"
+          className="absolute -bottom-20 -right-20 h-105 w-75 rotate-25 text-[#a5a06a] opacity-[0.08] md:-right-10 md:bottom-0"
           aria-hidden="true"
         >
           <path
@@ -87,7 +87,7 @@ export default function HeroSection() {
         </svg>
       </div>
 
-      <div className="relative z-10 mx-auto grid min-h-[600px] max-w-7xl items-center gap-12 px-6 py-16 md:grid-cols-2 md:gap-8 md:py-20">
+      <div className="relative z-10 mx-auto grid min-h-150 max-w-7xl items-center gap-12 px-6 py-16 md:grid-cols-2 md:gap-8 md:py-20">
         {/* Hero Content */}
         <div className="relative z-10 text-center md:text-left">
           <p className="text-xs font-medium uppercase tracking-[0.35em] text-[#c5ac63]">
@@ -123,13 +123,13 @@ export default function HeroSection() {
         {/* Product Showcase */}
         <div className="relative mx-auto flex w-full max-w-md items-center justify-center">
           {/* Soft Background Glow */}
-          <div className="absolute h-[300px] w-[300px] rounded-full bg-[#77752f]/20 blur-3xl md:h-[380px] md:w-[380px]" />
+          <div className="absolute h-75 w-75 rounded-full bg-[#77752f]/20 blur-3xl md:h-95 md:w-95" />
 
           {/* Decorative Gold Ring */}
-          <div className="absolute h-[300px] w-[300px] rounded-full border border-[#c5ac63]/30 md:h-[380px] md:w-[380px]" />
+          <div className="absolute h-75 w-75 rounded-full border border-[#c5ac63]/30 md:h-95 md:w-95" />
 
           {/* Product Image */}
-          <div className="relative z-10 aspect-square w-full max-w-[560px]">
+          <div className="relative z-10 aspect-square w-full max-w-140">
             <Image
               src="/products/oryn-nobg.png"
               alt="Oryn fragrance by Obren"

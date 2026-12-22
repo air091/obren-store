@@ -15,7 +15,7 @@ export default function ProductCard({
       {/* Product Image */}
       <Link
         href={`/products/${slug}`}
-        className="relative block aspect-[4/5] overflow-hidden bg-transparent"
+        className="relative block aspect-4/5 overflow-hidden bg-transparent"
         aria-label={`View ${name} details`}
       >
         {defaultImage && (
