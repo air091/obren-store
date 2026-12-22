@@ -4,6 +4,7 @@ import Link from "next/link";
 
 type Props = ProductCardProps & {
   compact?: boolean;
+  largeImage?: boolean;
 };
 
 export default function ProductCard({
@@ -12,6 +13,7 @@ export default function ProductCard({
   images,
   slug,
   compact = false,
+  largeImage = false,
 }: Props) {
   const defaultImage = images?.[0];
 
@@ -21,7 +23,7 @@ export default function ProductCard({
       <Link
         href={`/products/${slug}`}
         className={`relative block overflow-hidden bg-transparent ${
-          compact ? "aspect-square" : "aspect-4/5"
+          compact ? "aspect-4/3" : "aspect-4/5"
         }`}
         aria-label={`View ${name} details`}
       >
@@ -32,7 +34,7 @@ export default function ProductCard({
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             className={`object-contain drop-shadow-[0_18px_18px_rgba(41,37,31,0.12)] transition-transform duration-700 ease-out group-hover:scale-105 ${
-              compact ? "p-10" : "p-6"
+              largeImage ? "p-2 sm:p-3" : compact ? "p-8 sm:p-10" : "p-6"
             }`}
           />
         )}
