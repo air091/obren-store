@@ -1,5 +1,6 @@
 import Navbar from "@/components/Navbar";
 import ProductCard from "@/components/ProductCard";
+import ProductSearch from "@/components/ProductSearch";
 import ProductSort from "@/components/ProductSort";
 import { getCategories, getProducts } from "@/lib/api";
 import Link from "next/link";
@@ -10,13 +11,14 @@ type CollectionPageProps = {
     page?: string;
     sortBy?: "name" | "price" | "createdAt";
     sortOrder?: "asc" | "desc";
+    search?: string;
   }>;
 };
 
 export default async function CollectionPage({
   searchParams,
 }: CollectionPageProps) {
-  const { category, page, sortBy, sortOrder } = await searchParams;
+  const { category, page, sortBy, sortOrder, search } = await searchParams;
 
   const parsedPage = Number(page);
 
@@ -31,6 +33,7 @@ export default async function CollectionPage({
       limit: 9,
       sortBy,
       sortOrder,
+      search,
     }),
   ]);
 
@@ -91,13 +94,17 @@ export default async function CollectionPage({
               {meta.total} Fragrances
             </p>
 
-            <ProductSort />
+            <div className="flex items-center gap-5">
+              <ProductSearch />
+              <ProductSort />
+            </div>
           </div>
 
           {/* Category Filters */}
           <div className="mb-12 flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/collections"
+              scroll={false}
               aria-current={!category ? "page" : undefined}
               className={`border px-5 py-3 text-[10px] font-medium uppercase tracking-[0.15em] transition duration-300 ${
                 !category
@@ -115,6 +122,7 @@ export default async function CollectionPage({
                 <Link
                   key={item.id}
                   href={`/collections?category=${encodeURIComponent(item.slug)}`}
+                  scroll={false}
                   aria-current={isActive ? "page" : undefined}
                   className={`border px-5 py-3 text-[10px] font-medium uppercase tracking-[0.15em] transition duration-300 ${
                     isActive
@@ -148,6 +156,7 @@ export default async function CollectionPage({
 
               <Link
                 href="/collections"
+                scroll={false}
                 className="mt-8 inline-block border border-[#102c20] bg-[#102c20] px-7 py-3 text-[10px] font-medium uppercase tracking-[0.2em] text-[#f2eedf] transition duration-300 hover:bg-transparent hover:text-[#102c20]"
               >
                 View All Fragrances

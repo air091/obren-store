@@ -28,7 +28,9 @@ export default function ProductSort() {
 
     const queryString = params.toString();
 
-    router.push(`/collections${queryString ? `?${queryString}` : ""}`);
+    router.push(`/collections${queryString ? `?${queryString}` : ""}`, {
+      scroll: false,
+    });
   }
 
   return (

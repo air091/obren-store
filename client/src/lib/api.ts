@@ -20,6 +20,7 @@ type GetProductsOptions = {
   category?: string;
   sortBy?: "name" | "price" | "createdAt";
   sortOrder?: "asc" | "desc";
+  search?: string;
 };
 
 export async function getProducts(
@@ -53,6 +54,10 @@ export async function getProducts(
 
   if (options.sortOrder !== undefined) {
     query.set("sortOrder", options.sortOrder);
+  }
+
+  if (options.search !== undefined) {
+    query.set("search", options.search);
   }
 
   const queryString = query.toString();
