@@ -112,11 +112,31 @@ export default async function CollectionPage({
           </div>
 
           {/* Product Grid */}
-          <div className="grid grid-cols-1 gap-x-10 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
-            {products.map((product) => (
-              <ProductCard key={product.id} {...product} />
-            ))}
-          </div>
+          {products.length > 0 ? (
+            <div className="grid grid-cols-1 gap-x-10 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
+              {products.map((product) => (
+                <ProductCard key={product.id} {...product} />
+              ))}
+            </div>
+          ) : (
+            <div className="py-24 text-center">
+              <p className="font-serif text-2xl text-[#29251f]">
+                No fragrances found.
+              </p>
+
+              <p className="mt-4 text-sm leading-7 text-[#71695e]">
+                There are currently no fragrances in this collection. Please
+                explore our other collections.
+              </p>
+
+              <Link
+                href="/collections"
+                className="mt-8 inline-block border border-[#102c20] bg-[#102c20] px-7 py-3 text-[10px] font-medium uppercase tracking-[0.2em] text-[#f2eedf] transition duration-300 hover:bg-transparent hover:text-[#102c20]"
+              >
+                View All Fragrances
+              </Link>
+            </div>
+          )}
         </div>
       </section>
     </main>
