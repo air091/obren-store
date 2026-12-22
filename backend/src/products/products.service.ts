@@ -37,6 +37,37 @@ export class ProductsService {
     return slug;
   }
 
+  async getAdminStats() {
+    const [totalProducts, publishedProducts, draftProducts] =
+      await this.prismaService.$transaction([
+        this.prismaService.products.count({
+          where: {
+            deletedAt: null,
+          },
+        }),
+
+        this.prismaService.products.count({
+          where: {
+            deletedAt: null,
+            isPublished: true,
+          },
+        }),
+
+        this.prismaService.products.count({
+          where: {
+            deletedAt: null,
+            isPublished: false,
+          },
+        }),
+      ]);
+
+    return {
+      totalProducts,
+      publishedProducts,
+      draftProducts,
+    };
+  }
+
   async create(
     createdById: string,
     createProductDto: CreateProductDto,

@@ -1,3 +1,4 @@
+import AdminDashboardStats from "@/components/admin/AdminDashboardStats";
 import Sidebar from "@/components/admin/Sidebar";
 import Link from "next/link";
 
@@ -51,26 +52,7 @@ export default function AdminDashboardPage() {
             </div>
 
             {/* Statistics */}
-            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-              {stats.map((stat) => (
-                <div
-                  key={stat.label}
-                  className="rounded-xl border border-[#ded7c5] bg-[#faf8f1] p-5"
-                >
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-[#77752f]">
-                    {stat.label}
-                  </p>
-
-                  <p className="mt-5 font-serif text-4xl text-[#102c20]">
-                    {stat.value}
-                  </p>
-
-                  <p className="mt-3 text-xs text-[#71695e]">
-                    {stat.description}
-                  </p>
-                </div>
-              ))}
-            </div>
+            <AdminDashboardStats />
 
             {/* Recent Activity */}
             <div className="mt-8 rounded-xl border border-[#ded7c5] bg-[#faf8f1] p-5 sm:p-6">

@@ -34,6 +34,13 @@ export class ProductsController {
 
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('ADMIN')
+  @Get('admin/stats')
+  getAdminStats() {
+    return this.productsService.getAdminStats();
+  }
+
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('ADMIN')
   @Post()
   @UseInterceptors(
     FilesInterceptor('images', 5, {
