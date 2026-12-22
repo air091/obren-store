@@ -194,10 +194,13 @@ export class ProductsService {
   }
 
   async findAllAdmin(paginationQueryDto: PaginationQueryDto) {
-    const { page, limit, search, featured, isPublished } = paginationQueryDto;
+    const { page, limit, search, featured, isPublished, sortBy, sortOrder } =
+      paginationQueryDto;
 
     const skip = (page - 1) * limit;
-
+    const orderBy = {
+      [sortBy]: sortOrder,
+    };
     const where = {
       deletedAt: null,
 
@@ -220,9 +223,7 @@ export class ProductsService {
         where,
         skip,
         take: limit,
-        orderBy: {
-          createdAt: 'desc',
-        },
+        orderBy,
         select: {
           id: true,
           name: true,
@@ -547,10 +548,13 @@ export class ProductsService {
   }
 
   async findAll(paginationQueryDto: PaginationQueryDto) {
-    const { page, limit, search, featured } = paginationQueryDto;
+    const { page, limit, search, featured, sortBy, sortOrder } =
+      paginationQueryDto;
 
     const skip = (page - 1) * limit;
-
+    const orderBy = {
+      [sortBy]: sortOrder,
+    };
     const where = {
       deletedAt: null,
       isPublished: true,
@@ -572,9 +576,7 @@ export class ProductsService {
         where,
         skip,
         take: limit,
-        orderBy: {
-          createdAt: 'desc',
-        },
+        orderBy,
         select: {
           id: true,
           name: true,
