@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import { getProductBySlug } from "@/lib/api";
 import ProductImageGallery from "@/components/ProductImageGallery";
+import Breadcrumbs from "@/components/BreadCrumbs";
 
 type ProductPageProps = {
   params: Promise<{
@@ -29,6 +30,14 @@ export default async function ProductPage({ params }: ProductPageProps) {
       <Navbar />
 
       <section className="mx-auto max-w-7xl px-6 py-12 md:py-20">
+        <Breadcrumbs
+          items={[
+            { label: "Home", href: "/" },
+            { label: "Collections", href: "/collections" },
+            { label: product.name },
+          ]}
+        />
+
         {/* Back Navigation */}
         <Link
           href="/collections"
