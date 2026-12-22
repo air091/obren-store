@@ -1,11 +1,43 @@
 import { Injectable } from '@nestjs/common';
 import { CreateCategoryDto } from './dto/create-category.dto.js';
 import { UpdateCategoryDto } from './dto/update-category.dto.js';
+import { PrismaService } from '../prisma/prisma.service.js';
+import { generateSlug } from '../utils/slug.js';
 
 @Injectable()
 export class CategoriesService {
-  create(createCategoryDto: CreateCategoryDto) {
-    return 'This action adds a new category';
+  constructor(private readonly prismaService: PrismaService) {}
+
+  private async generateUniqueSlug(name: string): Promise<string> {
+    const baseSlug = generateSlug(name);
+    let slug = baseSlug;
+    let counter = 2;
+
+    while (
+      await this.prismaService.categories.findUnique({
+        where: { slug },
+      })
+    ) {
+      slug = `${baseSlug}-${counter}`;
+      counter++;
+    }
+
+    return slug;
+  }
+
+  async create(createdById: string, createCategoryDto: CreateCategoryDto) {
+    const { name, description } = createCategoryDto;
+
+    const slug = await this.generateUniqueSlug(name);
+
+    return this.prismaService.categories.create({
+      data: {
+        name,
+        slug,
+        description,
+        createdById,
+      },
+    });
   }
 
   findAll() {
