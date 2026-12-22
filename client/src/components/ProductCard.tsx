@@ -5,9 +5,11 @@ import Link from "next/link";
 export default function ProductCard({
   name,
   price,
-  image,
+  images,
   slug,
 }: ProductCardProps) {
+  const defaultImage = images?.[0];
+
   return (
     <article className="group">
       {/* Product Image */}
@@ -16,13 +18,15 @@ export default function ProductCard({
         className="relative block aspect-[4/5] overflow-hidden bg-transparent"
         aria-label={`View ${name} details`}
       >
-        <Image
-          src={image}
-          alt={name}
-          fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="object-contain p-6 drop-shadow-[0_18px_18px_rgba(41,37,31,0.12)] transition-transform duration-700 ease-out group-hover:scale-105"
-        />
+        {defaultImage && (
+          <Image
+            src={defaultImage.secureUrl}
+            alt={defaultImage.altText ?? name}
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="object-contain p-6 drop-shadow-[0_18px_18px_rgba(41,37,31,0.12)] transition-transform duration-700 ease-out group-hover:scale-105"
+          />
+        )}
       </Link>
 
       {/* Product Information */}
@@ -32,7 +36,7 @@ export default function ProductCard({
         </h3>
 
         <p className="mt-2 text-sm tracking-wider text-[#77752f]">
-          ₱{price.toLocaleString("en-PH")}
+          ₱{Number(price).toLocaleString("en-PH")}
         </p>
 
         <Link

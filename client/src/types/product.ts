@@ -1,14 +1,29 @@
+export type ProductImage = {
+  secureUrl: string;
+  altText: string | null;
+};
+
+export type ProductCategory = {
+  category: {
+    id: string;
+    name: string;
+    slug: string;
+  };
+};
+
 export type Product = {
-  id: number;
+  id: string;
   name: string;
-  price: number;
-  image: string;
   slug: string;
+  price: string;
+  description: string | null;
   featured: boolean;
-  description: string;
+  images: ProductImage[];
+  productCategories: ProductCategory[];
+  createdAt: string;
 };
 
 export type ProductCardProps = Pick<
   Product,
-  "name" | "price" | "image" | "slug"
+  "name" | "price" | "slug" | "images"
 >;
