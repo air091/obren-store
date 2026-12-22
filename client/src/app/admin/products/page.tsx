@@ -1,3 +1,4 @@
+import AdminProductsTable from "@/components/admin/AdminProductTable";
 import Sidebar from "@/components/admin/Sidebar";
 import Link from "next/link";
 
@@ -34,37 +35,7 @@ export default function AdminProductsPage() {
             </p>
 
             {/* Product Table */}
-            <div className="overflow-hidden rounded-xl border border-[#ded7c5] bg-[#faf8f1]">
-              <div className="border-b border-[#ded7c5] px-5 py-4">
-                <h3 className="font-serif text-xl text-[#102c20]">
-                  All Products
-                </h3>
-              </div>
-
-              <div className="overflow-x-auto">
-                <table className="w-full text-left">
-                  <thead className="border-b border-[#ded7c5] bg-[#f2eedf]/60">
-                    <tr className="text-[10px] uppercase tracking-[0.15em] text-[#77752f]">
-                      <th className="px-5 py-4 font-medium">Product</th>
-                      <th className="px-5 py-4 font-medium">Price</th>
-                      <th className="px-5 py-4 font-medium">Status</th>
-                      <th className="px-5 py-4 font-medium">Actions</th>
-                    </tr>
-                  </thead>
-
-                  <tbody>
-                    <tr>
-                      <td
-                        colSpan={4}
-                        className="px-5 py-12 text-center text-sm text-[#71695e]"
-                      >
-                        Your products will appear here.
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
+            <AdminProductsTable />
           </div>
         </section>
       </div>

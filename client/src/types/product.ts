@@ -38,3 +38,17 @@ export type Category = {
   description: string | null;
   createdAt: string;
 };
+
+export type AdminProduct = Product & {
+  isPublished: boolean;
+};
+
+export type AdminProductsResponse = {
+  data: AdminProduct[];
+  meta: {
+    page: number;
+    limit: number;
+    total: number;
+    totalPages: number;
+  };
+};
