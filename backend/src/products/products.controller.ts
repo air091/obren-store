@@ -24,6 +24,7 @@ import { Roles } from '../auth/decorators/roles.decorator.js';
 import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
 import { type AuthenticatedUser } from '../auth/auth.controller.js';
 import { FilesInterceptor } from '@nestjs/platform-express';
+import { ReorderProductImagesDto } from './dto/reorder-product-images.dto.js';
 
 @Controller('api/products')
 export class ProductsController {
@@ -137,6 +138,18 @@ export class ProductsController {
   removeImage(@Param('id') id: string, @Param('imageId') imageId: string) {
     return this.productsService.removeImage(id, imageId);
   }
+
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('ADMIN')
+  @Patch(':id/images/reorder')
+  reorderImages(
+    @Param('id') id: string,
+    @Body() reorderProductImagesDto: ReorderProductImagesDto,
+  ) {
+    return this.productsService.reorderImages(id, reorderProductImagesDto);
+  }
+
+  // PUBLIC
 
   @Get()
   findAll() {

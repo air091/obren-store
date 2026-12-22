@@ -9,6 +9,7 @@ import { UpdateProductDto } from './dto/update-product.dto.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { generateSlug } from '../utils/slug.js';
 import { CloudinaryService } from '../cloudinary/cloudinary.service.js';
+import { ReorderProductImagesDto } from './dto/reorder-product-images.dto.js';
 
 @Injectable()
 export class ProductsService {
@@ -435,6 +436,72 @@ export class ProductsService {
     return {
       message: 'Product image deleted successfully',
     };
+  }
+
+  async reorderImages(
+    productId: string,
+    reorderProductImagesDto: ReorderProductImagesDto,
+  ) {
+    const { imageIds } = reorderProductImagesDto;
+
+    return this.prismaService.$transaction(async (tx) => {
+      const product = await tx.products.findFirst({
+        where: {
+          id: productId,
+          deletedAt: null,
+        },
+        include: {
+          images: {
+            select: {
+              id: true,
+            },
+          },
+        },
+      });
+
+      if (!product) {
+        throw new NotFoundException('Product not found');
+      }
+
+      // Check for duplicate image IDs
+      if (new Set(imageIds).size !== imageIds.length) {
+        throw new BadRequestException('Duplicate image IDs are not allowed.');
+      }
+
+      // Check whether all product images are included
+      const productImageIds = product.images.map((image) => image.id);
+
+      if (
+        imageIds.length !== productImageIds.length ||
+        !imageIds.every((id) => productImageIds.includes(id))
+      ) {
+        throw new BadRequestException(
+          'Please provide all image IDs belonging to this product.',
+        );
+      }
+
+      // Update image ordering
+      for (const [index, imageId] of imageIds.entries()) {
+        await tx.productImages.update({
+          where: {
+            id: imageId,
+          },
+          data: {
+            sortOrder: index,
+          },
+        });
+      }
+
+      // Return updated images
+      return tx.productImages.findMany({
+        where: {
+          productId,
+        },
+        orderBy: {
+          sortOrder: 'asc',
+        },
+      });
+    });
   }
 
   async findAll() {
