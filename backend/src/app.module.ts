@@ -7,9 +7,10 @@ import { UsersModule } from './users/users.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { ProductsModule } from './products/products.module.js';
 import { CloudinaryModule } from './cloudinary/cloudinary.module.js';
+import { CategoriesModule } from './categories/categories.module.js';
 
 @Module({
-  imports: [ConfigModule.forRoot({ isGlobal: true }), PrismaModule, UsersModule, AuthModule, ProductsModule, CloudinaryModule],
+  imports: [ConfigModule.forRoot({ isGlobal: true }), PrismaModule, UsersModule, AuthModule, ProductsModule, CloudinaryModule, CategoriesModule],
   controllers: [AppController],
   providers: [AppService],
 })
