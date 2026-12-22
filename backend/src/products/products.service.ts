@@ -115,7 +115,11 @@ export class ProductsService {
     }
   }
 
-  async addImages(productId: string, images: Express.Multer.File[]) {
+  async addImages(
+    updatedById: string,
+    productId: string,
+    images: Express.Multer.File[],
+  ) {
     const product = await this.prismaService.products.findFirst({
       where: {
         id: productId,
@@ -161,6 +165,11 @@ export class ProductsService {
           isDefault: !hasDefaultImage && index === 0,
         });
       }
+
+      await this.prismaService.products.update({
+        where: { id: product.id, deletedAt: null },
+        data: { updatedById },
+      });
 
       return await this.prismaService.productImages.createMany({
         data: uploadedImages.map((image) => ({
@@ -247,6 +256,123 @@ export class ProductsService {
     return product;
   }
 
+  async update(
+    updatedById: string,
+    id: string,
+    updateProductDto: UpdateProductDto,
+  ) {
+    const product = await this.findOneByIdAdmin(id);
+
+    if (!product) {
+      throw new NotFoundException('Product not found');
+    }
+
+    const { name, price, description, isPublished, featured } =
+      updateProductDto;
+
+    let slug: string | undefined;
+
+    // Generate a new slug only when the name changes.
+    if (name !== undefined && name !== product?.name) {
+      slug = await this.generateUniqueSlug(name);
+    }
+
+    return this.prismaService.products.update({
+      where: { id },
+      data: {
+        ...(name !== undefined && { name }),
+        ...(slug !== undefined && { slug }),
+        ...(price !== undefined && { price }),
+        ...(description !== undefined && { description }),
+        ...(isPublished !== undefined && { isPublished }),
+        ...(featured !== undefined && { featured }),
+
+        updatedById,
+      },
+      select: {
+        id: true,
+        name: true,
+        slug: true,
+        price: true,
+        description: true,
+        isPublished: true,
+        featured: true,
+        createdBy: { select: { id: true, name: true } },
+        updatedBy: { select: { id: true, name: true } },
+        createdAt: true,
+        updatedAt: true,
+        deletedAt: true,
+      },
+    });
+  }
+
+  async setDefaultImage(productId: string, imageId: string) {
+    const product = await this.prismaService.products.findFirst({
+      where: {
+        id: productId,
+        deletedAt: null,
+      },
+      include: {
+        images: {
+          where: {
+            id: imageId,
+          },
+        },
+      },
+    });
+
+    if (!product) {
+      throw new NotFoundException('Product not found');
+    }
+
+    if (product.images.length === 0) {
+      throw new NotFoundException('Product image not found');
+    }
+
+    await this.prismaService.$transaction([
+      this.prismaService.productImages.updateMany({
+        where: {
+          productId,
+          isDefault: true,
+        },
+        data: {
+          isDefault: false,
+        },
+      }),
+
+      this.prismaService.productImages.update({
+        where: {
+          id: imageId,
+        },
+        data: {
+          isDefault: true,
+        },
+      }),
+    ]);
+
+    return this.prismaService.productImages.findUnique({
+      where: {
+        id: imageId,
+      },
+    });
+  }
+
+  async remove(updatedById: string, id: string) {
+    const product = await this.findOneByIdAdmin(id);
+
+    if (!product || product.deletedAt !== null) {
+      throw new NotFoundException('Product not found');
+    }
+
+    await this.prismaService.products.update({
+      where: { id },
+      data: {
+        updatedById,
+        deletedAt: new Date(),
+      },
+    });
+  }
+
   async findAll() {
     return this.prismaService.products.findMany({
       where: {
@@ -310,71 +436,5 @@ export class ProductsService {
     }
 
     return product;
-  }
-
-  async update(
-    updatedById: string,
-    id: string,
-    updateProductDto: UpdateProductDto,
-  ) {
-    const product = await this.findOneByIdAdmin(id);
-
-    if (!product) {
-      throw new NotFoundException('Product not found');
-    }
-
-    const { name, price, description, isPublished, featured } =
-      updateProductDto;
-
-    let slug: string | undefined;
-
-    // Generate a new slug only when the name changes.
-    if (name !== undefined && name !== product?.name) {
-      slug = await this.generateUniqueSlug(name);
-    }
-
-    return this.prismaService.products.update({
-      where: { id },
-      data: {
-        ...(name !== undefined && { name }),
-        ...(slug !== undefined && { slug }),
-        ...(price !== undefined && { price }),
-        ...(description !== undefined && { description }),
-        ...(isPublished !== undefined && { isPublished }),
-        ...(featured !== undefined && { featured }),
-
-        updatedById,
-      },
-      select: {
-        id: true,
-        name: true,
-        slug: true,
-        price: true,
-        description: true,
-        isPublished: true,
-        featured: true,
-        createdBy: { select: { id: true, name: true } },
-        updatedBy: { select: { id: true, name: true } },
-        createdAt: true,
-        updatedAt: true,
-        deletedAt: true,
-      },
-    });
-  }
-
-  async remove(updatedById: string, id: string) {
-    const product = await this.findOneByIdAdmin(id);
-
-    if (!product || product.deletedAt !== null) {
-      throw new NotFoundException('Product not found');
-    }
-
-    await this.prismaService.products.update({
-      where: { id },
-      data: {
-        updatedById,
-        deletedAt: new Date(),
-      },
-    });
   }
 }

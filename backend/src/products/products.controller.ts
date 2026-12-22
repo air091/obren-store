@@ -88,7 +88,7 @@ export class ProductsController {
     )
     images: Express.Multer.File[],
   ) {
-    return this.productsService.addImages(id, images);
+    return this.productsService.addImages(user.id, id, images);
   }
 
   @UseGuards(JwtAuthGuard, RolesGuard)
@@ -105,16 +105,6 @@ export class ProductsController {
     return this.productsService.findOneByIdAdmin(id);
   }
 
-  @Get()
-  findAll() {
-    return this.productsService.findAll();
-  }
-
-  @Get(':slug')
-  findOne(@Param('slug') slug: string) {
-    return this.productsService.findOne(slug);
-  }
-
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('ADMIN')
   @Patch(':id')
@@ -128,9 +118,26 @@ export class ProductsController {
 
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('ADMIN')
+  @Patch(':id/images/:imageId/default')
+  setDefaultImage(@Param('id') id: string, @Param('imageId') imageId: string) {
+    return this.productsService.setDefaultImage(id, imageId);
+  }
+
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('ADMIN')
   @HttpCode(HttpStatus.NO_CONTENT)
   @Delete(':id')
   remove(@CurrentUser() user: AuthenticatedUser, @Param('id') id: string) {
     return this.productsService.remove(user.id, id);
+  }
+
+  @Get()
+  findAll() {
+    return this.productsService.findAll();
+  }
+
+  @Get(':slug')
+  findOne(@Param('slug') slug: string) {
+    return this.productsService.findOne(slug);
   }
 }
