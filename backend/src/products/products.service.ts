@@ -349,8 +349,26 @@ export class ProductsService {
       throw new NotFoundException('Product not found');
     }
 
-    const { name, price, description, isPublished, featured } =
+    const { name, price, description, isPublished, featured, categoryIds } =
       updateProductDto;
+
+    if (categoryIds !== undefined && categoryIds.length > 0) {
+      const categories = await this.prismaService.categories.findMany({
+        where: {
+          id: { in: categoryIds },
+          deletedAt: null,
+        },
+        select: {
+          id: true,
+        },
+      });
+
+      if (categories.length !== categoryIds.length) {
+        throw new BadRequestException(
+          'One or more categories are invalid or deleted.',
+        );
+      }
+    }
 
     let slug: string | undefined;
 
@@ -368,6 +386,17 @@ export class ProductsService {
         ...(description !== undefined && { description }),
         ...(isPublished !== undefined && { isPublished }),
         ...(featured !== undefined && { featured }),
+
+        ...(categoryIds !== undefined && {
+          productCategories: {
+            deleteMany: {},
+            create: categoryIds.map((categoryId) => ({
+              category: {
+                connect: { id: categoryId },
+              },
+            })),
+          },
+        }),
 
         updatedById,
       },
