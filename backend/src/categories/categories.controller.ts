@@ -30,4 +30,14 @@ export class CategoriesController {
   ) {
     return this.categoriesService.create(user.id, createCategoryDto);
   }
+
+  @Get()
+  findAll() {
+    return this.categoriesService.findAll();
+  }
+
+  @Get(':slug')
+  findOne(@Param('slug') slug: string) {
+    return this.categoriesService.findOne(slug);
+  }
 }
