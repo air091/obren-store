@@ -6,9 +6,15 @@ import cookieParser from 'cookie-parser';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
+  const allowedOrigins = [
+    'http://localhost:3000',
+    'http://192.168.137.167:3000',
+    process.env.FRONTEND_URL,
+  ].filter((origin): origin is string => Boolean(origin));
+
   app.use(cookieParser());
   app.enableCors({
-    origin: ['http://localhost:3000', 'http://192.168.137.167:3000'],
+    origin: allowedOrigins,
     credentials: true,
   });
   app.useGlobalPipes(
@@ -19,6 +25,6 @@ async function bootstrap() {
     }),
   );
 
-  await app.listen(process.env.PORT ?? 3000);
+  await app.listen(process.env.PORT ?? 8080);
 }
 await bootstrap();
