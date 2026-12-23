@@ -60,7 +60,7 @@ export default function ProductCard({
             compact ? "mt-2" : "mt-5"
           }`}
         >
-          Discover Fragrance
+          View {name} details
         </Link>
       </div>
     </article>
