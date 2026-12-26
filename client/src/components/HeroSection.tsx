@@ -103,8 +103,8 @@ export default function HeroSection() {
           <div className="mx-auto mt-8 h-px w-16 bg-[#c5ac63] md:mx-0" />
 
           <p className="mt-8 max-w-lg text-sm leading-8 text-[#d5d0bd] md:text-base">
-            Discover fragrances that express your individuality and leave a
-            lasting impression.
+            Explore the Obren collection and find a fragrance that suits your
+            taste.
           </p>
 
           <Link
